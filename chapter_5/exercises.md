@@ -3222,3 +3222,362 @@ I & 0 \\
 $$
 
 Omitted.
+
+---
+
+Page 294
+
+## Problem Set 5.3
+
+**Problems 1-5 are about Cramer's Rule for $x = A^{-1}b$.**
+
+1. Solve these linear equations by Cramer's Rule
+   $x_j = \dfrac{\det B_j}{\det A}$:
+
+a.
+
+$$
+2x_1 + 5x_2 = 1 \\
+x_1 + 4x_2 = 2 \\
+$$
+
+b.
+
+$$
+2x_1 + x_2 \quad = 1 \\
+x_1 + 2x_2 + x_3 = 0 \\
+\quad x_2 + 2x_3 = 0 \\
+$$
+
+2. Use Cramer's Rule to solve for $y$ (only). Call the $3$ by $3$ determinant
+   $D$:
+
+a.
+
+$$
+ax + by = 1 \\
+cx + dy = 0 \\
+$$
+
+b.
+
+$$
+ax + by + cz = 1 \\
+dx + ey + fz = 0 \\
+gx + hy + iz = 0 \\
+$$
+
+3. Cramer's Rule breaks down when $\det A = 0$. Example (a) has no solution
+   while (b) has infinitely many. What are the ratios
+   $x_j = \frac{\det B_j}{\det A}$ in these two cases?
+
+a.
+
+$$
+2x_1 + 3x_2 = 1 \\
+4x_1 + 6x_2 = 1 \quad (\text{parallel lines}) \\
+$$
+
+b.
+
+$$
+2x_1 + 3x_2 = 1 \\
+4x_1 + 6x_2 = 2 \quad (\text{same lines}) \\
+$$
+
+4. _Quick proof of Cramer's rule._ The determinant is a linear function of
+   column $1$. It is zero if two columns are equal. When
+   $b = Ax = x_1a_1 + x_2a_2 + x_3a_3$ goes into the first column of $A$, the
+   determinant of this matrix $B_1$ is
+
+$$
+\begin{vmatrix}
+b & a_2 & a_3 \\
+\end{vmatrix} =
+\begin{vmatrix}
+x_1a_1 + x_2a_2 + x_3a_3 & a_2 & a_3 \\
+\end{vmatrix} =
+x_1\begin{vmatrix}
+a_1 & a_2 & a_3 \\
+\end{vmatrix} =
+x_1 \det A
+$$
+
+a. What formula for $x_1$ comes from left side $=$ right side?
+
+b. What steps lead to the middle equation?
+
+5. If the right side $b$ is the first column of $A$, solve the $3$ by $3$ system
+   $Ax = b$. How does each determinant in Cramer's Rule lead to this solution
+   $x$?
+
+**Problems 6-15 are about $A^{-1} = \dfrac{C^{\mathbf{T}}}{\det A}$. Remember to
+transpose $C$.**
+
+6. Find $A^{-1}$ from the cofactor formula $\dfrac{C^{\mathbf{T}}}{\det A}$. Use
+   symmetry in part (b).
+
+a.
+
+$$ A =
+\left[\begin{array}{ccc}
+1 & 2 & 0 \\
+0 & 3 & 0 \\
+0 & 7 & 1 \\
+\end{array}\right]
+$$
+
+b.
+
+$$ A =
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2 \\
+\end{array}\right]
+$$
+
+7. If all the cofactors are zero, how do you know that $A$ has no inverse? If
+   none of the cofactors are zero, is $A$ sure to be invertible?
+
+8. Find the cofactors of $A$ and multiply $AC^{\mathbf{T}}$ to find $\det A$:
+
+$$ A =
+\left[\begin{array}{ccc}
+1 & 1 & 4 \\
+1 & 2 & 2 \\
+1 & 2 & 5 \\
+\end{array}\right]
+$$
+
+and
+
+$$ C =
+\left[\begin{array}{rrr}
+6 & -3 - 0 \\
+. & . & . \\
+. & . & . \\
+\end{array}\right]
+$$
+
+and
+
+$$ AC^{\mathbf{T}} = \text{\_\_\_\_} $$
+
+If you change $4$ to $100$, why is $\det A$ unchanged?
+
+9. Suppose $\det A = 1$ and you know all the cofactors in $C$. How can you find
+   $A$?
+
+10. From the formula $AC^{\mathbf{T}} = (\det A)I$ show that
+    $\det C = (\det A)^{n - 1}$.
+
+11. If all entries of $A$ are integers, and $\det A = 1$ or $-1$, prove that all
+    entries of $A^{-1}$ are integers. Give a $2$ by $2$ example with no zero
+    entries.
+
+12. If all entries of $A$ and $A^{-1}$ are integers, prove that $\det A = 1$ or
+    $-1$. Hint: What is $\det A$ times $\det A^{-1}$?
+
+13. Complete the calculation of $A^{-1}$ by cofactors that was started in
+    Example 5.
+
+14. $L$ is lower triangular and $S$ is symmetric. Assume they are invertible:
+
+To invert triangular $L$ and symmetric $S$
+
+$$ L =
+\left[\begin{array}{ccc}
+a & 0 & 0 \\
+b & c & 0 \\
+d & e & f \\
+\end{array}\right]
+$$
+
+$$ S =
+\left[\begin{array}{ccc}
+a & b & d \\
+b & c & e \\
+d & e & f \\
+\end{array}\right]
+$$
+
+a. Which three cofactors of $L$ are zero? Then $L^{-1}$ is also lower
+triangular.
+
+b. Which three pairs of cofactors of $S$ are equal? Then $S^{-1}$ is also
+symmetric.
+
+c. The cofactor matrix $C$ of an orthogonal $Q$ will be ____. Why?
+
+15. For $n = 5$ the matrix $C$ contains ____ cofactors. Each $4$ by $4$ cofactor
+    contains ____ terms and each term needs ____ multiplications. Compare with
+    $5^3 = 125$ for the Gauss-Jordan computation of $A^{-1}$ in Section 2.4.
+
+**Problems 16-26 are about area and volume by determinants.**
+
+16.
+
+a. Find the area of the parallelogram with edges $v = (3, 2)$ and $w = (1, 4)$.
+
+b. Find the area of the triangle with sides $v, w$, and $v + w$. Draw it.
+
+c. Find the area of the triangle with sides $v, w$, and $w - v$. Draw it.
+
+17. A box has edges from $(0, 0, 0)$ to $(3, 1, 1)$ and $(1, 3, 1)$ and
+    $(1, 1, 3)$. Find its volume. Also find the area of each parallelogram face
+    using $\| u \times v \|$.
+
+18.
+
+a. The corners of a triangle are $(2, 1)$ and $(3, 4)$ and $(0, 5)$. What is the
+area?
+
+b. Add a corner at $(-1, 0)$ to make a lopsided region (four sides). Find the
+area.
+
+19. The parallelogram with sides $(2, 1)$ and $(2, 3)$ has the same area as the
+    parallelogram with sides $(2, 2)$ and $(1, 3)$. Find those areas from $2$ by
+    $2$ determinants and say why they must be equal. (I can't see why from a
+    picture. Please write to me if you do.)
+
+20. The Hadamard matrix $H$ has orthogonal rows. The box is a hypercube!
+
+What is
+
+$$ |H| =
+\begin{vmatrix}
+1 & 1 & 1 & 1 \\
+1 & 1 & -1 & -1 \\
+1 & -1 & -1 & 1 \\
+1 & -1 & 1 & -1 \\
+\end{vmatrix} = \text{volume of a hypercube in } \R^4\text{?}
+$$
+
+21. If the columns of a $4$ by $4$ matrix have lengths $L_1, L_2, L_3, L_4$,
+    what is the largest possible value for the determinant (based on volume)? If
+    all entries of the matrix are $1$ or $-1$, what are those lengths and the
+    maximum determinant?
+
+22. Show by a picture how a rectangle with area $x_1y_2$ minus a rectangle with
+    area $x_2y_1$ produces the same area as our parallelogram.
+
+23. When the edge vectors $a, b, c$ are perpendicular, the volume of the box is
+    $\|a\|$ times $\|b\|$ times $\|c\|$. The matrix $A^{\mathbf{T}}A$ is ____.
+    Find $\det A^{\mathbf{T}}A$ and $\det A$.
+
+24. The box with edges $i$ and $j$ and $w = 2i + 3j + 4k$ has height ____. What
+    is the volume? What is the matrix with this determinant? What is
+    $i \times j$ and what is its dot product with $w$?
+
+25. An $n$-dimensional cube has how many corners? How many edges? How many
+    $(n - 1)$-dimensional faces? The cube in $\R^n$ whose edges are the rows of
+    $2I$ has volume ____. A hypercube computer has parallel processors at the
+    corners with connections along the edges.
+
+26. The triangle with corners $(0, 0), (1, 0), (0, 1)$ has area $\dfrac{1}{2}$.
+    The pyramid in $\R^3$ with four corners
+    $(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)$ has volume ____. What is the
+    volume of a pyramid in $\R^4$ with five corners at $(0, 0, 0, 0)$ and the
+    rows of $I$?
+
+**Problems 27-30 are about areas $dA$ and volumes $dV$ in calculus.
+
+27. Polar coordinates satisfy $x = r\cos\theta$ and $y = r\sin\theta$. Polar
+    area is $Jdrd\theta$:
+
+$$ J =
+\begin{vmatrix}
+\frac{\partial x}{\partial r} & \frac{\partial x}{\partial \theta} \\
+\frac{\partial y}{\partial r} & \frac{\partial y}{\partial \theta} \\
+\end{vmatrix} =
+\begin{vmatrix}
+\cos\theta & -r\sin\theta \\
+\sin\theta & r\cos\theta \\
+\end{vmatrix}
+$$
+
+The two columns are orthogonal. Their lengths are ____. Thus $J =$ ____.
+
+28. Spherical coordinates $\rho, \phi,\theta$ satisfy
+    $x = \rho\sin\phi\cos\theta$ and $y = \rho\sin\phi\sin\theta$ and
+    $z = \rho\cos\phi$. Find the $3$ by $3$ matrix of partial derivatives:
+    $\dfrac{\partial x}{\partial p}, \dfrac{\partial x}{\partial \phi}, \frac{\partial x}{\partial \theta}$
+    in row $1$. Simplify its determinant to $J = \rho^2\sin\phi$. Then $dV$ in
+    spherical coordinates is $\rho^2\sin\phi d\rho d\theta$, the volume of an
+    infintesimal "coordinate box".
+
+29. The matrix that connects $r, \theta$ to $x, y$ is in Problem 27. Invert that
+    $2$ by $2$ matrix:
+
+$$ J^{-1} =
+\begin{vmatrix}
+\frac{\partial r}{\partial x} & \frac{\partial r}{\partial y} \\
+\frac{\partial \theta}{\partial x} & \frac{\partial \theta}{\partial y} \\
+\end{vmatrix} =
+\begin{vmatrix}
+\cos\theta & \text{?} \\
+\text{?} & \text{?} \\
+\end{vmatrix} = \text{?}
+$$
+
+It is surprising that
+$\dfrac{\partial r}{\partial x} = \dfrac{\partial x}{\partial r}$ (Calculus,
+Gilbert Stgrang, p. 501). Multiplying the matrices $J$ and $J^{-1}$ gives the
+chain rule
+$\dfrac{\partial x}{\partial x} = \dfrac{\partial x}{\partial r} \dfrac{\partial r}{\partial x} + \dfrac{\partial x}{\partial \theta} \dfrac{\partial \theta}{\partial x} = 1$.
+
+30. The triangle with corners $(0, 0), (6, 0)$, and $(1, 4)$ has area ____. When
+    you rotate it by $\theta = 60\degree$ the area is ____. The determinant of
+    the rotation matrix is
+
+$$ J =
+\begin{vmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta \\
+\end{vmatrix} =
+\begin{vmatrix}
+\dfrac{1}{2} & \text{?} \\
+\text{?} & \text{?} \\
+\end{vmatrix} = \text{?}
+$$
+
+**Problems 31-38 are about the triple product $(u \times v) \cdot w$ in three
+dimensions.**
+
+31. A box has base $\|u \times v\|$. Its perpendicular height is
+    $\|w\|\cos\theta$. Base area times height $=$ volume
+    $= \|u \times v\|\|w\|\cos\theta$ which is $(u \times v) \cdot w$. Compute
+    base area, height, and volume for
+    $u = (2, 4, 0), v = (-1, 3, 0), w = (1, 2, 2)$.
+
+32. The volume of the same box is given more directly by a $3$ by $3$
+    determinant. Evaluate that determinant.
+
+33. Expand the $3$ by $3$ determinant in equation (13) in cofactors of its row
+    $u_1, u_2, u_3$. This expansion is the dot product of $u$ with the vector
+    ____.
+
+34. Which of the triple products $(u \times w) \cdot v$ and
+    $(w \times u) \cdot v$ and $(v \times w) \cdot u$ are the same as
+    $(u \times v) \cdot w$? Which orders of the rows $u, v, w$ give the correct
+    determinant?
+
+35. Let $P = (1, 0, -1)$ and $Q = (1, 1, 1)$ and $R = (2, 2, 1)$. Choose $S$ so
+    that $PQRS$ is a parallelogram and compute its area. Choose $T, U, V$ so
+    that $OPQRSTUV$ is a tilted box and compute its volume.
+
+36. Suppose $(x, y, z)$ and $(1, 1, 0)$ and $(1, 2, 1)$ lie on a plane through
+    the origin. What determinant is zero? What equation does this give for the
+    plane?
+
+37. Suppose $(x, y, z)$ is a linear combination of $(2, 3, 1)$ and $(1, 2, 3)$.
+    What determinant is zero? What equation does this give for the plane of all
+    combinations?
+
+38.
+
+a. Explain from volumes why $\det 2A = 2^n\det A$ for $n$ by $n$ matrices.
+
+b. For what size matrix is the false statement $\det A + \det A = \det(A + A)$
+true?

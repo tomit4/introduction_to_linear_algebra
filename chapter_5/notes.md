@@ -130,3 +130,140 @@ Page 276
 4. The determinant is the dot product of any row of $A$ with its row of
    cofactors. When a row of $A$ has a lot of zeros, we only need a few
    cofactors.
+
+---
+
+Page 284
+
+## 5.3 Cramer's Rule, Inverses, and Volumes
+
+---
+
+Page 284
+
+1. $A^{-1}$ equals $\dfrac{C^{\mathbf{T}}}{\det A}$. Then $(A^{-1})_{ij} =$
+   cofactor $C_{ji}$ divided by the determinant of $A$.
+
+2. **Cramer's Rule** computes $x = A^{-1}b$ from
+   $x_j = \dfrac{\det(A \text{ with columns } j \text{ changed to } b)}{\det A}$.
+
+3. **Area of parallelogram** $= |ad - bc|$ if the four corners are
+   $(0, 0), (a, b), (c, d)$, and $(a + c, b + d)$.
+
+4. **Volume of box** $= |\det A|$ if the rows of $A$ (or the columns of $A$)
+   give the sides of the box.
+
+5. The **cross product** $w = u \times v$ is
+   $\det\begin{vmatrix}i & j & k \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix}$.
+   Notice $v \times u$ = -(u \times v)$. $w_1, w_2, w_3$ are cofactors of row
+   $1$. Notice $w^{\mathbf{T}}u = 0$ and $w^{\mathbf{T}}v = 0$.
+
+---
+
+Page 284
+
+**Product rule**
+
+$$ (\det A)(x_1) = \det B_1 \quad \text{or} \quad x_1 = \frac{\det B_1}{\det A} $$
+
+---
+
+Page 285
+
+**CRAMER'S RULE**
+
+If $\det A$ is not zero, $Ax = b$ is solved by determinants:
+
+$$ x_1 = \frac{\det B_1}{\det A} \quad x_2 = \frac{\det B_2}{\det A} \quad \cdots \quad x_n = \frac{\det B_n}{\det A} $$
+
+The matrix $B_j$ has the $j$th column of $A$ replaced by the vector $b$.
+
+---
+
+Page 286
+
+The $i, j$ entry of $A^{-1}$ is the cofactor $C_{ji}$ (not $C_{ij}$) divided by
+$\det A$:
+
+**FORMULA FOR $A^{-1}$**
+
+$$ (A^{-1})_{ij} = \frac{C_{ji}}{\det A} \quad \text{and} \quad A^{-1} = \frac{C^{\mathbf{T}}}{\det A} $$
+
+---
+
+Page 287
+
+The triangle with corners $(x_1, y_1)$ and $(x_2, y_2)$ and $(x_3, y_3)$ has
+$\text{area} = \dfrac{\text{determinant}}{2}$:
+
+**Area of triangle**
+
+$$
+\frac{1}{2}
+\begin{vmatrix}
+x_1 & y_1 & 1 \\
+x_2 & y_2 & 1 \\
+x_3 & y_3 & 1 \\
+\end{vmatrix}
+$$
+
+$$
+\text{Area} =
+\frac{1}{2}
+\begin{vmatrix}
+x_1 & y_1 \\
+x_2 & y_2 \\
+\end{vmatrix} \quad \text{when} \quad
+(x_3, y_3) = (0, 0)
+$$
+
+---
+
+Page 290
+
+**DEFINITION**
+
+The _cross product_ of $u = (u_1, u_2, u_3)$ and $v = (v_1, v_2, v_3)$ is a
+vector
+
+$$ u \times v =
+\begin{vmatrix}
+i & j & k \\
+u_1 & u_2 & u_3 \\
+v_1 & v_2 & v_3 \\
+\end{vmatrix} =
+(u_2v_3 - u_3v_2)i + (u_3v_1 - u_1v_3)j + (u_1v_2 - u_2v_1)k
+$$
+
+This vector $u \times v$ is perpendicular to $u$ and $v$. The cross product
+$v \times u$ is $-(u \times v)$.
+
+---
+
+Page 291
+
+**DEFINITION**
+
+The _cross product_ is a vector with length $\|u\|\|v\||\sin \theta|$. Its
+direction is perpendicular to $u$ and $v$. It points "up" or "down" by the right
+hand rule.
+
+---
+
+Page 292
+
+**REVIEW OF THE KEY IDEAS**
+
+1. Cramer's Rule solves $Ax = b$ by ratios like
+   $x_1 = \dfrac{|B_1|}{|A|} = \dfrac{|ba_2 \cdots a_n|}{|A|}$.
+
+2. When $C$ is the cofactor matrix for $A$, the inverse is
+   $A^{-1} = \dfrac{C^{\mathbf{T}}}{\det A}$.
+
+3. The volume of a box is $|\det A|$, when the box edges are the rows of $A$.
+
+4. Area and volume are needed to change variables in double and triple
+   integrals.
+
+5. In $\R^3$, the cross product $u \times v$ is perpendicular to $u$ and $v$.
+   Notice $i \times j = k$.
