@@ -3236,10 +3236,41 @@ Page 294
 
 a.
 
+_Solution:_
+
 $$
 2x_1 + 5x_2 = 1 \\
 x_1 + 4x_2 = 2 \\
 $$
+
+$$
+\left[\begin{array}{cc|c}
+2 & 5 & 1 \\
+1 & 4 & 2 \\
+\end{array}\right]
+$$
+
+$$ |A| = (2)(4) - (1)(5) = 3 $$
+
+$$ |B_1| = \begin{vmatrix}
+1 & 5 \\
+2 & 4 \\
+\end{vmatrix} = (1)(4) - (5)(2) = -6
+$$
+
+$$ |B_2| = \begin{vmatrix}
+2 & 1 \\
+1 & 2 \\
+\end{vmatrix} = (2)(2) - (1)(1) = 3
+$$
+
+$$ x_j = \frac{\det B_j}{\det A} $$
+
+$$ x_1 = \frac{|B_1|}{|A|} = \frac{-6}{3} = -2 $$
+
+$$ x_2 = \frac{|B_2|}{|A|} = \frac{3}{3} = 1 $$
+
+$$ \boxed{x = \begin{bmatrix}{}-2\\1\end{bmatrix}} $$
 
 b.
 
@@ -3248,6 +3279,121 @@ $$
 x_1 + 2x_2 + x_3 = 0 \\
 \quad x_2 + 2x_3 = 0 \\
 $$
+
+_Solution:_
+
+$$
+\left[\begin{array}{ccc|c}
+2 & 1 & 0 & 1 \\
+1 & 2 & 1 & 0 \\
+0 & 1 & 2 & 0 \\
+\end{array}\right]
+$$
+
+$$ |A| =
+\begin{vmatrix}
+2 & 1 & 0 \\
+1 & 2 & 1 \\
+0 & 1 & 2 \\
+\end{vmatrix}
+$$
+
+Use cofactor expansion to find the $|A|$:
+
+$$ |A| =
+2\begin{vmatrix}
+2 & 1 \\
+1 & 2 \\
+\end{vmatrix} -
+1\begin{vmatrix}
+1 & 1 \\
+0 & 2 \\
+\end{vmatrix} +
+0\begin{vmatrix}
+1 & 2 \\
+0 & 1 \\
+\end{vmatrix} = \\
+2[(2)(2) - (1)(1)] - 1[(1)(2) - (1)(0)] + 0 = \\
+2(4 - 1) - 1(2 - 0) =  2(3) - 1(2) = 6 - 2 = 4
+$$
+
+$$ |B_1| =
+\begin{vmatrix}
+1 & 1 & 0 \\
+0 & 2 & 1 \\
+0 & 1 & 2 \\
+\end{vmatrix}
+$$
+
+$$ |B_1| =
+1\begin{vmatrix}
+2 & 1 \\
+1 & 2 \\
+\end{vmatrix} -
+1\begin{vmatrix}
+0 & 1 \\
+0 & 2 \\
+\end{vmatrix} +
+0\begin{vmatrix}
+0 & 2 \\
+0 & 1 \\
+\end{vmatrix} = \\
+1[(2)(2) - (1)(1)] - 1[(0)(2) - (1)(0)] + 0 = \\
+1(4 - 1) - 1(0 - 0) = 1(3) - 0 = 3
+$$
+
+$$ |B_2| =
+\begin{vmatrix}
+2 & 1 & 0 \\
+1 & 0 & 1 \\
+0 & 0 & 2 \\
+\end{vmatrix}
+$$
+
+$$ |B_2| =
+2\begin{vmatrix}
+0 & 1 \\
+0 & 2 \\
+\end{vmatrix} -
+1\begin{vmatrix}
+1 & 1 \\
+0 & 2 \\
+\end{vmatrix} +
+0\begin{vmatrix}
+1 & 0 \\
+0 & 0 \\
+\end{vmatrix} = \\
+2[(0)(2) - (1)(0)] - 1[(1)(2) - (1)(0)] + 0 = \\
+2(0 - 0) - 1(2 - 0) =  -1(2) = -2
+$$
+
+$$ |B_3| =
+\begin{vmatrix}
+2 & 1 & 1 \\
+1 & 2 & 0 \\
+0 & 1 & 0 \\
+\end{vmatrix} =
+2\begin{vmatrix}
+2 & 0 \\
+1 & 0 \\
+\end{vmatrix} -
+1\begin{vmatrix}
+1 & 0 \\
+0 & 0 \\
+\end{vmatrix} +
+1\begin{vmatrix}
+1 & 2 \\
+0 & 1 \\
+\end{vmatrix} = \\
+2[(2)(0) - (0)(1)] - 1[(1)(0) - (0)(0)] + 1[(1)(1) - (2)(0)] = \\
+2(0 - 0) - 1(0 - 0) + 1(1 - 0) = 1
+$$
+
+$$ x_1 = \frac{|B_1|}{|A|}, x_2 = \frac{|B_2|}{|A|}, x_3 = \frac{B_3}{|A|} $$
+
+$$ x_1 = \frac{3}{4}, x_2 = -\frac{2}{4} = -\frac{1}{2}, x_3 = \frac{1}{4} $$
+
+$$ x = \begin{bmatrix}{}\frac{3}{4}\\-\frac{1}{2}\\\frac{1}{4}\end{bmatrix} $$
 
 2. Use Cramer's Rule to solve for $y$ (only). Call the $3$ by $3$ determinant
    $D$:
@@ -3259,6 +3405,26 @@ ax + by = 1 \\
 cx + dy = 0 \\
 $$
 
+_Solution:_
+
+$$
+\left[\begin{array}{cc|c}
+a & b & 1 \\
+c & d & 0 \\
+\end{array}\right]
+$$
+
+$$ |A| = ad - bc $$
+
+$$ |B_2| =
+\begin{vmatrix}
+a & 1 \\
+c & 0 \\
+\end{vmatrix} = (a)(0) - (1)(c) = -c
+$$
+
+$$ y = \frac{|B_2|}{|A|} = -\frac{c}{ad - bc} $$
+
 b.
 
 $$
@@ -3266,6 +3432,62 @@ ax + by + cz = 1 \\
 dx + ey + fz = 0 \\
 gx + hy + iz = 0 \\
 $$
+
+_Solution:_
+
+$$
+\left[\begin{array}{ccc|c}
+a & b & c & 1 \\
+d & e & f & 0 \\
+g & h & i & 0 \\
+\end{array}\right]
+$$
+
+$$ |D| =
+a\begin{vmatrix}
+e & f \\
+h & i \\
+\end{vmatrix} -
+b\begin{vmatrix}
+d & f \\
+g & i \\
+\end{vmatrix} +
+c\begin{vmatrix}
+d & e \\
+g & h \\
+\end{vmatrix} = \\
+a[(e)(i) - (f)(h)] - b[(d)(i) - (f)(g)] + c [(d)(h) - (e)(g)] = \\
+aei - afh - bdi + bfg + cdh - ceg
+$$
+
+$$ |B_2| =
+\begin{vmatrix}
+a & 1 & c \\
+d & 0 & f \\
+g & 0 & i \\
+\end{vmatrix}
+$$
+
+$$ |B_2| =
+a\begin{vmatrix}
+0 & f \\
+0 & i \\
+\end{vmatrix} -
+1\begin{vmatrix}
+d & f \\
+g & i \\
+\end{vmatrix} +
+c\begin{vmatrix}
+d & 0 \\
+g & 0 \\
+\end{vmatrix} = \\
+a[(0)(i) - (f)(0)] - 1[(d)(i) - (f)(g)] + c[(d)(0) - (0)(g)] = \\
+-di + fg
+$$
+
+$$ y = \frac{|B_2|}{|D|} $$
+
+$$ y = -\frac{di - fg}{aei - afh - bdi + bfg + cdh - ceg} $$
 
 3. Cramer's Rule breaks down when $\det A = 0$. Example (a) has no solution
    while (b) has infinitely many. What are the ratios
@@ -3278,12 +3500,89 @@ $$
 4x_1 + 6x_2 = 1 \quad (\text{parallel lines}) \\
 $$
 
+_Solution:_
+
+$$
+\left[\begin{array}{cc|c}
+2 & 3 & 1 \\
+4 & 6 & 1 \\
+\end{array}\right]
+$$
+
+$$ |A| =
+\begin{vmatrix}
+2 & 3 \\
+4 & 6 \\
+\end{vmatrix} = \\
+(2)(6) - (3)(4) = 0
+$$
+
+$$ |B_1| =
+\begin{vmatrix}
+1 & 3 \\
+1 & 6 \\
+\end{vmatrix} = \\
+(1)(6) - (3)(1) = 3
+$$
+
+$$ |B_2| =
+\begin{vmatrix}
+2 & 1 \\
+4 & 1 \\
+\end{vmatrix} = \\
+(2)(1) - (1)(4) = -2
+$$
+
+$$ x_1 = \frac{|B_1|}{|A|} = \frac{3}{0} \to \text{undefined} $$
+
+$$ x_2 = \frac{|B_2|}{|A|} = \frac{-2}{0} \to \text{undefined} $$
+
+Since every $x_j = \dfrac{|B_j|}{|A|}$, and $|A| = 0$, every $x_j$ is undefined
+(_i.e._ no solution).
+
 b.
 
 $$
 2x_1 + 3x_2 = 1 \\
 4x_1 + 6x_2 = 2 \quad (\text{same lines}) \\
 $$
+
+_Solution:_
+
+$$
+\left[\begin{array}{cc|c}
+2 & 3 & 1 \\
+4 & 6 & 2 \\
+\end{array}\right]
+$$
+
+$$ |A| =
+\begin{vmatrix}
+2 & 3 \\
+4 & 6 \\
+\end{vmatrix} = \\
+(2)(6) - (3)(4) = 0
+$$
+
+$$ |B_1| =
+\begin{vmatrix}
+1 & 3 \\
+2 & 6 \\
+\end{vmatrix} =
+(1)(6) - (3)(2) = 0
+$$
+
+$$ |B_2| =
+\begin{vmatrix}
+2 & 1 \\
+4 & 2 \\
+\end{vmatrix} =
+(2)(2) - (1)(4) = 0
+$$
+
+As indicated, these are the same line (just one vector is scaled by $2$), this
+results in every $x_j = \dfrac{|B_j|}{|A|} = \dfrac{0}{0}$, which means that
+there are infinitely many solutions.
 
 4. _Quick proof of Cramer's rule._ The determinant is a linear function of
    column $1$. It is zero if two columns are equal. When
@@ -3305,11 +3604,73 @@ $$
 
 a. What formula for $x_1$ comes from left side $=$ right side?
 
+_Solution:_
+
+$$ x_1 =
+\frac{\begin{vmatrix}
+b & a_2 & a_3 \\
+\end{vmatrix}}{|A|}
+$$
+
 b. What steps lead to the middle equation?
+
+_Solution:_
+
+Think on this briefly:
+
+$$
+\left[\begin{array}{ccc|c}
+a_1 & a_2 & a_3 & b \\
+\end{array}\right]
+$$
+
+$$
+\begin{vmatrix}
+b & a_2 & a_3 \\
+\end{vmatrix}
+$$
+
+We know $b = x_1a_1 + x_2a_2 + x_3a_3$, so:
+
+$$
+\begin{vmatrix}
+x_1a_1 + x_2a_2 + x_3a_3 & a_2 & a_3 \\
+\end{vmatrix}
+$$
+
+Split each column into three pieces:
+
+$$
+\begin{vmatrix}
+x_1a_1 + x_2a_2 + x_3a_3 & a_2 & a_3 \\
+\end{vmatrix} =
+x_1\begin{vmatrix}a_1 & a_2 & a_3\end{vmatrix} + x_2\begin{vmatrix}a_2 & a_2 & a_3\end{vmatrix} + x_3\begin{vmatrix}a_3 & a_2 & a_3\end{vmatrix}
+$$
+
+The last two determinants are $0$ because of repeated columns, leaving
+$x_1\begin{vmatrix}a_1 & a_2 & a_3\end{vmatrix}$, which is $x_1|A|$.
 
 5. If the right side $b$ is the first column of $A$, solve the $3$ by $3$ system
    $Ax = b$. How does each determinant in Cramer's Rule lead to this solution
    $x$?
+
+_Solution:_
+
+You could write this out, but think on this carefully and just describe it
+abstractly.
+
+Since $b$ is the first column of $A$ (and also the solution $b$), it stands to
+reason that this system is singular, and the columns of $Ax = b$ are not
+independent.
+
+When finding $x_1 = \dfrac{|B_1|}{|A|}$, this is
+$x_1 = \dfrac{|B_1|}{|B_1|} = 1$, since the substitution of $b$ into $a_{i1}$
+does not change $A$, and thus does not change $|A|$.
+
+Then, when finding $x_2, x_3$, because the remaining systems are singular, it
+follows that $x_2 = 0, x_3 = 0$, since the determinants $|B_2|, |B_3|$ both
+equal $0$. Thus for any 3 by 3 system where $b$ is the first column of $A$ in
+$Ax = b$, the solution will always be $x = (1, 0, 0)$.
 
 **Problems 6-15 are about $A^{-1} = \dfrac{C^{\mathbf{T}}}{\det A}$. Remember to
 transpose $C$.**
@@ -3327,6 +3688,135 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+The hardest part is simply finding $C$, so let's do that first.
+
+$$ C_{ij} = (-1)^{i + j} \cdot |M| $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot
+\begin{vmatrix}
+3 & 0 \\
+7 & 1 \\
+\end{vmatrix} =
+1[(3)(1) - (0)(7)] = 3
+$$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot
+\begin{vmatrix}
+0 & 0 \\
+0 & 1 \\
+\end{vmatrix} =
+-1[(0)(1) - (0)(0)] = 0
+$$
+
+$$ C_{(1)(3)} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+0 & 3 \\
+0 & 7 \\
+\end{vmatrix} =
+1[(0)(7) - (3)(0)] = 0
+$$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot
+\begin{vmatrix}
+2 & 0 \\
+7 & 1 \\
+\end{vmatrix} =
+-1[(2)(1) - (0)(7)] = -2
+$$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot
+\begin{vmatrix}
+1 & 0 \\
+0 & 1 \\
+\end{vmatrix} =
+1[(1)(1) - (0)(0)] = 1
+$$
+
+$$ C_{(2)(3)} = (-1)^{(2) + (3)} \cdot
+\begin{vmatrix}
+1 & 2 \\
+0 & 7 \\
+\end{vmatrix} =
+-1[(1)(7) - (2)(0)] = -7
+$$
+
+$$ C_{(3)(1)} = (-1)^{(3) + (1)} \cdot
+\begin{vmatrix}
+2 & 0 \\
+3 & 0 \\
+\end{vmatrix} =
+1[(2)(0) - (0)(3)] = 0
+$$
+
+$$ C_{(3)(2)} = (-1)^{(3) + (2)} \cdot
+\begin{vmatrix}
+1 & 0 \\
+0 & 0 \\
+\end{vmatrix} =
+-1[(1)(0) - (0)(0)] = 0
+$$
+
+$$ C_{(3)(3)} = (-1)^{(3) + (3)} \cdot
+\begin{vmatrix}
+1 & 2 \\
+0 & 3 \\
+\end{vmatrix} =
+1[(1)(3) - (2)(0)] = 3
+$$
+
+Thus $C$ is:
+
+$$ C =
+\left[\begin{array}{rrr}
+3 & 0 & 0 \\
+-2 & 1 & -7 \\
+0 & 0 & 3 \\
+\end{array}\right]
+$$
+
+$$ C^{\mathbf{T}} =
+\left[\begin{array}{rrr}
+3 & -2 & 0 \\
+0 & 1 & 0 \\
+0 & -7 & 3 \\
+\end{array}\right]
+$$
+
+$|A|$ is easily found by elimination rather than by Cramer's rule here.
+
+$$ A =
+\left[\begin{array}{ccc}
+1 & 2 & 0 \\
+0 & 3 & 0 \\
+0 & 7 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+1 & 2 & 0 \\
+0 & 3 & 0 \\
+0 & 0 & 1 \\
+\end{array}\right] = U
+$$
+
+$$ |A| = (1)(3)(1) = 3 $$
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ A^{-1} =
+\frac{1}{3}
+\left[\begin{array}{rrr}
+3 & -2 & 0 \\
+0 & 1 & 0 \\
+0 & -7 & 3 \\
+\end{array}\right] =
+\left[\begin{array}{rrr}
+1 & -\frac{2}{3} & 0 \\
+0 & \frac{1}{3} & 0 \\
+0 & -\frac{7}{3} & 1 \\
+\end{array}\right]
+$$
+
 b.
 
 $$ A =
@@ -3337,8 +3827,157 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+Since $A$ is symmetric, this means that $A = A^{\mathbf{T}}$. Thus, it stands to
+reason that $C_{ij} = C_{ji}$. In essence, we don't have to compute all 9
+cofactors, and can indeed just compute the diagonals and the upper three
+cofactors (which will then be mirrored below the diagonal).
+
+$$ C_{ij} = (-1)^{i + j} \cdot |M| $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot
+\begin{vmatrix}
+2 & -1 \\
+-1 & 2 \\
+\end{vmatrix} =
+1[(2)(2) - (-1)(-1)] = 3
+$$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot
+\begin{vmatrix}
+-1 & -1 \\
+0 & 2 \\
+\end{vmatrix} =
+-1[(-1)(2) - (-1)(0)] = 2
+$$
+
+$$ C_{(1)(3)} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+-1 & 2 \\
+0 & -1 \\
+\end{vmatrix} =
+1[(-1)(-1) - (2)(0)] = 1
+$$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot
+\begin{vmatrix}
+2 & 0 \\
+0 & 2 \\
+\end{vmatrix} =
+1[(2)(2) - (0)(0)] = 4
+$$
+
+$$ C_{(2)(3)} = (-1)^{(2) + (3)} \cdot
+\begin{vmatrix}
+2 & -1 \\
+0 & -1 \\
+\end{vmatrix} =
+-1[(2)(-1) - (-1)(0)] = 2
+$$
+
+$$ C_{(3)(3)} = (-1)^{(3) + (3)} \cdot
+\begin{vmatrix} =
+2 & -1 \\
+-1 & 2 \\
+\end{vmatrix} =
+1[(2)(2) - (-1)(-1)] = 3
+$$
+
+$$ C =
+\left[\begin{array}{rrr}
+3 & 2 & 1 \\
+2 & 4 & 2 \\
+1 & 2 & 3 \\
+\end{array}\right] = C^{\mathbf{T}}
+$$
+
+Again, finding $U$ is easier than using Cramer's rule, so:
+
+$$ A =
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+0 & \frac{3}{2} & -1 \\
+0 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+0 & \frac{3}{2} & -1 \\
+0 & 0 & \frac{4}{3} \\
+\end{array}\right] = U
+$$
+
+$$ |A| = (2)\left(\frac{3}{2}\right)\left(\frac{4}{3}\right) = 4 $$
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ A^{-1} =
+\frac{1}{4}
+\left[\begin{array}{rrr}
+3 & 2 & 1 \\
+2 & 4 & 2 \\
+1 & 2 & 3 \\
+\end{array}\right] =
+\left[\begin{array}{rrr}
+\frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\
+\frac{2}{4} & 1 & \frac{1}{2} \\
+\frac{1}{4} & \frac{1}{2} & \frac{3}{4} \\
+\end{array}\right]
+$$
+
 7. If all the cofactors are zero, how do you know that $A$ has no inverse? If
    none of the cofactors are zero, is $A$ sure to be invertible?
+
+_Solution:_
+
+_If all the cofactors are zero, how do you know that $A$ has no inverse?:_
+
+If all cofactors are $0$, then the formula
+$A^{-1} = \dfrac{C^{\mathbf{T}}}{|A|}$ means that $A^{-1} = \mathbf{0}$. But
+then that means that $AA^{-1} = A\mathbf{0} \neq I$. Since $AA^{-1} = I$ must
+hold, it follows that $A^{-1}$ does not exist, and thus $A$ has no inverse.
+
+_If none of the cofactors are zero, is $A$ sure to be invertible?:_
+
+No, consider:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ C_{ij} = (-1)^{i + j} \cdot |M| $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot |1| = 1 $$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot |1| = -1 $$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot |1| = -1 $$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot |1| = 1 $$
+
+$$ C =
+\left[\begin{array}{rr}
+1 & -1 \\
+-1 & 1 \\
+\end{array}\right] = C^{\mathbf{T}}
+$$
+
+Note that none of the entries of $C$ are $0$.
+
+$$ |A| = (1)(1) - (1)(1) = 0 $$
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+Since $|A| = 0$, we know that $A^{-1}$ is undefined, and thus $A$ is not
+invertible.
 
 8. Find the cofactors of $A$ and multiply $AC^{\mathbf{T}}$ to find $\det A$:
 
@@ -3354,7 +3993,7 @@ and
 
 $$ C =
 \left[\begin{array}{rrr}
-6 & -3 - 0 \\
+6 & -3 & 0 \\
 . & . & . \\
 . & . & . \\
 \end{array}\right]
@@ -3366,21 +4005,410 @@ $$ AC^{\mathbf{T}} = \text{\_\_\_\_} $$
 
 If you change $4$ to $100$, why is $\det A$ unchanged?
 
+_Solution:_
+
+_Find the cofactors of $A$ and multiply $AC^{\mathbf{T}}$ to find $\det A$:_
+
+$$ C_{ij} = (-1)^{i + j} \cdot |M| $$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot
+\begin{vmatrix}
+1 & 4 \\
+2 & 5 \\
+\end{vmatrix} = -1[(1)(5) - (4)(2)] = 3
+$$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot
+\begin{vmatrix}
+1 & 4 \\
+1 & 5 \\
+\end{vmatrix} = 1[(1)(5) - (4)(1)] = 1
+$$
+
+$$ C_{(2)(3)} = (-1)^{(2) + (3)} \cdot
+\begin{vmatrix}
+1 & 1 \\
+1 & 2 \\
+\end{vmatrix} = -1[(1)(2) - (1)(1)] = -1
+$$
+
+$$ C_{(3)(1)} = (-1)^{(3) + (1)} \cdot
+\begin{vmatrix}
+1 & 4 \\
+2 & 2 \\
+\end{vmatrix} = 1[(1)(2) - (4)(2)] = -6
+$$
+
+$$ C_{(3)(2)} = (-1)^{(3) + (2)} \cdot
+\begin{vmatrix}
+1 & 4 \\
+1 & 2 \\
+\end{vmatrix} = -1[(1)(2) - (4)(1)] = 2
+$$
+
+$$ C_{(3)(3)} = (-1)^{(3) + (3)} \cdot
+\begin{vmatrix}
+1 & 1 \\
+1 & 2 \\
+\end{vmatrix} = 1[(1)(2) - (1)(1)] = 1
+$$
+
+$$ C =
+\left[\begin{array}{rrr}
+6 & -3 & 0 \\
+3 & 1 & -1 \\
+-6 & 2 & 1 \\
+\end{array}\right]
+$$
+
+$$ C^{\mathbf{T}} =
+\left[\begin{array}{rrr}
+6 & 3 & -6 \\
+-3 & 1 & 2 \\
+0 & -1 & 1 \\
+\end{array}\right]
+$$
+
+$$ |A| = AC^{\mathbf{T}} $$
+
+$$ |A| =
+\left[\begin{array}{ccc}
+1 & 1 & 4 \\
+1 & 2 & 2 \\
+1 & 2 & 5 \\
+\end{array}\right]
+\left[\begin{array}{rrr}
+6 & 3 & -6 \\
+-3 & 1 & 2 \\
+0 & -1 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{ccc}
+3 & 0 & 0 \\
+0 & 3 & 0 \\
+0 & 0 & 3 \\
+\end{array}\right] = 3I \to |A| = 3
+$$
+
+_If you change $4$ to $100$, why is $\det A$ unchanged?:_
+
+$$ C_{13} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+1 & 2 \\
+1 & 2 \\
+\end{vmatrix} = 1[(1)(2) - (1)(2)] = 0
+$$
+
+This makes sense, since changing the value at $A_{13}$ does not change $C_{13}$,
+and thus does not change $|A|$.
+
 9. Suppose $\det A = 1$ and you know all the cofactors in $C$. How can you find
    $A$?
 
+_Solution:_
+
+Simply transpose $C$ and use the formula $A^{-1} = \dfrac{C^{\mathbf{T}}}{|A|}$:
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ |A|A^{-1} = C^{\mathbf{T}} $$
+
+Now, we know $|A| = 1$, so:
+
+$$ A^{-1} = C^{\mathbf{T}} $$
+
+$$ (A^{-1})^{-1} = (C^{\mathbf{T}})^{-1} $$
+
+$$ A = (C^{\mathbf{T}})^{-1} $$
+
 10. From the formula $AC^{\mathbf{T}} = (\det A)I$ show that
     $\det C = (\det A)^{n - 1}$.
+
+_Solution:_
+
+Starting with the right-hand side:
+
+$$ = |A|I $$
+
+Consider that $|A|$ is just some scalar number, and when applied to $I$, we know
+we have a $n \times n$ matrix with $|A|$ along the main diagonal. By rule 3a for
+the properties of determinants, we can then ascertain that this matrix $|A|I$
+has a determinant of $|A|^n|I|$ since we can factor out the $|A|$ from $I$ for
+each $n$, and then simply:
+
+$$ = |A|^n(1) = |A|^n $$
+
+Now, on the left-hand side:
+
+$$ |AC^{\mathbf{T}}| = |A||C| $$
+
+By the product rule for determinants, and also the transpose rule for
+determinants.
+
+Now, combining both sides we get:
+
+$$ |A||C| = |A|^n $$
+
+By algebra (division/exponents):
+
+$$ |C| = |A|^{n - 1} $$
 
 11. If all entries of $A$ are integers, and $\det A = 1$ or $-1$, prove that all
     entries of $A^{-1}$ are integers. Give a $2$ by $2$ example with no zero
     entries.
 
+_Solution:_
+
+_If all entries of $A$ are integers, and $\det A = 1$ or $-1$, prove that all
+entries of $A^{-1}$ are integers:_
+
+**Proof:**
+
+Suppose $A$ is any square matrix where all entries are integers. Furthermore
+suppose $|A| = 1$ or $|A| = -1$.
+
+It is to be shown that all entries of $A^{-1}$ are integers.
+
+By the definition of cofactors, it is known that:
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+By the supposition $|A| = 1$ or $|A| = -1$, thus:
+
+$$ A^{-1} = \pm C^{\mathbf{T}} $$
+
+Consider the cofactor formula for each entry of $C$:
+
+$$ C_{ij} = (-1)^{i + j} \cdot |M| $$
+
+Where $M$ is the determinant of each submatrix of $A$ after the $i$ row and $j$
+column are removed. Since $M$ is a submatrix of $A$, it follows by the
+supposition that each entry of $M$ is an integer.
+
+When taking the determinant, $|M|$, the entries of $M$ are summed and
+multiplied, and by the sum and product rules for integers, this
+product/determinant is an integer. Multiplying this integer, $|M|$ by
+$(-1)^{i + j}$ still results in an integer (by the product rule again).
+
+Thus it follows that every entry of $C$ is an integer, and also that every entry
+of $C^{\mathbf{T}}$ is an integer.
+
+Since it has been demonstrated that $A^{-1} = \pm C^{\mathbf{T}}$, it can be
+concluded that all entries of $A^{-1}$ are integers.
+
+This is what was to be shown.
+
+Q.E.D.
+
+_Give a $2$ by $2$ example with no zero entries:_
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 1 \\
+3 & 4 \\
+\end{array}\right]
+$$
+
+$$ A^{-1} = \pm C^{\mathbf{T}} $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot |4| = 1(4) = 4 $$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (1)} \cdot |3| = -1(3) = -3 $$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot |1| = -1(1) = -1 $$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot |1| = 1(1) = 1 $$
+
+$$ C =
+\left[\begin{array}{rr}
+4 & -3 \\
+-2 & 1 \\
+\end{array}\right]
+$$
+
+$$ C^{\mathbf{T}} =
+\left[\begin{array}{rr}
+4 & -2 \\
+-3 & 1 \\
+\end{array}\right]
+$$
+
+$$ |A| = (1)(4) - (3)(1) = 1 $$
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ A^{-1} = C^{\mathbf{T}} $$
+
+And note that every $C^{\mathbf{T}}_{ij}$ is an integer.
+
 12. If all entries of $A$ and $A^{-1}$ are integers, prove that $\det A = 1$ or
     $-1$. Hint: What is $\det A$ times $\det A^{-1}$?
 
+_Solution:_
+
+Suppose $A$ is any square matrix where all entries of both $A$ and $A^{-1}$ are
+integers.
+
+It is to be demonstrated that $|A| = \pm 1$.
+
+Consider the identity formula for $A$ and $A^{-1}$:
+
+$$ AA^{-1} = I $$
+
+Take the determinant of both sides:
+
+$$ |AA^{-1}| = |I| $$
+
+By the product rule for determinants:
+
+$$ |A||A^{-1}| = |I| $$
+
+By rule 1 for the property of determinants:
+
+$$ |A||A^{-1}| = 1 $$
+
+By the supposition, every entry of $A$ is an integer. The determinant of any
+matrix is calculated by the summation and multiplication of the entries of said
+matrix. Since $A$ contains only integers, by the product and sum of integers, it
+can be ascertained that $|A|$ is an integer.
+
+Similar reasoning can be applied to ascertain that $|A^{-1}|$ is an integer. By
+the product identity where any two integers $x, y$ are multiplied together and
+produce $1$:
+
+$$ xy = 1 \Rightarrow [x = 1 \wedge y = 1] \vee [x = -1 \wedge y = -1] $$
+
+In essence, either both $|A|$ and $|A^{-1}|$ equal $1$, or both $|A|$ and
+$|A^{-1}|$ equal $-1$, and this means that $|A| = \pm 1$.
+
+This is what was to be demonstrated.
+
+Q.E.D.
+
 13. Complete the calculation of $A^{-1}$ by cofactors that was started in
     Example 5.
+
+For reference Example 5 states:
+
+Suppose a rectangular box ($90\degree$ angles) has side lengths $r, s$, and $t$.
+Its volume is $r$ times $s$ times $t$. The diagonal matrix $A$ with entries
+$r, s$, and $t$ produces those three sides. Then $\det A$ also equals the volume
+$rst$.
+
+_Solution:_
+
+By the supposition, $A$ is:
+
+$$ A =
+\left[\begin{array}{ccc}
+r & 0 & 0 \\
+0 & s & 0 \\
+0 & 0 & t \\
+\end{array}\right]
+$$
+
+By the definition of determinant, any upper triangular matrix $U$ can be
+utilized to find the determinant of its corresponding original matrix $A$, by
+multiplying its main diagonal (as long as there are $0$'s below the main
+diagonal, defining $U$). This is the direct case for $A$ in this example, and
+thus $\det A = rst$.
+
+We are tasked with finding $A^{-1}$ by the cofactor formula:
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ C_{(i)(j)} = (-1)^{(i) + (j)} \cdot |M| $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot
+\begin{vmatrix}
+s & 0 \\
+0 & t \\
+\end{vmatrix} = 1[(s)(t) - (0)(0)] = st
+$$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot
+\begin{vmatrix}
+0 & 0 \\
+0 & t \\
+\end{vmatrix} = -1[(0)(t) - (0)(0)] = 0
+$$
+
+$$ C_{(1)(3)} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+0 & s \\
+0 & 0 \\
+\end{vmatrix} = 1[(0)(0) - (s)(0)] = 0
+$$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot
+\begin{vmatrix}
+0 & 0 \\
+0 & t \\
+\end{vmatrix} = -1[(0)(t) - (0)(0)] = 0
+$$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot
+\begin{vmatrix}
+r & 0 \\
+0 & t \\
+\end{vmatrix} = 1[(r)(t) - (0)(0)] = rt
+$$
+
+$$ C_{(2)(3)} = (-1)^{(2) + (3)} \cdot
+\begin{vmatrix}
+r & 0 \\
+0 & 0 \\
+\end{vmatrix} = -1[(r)(0) - (0)(0)] = 0
+$$
+
+$$ C_{(3)(1)} = (-1)^{(3) + (1)} \cdot
+\begin{vmatrix}
+0 & 0 \\
+s & 0 \\
+\end{vmatrix} = 1[(0)(0) - (0)(s)] = 0
+$$
+
+$$ C_{(3)(2)} = (-1)^{(3) + (2)} \cdot
+\begin{vmatrix}
+r & 0 \\
+0 & 0 \\
+\end{vmatrix} = -1[(r)(0) - (0)(0)] = 0
+$$
+
+$$ C_{(3)(3)} = (-1)^{(3) + (3)} \cdot
+\begin{vmatrix}
+r & 0 \\
+0 & s \\
+\end{vmatrix} = 1[(r)(s) - (0)(0)] = rs
+$$
+
+$$ C =
+\left[\begin{array}{ccc}
+st & 0 & 0 \\
+0 & rt & 0 \\
+0 & 0 & rs \\
+\end{array}\right] = C^{\mathbf{T}}
+$$
+
+$$ A^{-1} = \frac{C^{\mathbf{T}}}{|A|} $$
+
+$$ A^{-1} =
+\frac{1}{rst}
+\left[\begin{array}{ccc}
+st & 0 & 0 \\
+0 & rt & 0 \\
+0 & 0 & rs \\
+\end{array}\right] =
+\left[\begin{array}{ccc}
+\frac{1}{r} & 0 & 0 \\
+0 & \frac{1}{s} & 0 \\
+0 & 0 & \frac{1}{t} \\
+\end{array}\right] =
+\left[\begin{array}{ccc}
+r^{-1} & 0 & 0 \\
+0 & s^{-1} & 0 \\
+0 & 0 & t^{-1} \\
+\end{array}\right]
+$$
 
 14. $L$ is lower triangular and $S$ is symmetric. Assume they are invertible:
 
@@ -3405,14 +4433,164 @@ $$
 a. Which three cofactors of $L$ are zero? Then $L^{-1}$ is also lower
 triangular.
 
+_Solution:_
+
+$C_{21}, C_{31}, C_{32}$
+
 b. Which three pairs of cofactors of $S$ are equal? Then $S^{-1}$ is also
 symmetric.
 
+_Solution:_
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot
+\begin{vmatrix}
+c & e \\
+e & f \\
+\end{vmatrix} = 1[(c)(f) - (e)(e)] = cf - e^2
+$$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot
+\begin{vmatrix}
+b & e \\
+d & f \\
+\end{vmatrix} = -1[(b)(f) - (e)(d)] = ed - bf
+$$
+
+$$ C_{(1)(3)} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+b & c \\
+d & e \\
+\end{vmatrix} = 1[(b)(e) - (c)(d)] = be - cd
+$$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot
+\begin{vmatrix}
+b & d \\
+e & f \\
+\end{vmatrix} = -1[(b)(f) - (d)(e)] = de - bf
+$$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot
+\begin{vmatrix}
+a & d \\
+d & f \\
+\end{vmatrix} = 1[(a)(f) - (d)(d)] = af - d^2
+$$
+
+$$ C_{(2)(3)} = (-1)^{(2) + (3)} \cdot
+\begin{vmatrix}
+a & b \\
+d & e \\
+\end{vmatrix} = -1[(a)(e) - (b)(d)] = bd - ae
+$$
+
+$$ C_{(3)(1)} = (-1)^{(3) + (1)} \cdot
+\begin{vmatrix}
+b & d \\
+c & e \\
+\end{vmatrix} = 1[(b)(e) - (d)(c)] = be - dc
+$$
+
+$$ C_{(3)(2)} = (-1)^{(3) + (2)} \cdot
+\begin{vmatrix}
+a & d \\
+b & e \\
+\end{vmatrix} = -1[(a)(e) - (d)(b)] = db - ae
+$$
+
+$$ C_{(3)(3)} = (-1)^{(3) + (3)} \cdot
+\begin{vmatrix}
+a & b \\
+b & c \\
+\end{vmatrix} = 1[(a)(c) - (b)(b)] = ac - b^2
+$$
+
+$$ C =
+\left[\begin{array}{ccc}
+cf - e^2 & de - bf & be - cd \\
+de - bf & af - d^2 & bd - ae \\
+be - cd & bd - ae & ac - b^2 \\
+\end{array}\right]
+$$
+
+$C_{12} = C_{21}, C_{13} = C_{32}, C_{23} = C_{32}$
+
 c. The cofactor matrix $C$ of an orthogonal $Q$ will be ____. Why?
+
+_Solution:_
+
+Consider:
+
+$$ Q^{-1} = \frac{C^{\mathbf{T}}}{|Q|} $$
+
+$$ Q^{-1}|Q| = C^{\mathbf{T}} $$
+
+$$ (Q^{-1})^{\mathbf{T}}|Q| = C $$
+
+By the definition of orthogonal matrix $Q$:
+
+$$ Q^{-1} = Q^{\mathbf{T}} $$
+
+Thus, by substitution:
+
+$$ (Q^{-1})^{\mathbf{T}}|Q| = C $$
+
+$$ (Q^{T})^{\mathbf{T}}|Q| = C $$
+
+$$ Q|Q| = C $$
+
+Now, consider that:
+
+$$ QQ^{-1} = I $$
+
+And since:
+
+$$ Q^{\mathbf{T}} = Q^{-1} $$
+
+This means that:
+
+$$ QQ^{\mathbf{T}} = I $$
+
+Now take determinants of both sides:
+
+$$ |QQ^{\mathbf{T}}| = |I| $$
+
+By the product property of determinants, and the identity property of
+determinants:
+
+$$ |Q||Q^{\mathbf{T}}| = 1 \Rightarrow |Q| = \pm 1 $$
+
+Now, by substitution to our earlier formula:
+
+$$ Q|Q| = C $$
+
+$$ \pm Q = C $$
+
+It can be concluded that $C$ is also orthogonal since $\pm 1 \cdot Q$ does not
+change the orthogonal property of $Q$.
 
 15. For $n = 5$ the matrix $C$ contains ____ cofactors. Each $4$ by $4$ cofactor
     contains ____ terms and each term needs ____ multiplications. Compare with
     $5^3 = 125$ for the Gauss-Jordan computation of $A^{-1}$ in Section 2.4.
+
+_Solution:_
+
+_For $n = 5$ the matrix $C$ contains (?) cofactors:_
+
+$5^2 = 25$
+
+_Each $4$ by $4$ cofactor contains (?) terms and each term needs (?)
+multiplications:_
+
+$4! = 24$; $3$
+
+_Compare with $5^3 = 125$ for the Gauss-Jordan computation of $A^{-1}$ in
+Section 2.4.:_
+
+$$ 25 \times 24 \times 3 = 1800 $$
+
+So $1800$ computations are needed using the Cofactor formula to find $A^{-1}$ vs
+$125$ for Gauss-Jordan.
 
 **Problems 16-26 are about area and volume by determinants.**
 
@@ -3420,26 +4598,183 @@ c. The cofactor matrix $C$ of an orthogonal $Q$ will be ____. Why?
 
 a. Find the area of the parallelogram with edges $v = (3, 2)$ and $w = (1, 4)$.
 
+_Solution:_
+
+$$ \text{Area} =
+\begin{vmatrix}
+3 & 1 \\
+2 & 4 \\
+\end{vmatrix} = (3)(4) - (1)(2) = 12 - 2 = 10
+$$
+
 b. Find the area of the triangle with sides $v, w$, and $v + w$. Draw it.
 
+_Solution:_
+
+$$ \text{Area} = 5 $$
+
 c. Find the area of the triangle with sides $v, w$, and $w - v$. Draw it.
+
+_Solution:_
+
+$$ \text{Area} = 5 $$
 
 17. A box has edges from $(0, 0, 0)$ to $(3, 1, 1)$ and $(1, 3, 1)$ and
     $(1, 1, 3)$. Find its volume. Also find the area of each parallelogram face
     using $\| u \times v \|$.
+
+_Solution:_
+
+_Find its volume:_
+
+$$ \text{Volume} =
+\begin{vmatrix}
+3 & 1 & 1 \\
+1 & 3 & 1 \\
+1 & 1 & 3 \\
+\end{vmatrix}
+$$
+
+$$
+\left[\begin{array}{ccc}
+3 & 1 & 1 \\
+1 & 3 & 1 \\
+1 & 1 & 3 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+3 & 1 & 1 \\
+0 & \frac{8}{3} & \frac{2}{3} \\
+1 & 1 & 3 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+3 & 1 & 1 \\
+0 & \frac{8}{3} & \frac{2}{3} \\
+0 & \frac{2}{3} & \frac{8}{3} \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{ccc}
+3 & 1 & 1 \\
+0 & \frac{8}{3} & \frac{2}{3} \\
+0 & 0 & \frac{5}{2} \\
+\end{array}\right] = U
+$$
+
+$$ \text{Volume} = (3)\left(\frac{8}{3}\right)\left(\frac{5}{2}\right) = 20 $$
+
+_Also find the area of each parallelogram face using $\| u \times v \|$:_
+
+$$ \text{Area of faces} = \text{cross product} =
+\begin{vmatrix}
+i & j & k \\
+3 & 1 & 1 \\
+1 & 3 & 1 \\
+\end{vmatrix}
+$$
+
+$$ = [(1)(1) - (1)(3)]i + [(1)(1) - (3)(1)]j + [(3)(3) - (1)(1)]k $$
+
+$$ = -2i - 2j + 8k $$
+
+$$ \text{length} = \sqrt{(-2)^2 + (-2)^2 + (8)^2} = 6\sqrt{2} $$
 
 18.
 
 a. The corners of a triangle are $(2, 1)$ and $(3, 4)$ and $(0, 5)$. What is the
 area?
 
+_Solution:_
+
+Using determinant area of a triangle formula:
+
+$$ \text{Area} =
+\frac{1}{2}
+\begin{vmatrix}
+2 & 1 & 1 \\
+3 & 4 & 1 \\
+0 & 5 & 1 \\
+\end{vmatrix}
+$$
+
+$$
+\left[\begin{array}{ccc}
+2 & 1 & 1 \\
+3 & 4 & 1 \\
+0 & 5 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+2 & 1 & 1 \\
+0 & \frac{5}{2} & -\frac{1}{2} \\
+0 & 5 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+2 & 1 & 1 \\
+0 & \frac{5}{2} & -\frac{1}{2} \\
+0 & 0 & 2 \\
+\end{array}\right] = U
+$$
+
+$$ \text{Area} = \frac{1}{2}(2)\left(\frac{5}{2}\right)(2) = 5 $$
+
 b. Add a corner at $(-1, 0)$ to make a lopsided region (four sides). Find the
 area.
+
+_Solution:_
+
+$$ \text{New Area} =
+5 +
+\frac{1}{2}
+\begin{vmatrix}
+2 & 1 & 1 \\
+0 & 5 & 1 \\
+-1 & 0 & 1 \\
+\end{vmatrix}
+$$
+
+$$
+\left[\begin{array}{rrr}
+2 & 1 & 1 \\
+0 & 5 & 1 \\
+-1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & 1 & 1 \\
+0 & 5 & 1 \\
+0 & \frac{1}{2} & \frac{3}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & 1 & 1 \\
+0 & 5 & 1 \\
+0 & 0 & \frac{7}{5} \\
+\end{array}\right] = U
+$$
+
+$$ \text{New Area} = 5 + \frac{1}{2}(2)(5)\left(\frac{7}{5}\right) = 12 $$
 
 19. The parallelogram with sides $(2, 1)$ and $(2, 3)$ has the same area as the
     parallelogram with sides $(2, 2)$ and $(1, 3)$. Find those areas from $2$ by
     $2$ determinants and say why they must be equal. (I can't see why from a
     picture. Please write to me if you do.)
+
+$$
+\begin{vmatrix}
+2 & 2 \\
+1 & 3 \\
+\end{vmatrix} = (2)(3) - (2)(1) = 6 - 2 = 4
+$$
+
+$$
+\begin{vmatrix}
+2 & 1 \\
+2 & 3 \\
+\end{vmatrix} = (2)(3) - (1)(2) = 6 - 2 = 4
+$$
+
+They are equal because they are transpose of each other and
+$|A| = |A^{\mathbf{T}}|$.
+
+(LEFT OFF HERE.)
 
 20. The Hadamard matrix $H$ has orthogonal rows. The box is a hypercube!
 
