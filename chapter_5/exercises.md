@@ -4774,8 +4774,6 @@ $$
 They are equal because they are transpose of each other and
 $|A| = |A^{\mathbf{T}}|$.
 
-(LEFT OFF HERE.)
-
 20. The Hadamard matrix $H$ has orthogonal rows. The box is a hypercube!
 
 What is
@@ -4789,32 +4787,217 @@ $$ |H| =
 \end{vmatrix} = \text{volume of a hypercube in } \R^4\text{?}
 $$
 
+_Solution:_
+
+The edges of the hypercube have length $\sqrt{1 + 1 + 1 + 1} = 2$.
+$|H| = 2^4 = 16$.
+
 21. If the columns of a $4$ by $4$ matrix have lengths $L_1, L_2, L_3, L_4$,
     what is the largest possible value for the determinant (based on volume)? If
     all entries of the matrix are $1$ or $-1$, what are those lengths and the
     maximum determinant?
 
+_Solution:_
+
+_If the columns of a $4$ by $4$ matrix have lengths $L_1, L_2, L_3, L_4$, what
+is the largest possible value for the determinant (based on volume)?:_
+
+The largest possible value of the determinant is $L_1L_2L_3L_4$ when the edges
+are orthogonal in $\R^4$.
+
+_If all entries of the matrix are $1$ or $-1$, what are those lengths and the
+maximum determinant?:_
+
+Problem 20 determines that the lengths are $\sqrt{4} = 2$ and the maximum
+determinant is $2^4 = 16$.
+
 22. Show by a picture how a rectangle with area $x_1y_2$ minus a rectangle with
     area $x_2y_1$ produces the same area as our parallelogram.
+
+Omitted.
 
 23. When the edge vectors $a, b, c$ are perpendicular, the volume of the box is
     $\|a\|$ times $\|b\|$ times $\|c\|$. The matrix $A^{\mathbf{T}}A$ is ____.
     Find $\det A^{\mathbf{T}}A$ and $\det A$.
 
+_Solution:_
+
+_The matrix $A^{\mathbf{T}}A$ is (?):_
+
+$$ A^{\mathbf{T}}A =
+\begin{bmatrix}{}a^{\mathbf{T}}\\b^{\mathbf{T}}\\c^{\mathbf{T}}\end{bmatrix}
+\left[\begin{array}{ccc}
+a & b & c \\
+\end{array}\right] =
+\left[\begin{array}{ccc}
+a^{\mathbf{T}}a & 0 & 0 \\
+0 & b^{\mathbf{T}}b & 0 \\
+0 & 0 & c^{\mathbf{T}}c \\
+\end{array}\right]
+$$
+
+Note that the reason for the $0$'s is because the edges are all perpendicular to
+each other.
+
+_Find $\det A^{\mathbf{T}}A$ and $\det A$:_
+
+$$ |A^{\mathbf{T}}A| = a^{\mathbf{T}}ab^{\mathbf{T}}bc^{\mathbf{T}}c $$
+
+Recall that $a^{\mathbf{T}}a = a \cdot a = \|a\|^2$, thus:
+
+$$ |A^{\mathbf{T}}A| = \|a\|^2\|b\|^2\|c\|^2 $$
+
+And now, $|A|$:
+
+$$ |A| = \pm \|a\|\|b\|\|c\| $$
+
 24. The box with edges $i$ and $j$ and $w = 2i + 3j + 4k$ has height ____. What
     is the volume? What is the matrix with this determinant? What is
     $i \times j$ and what is its dot product with $w$?
+
+_Solution:_
+
+_The box with edges $i$ and $j$ and $w = 2i + 3j + 4k$ has height (?):_
+
+The box is $2$ wide, $3$ long, and $4$ tall, so the height is $4$.
+
+_What is the volume?:_
+
+For these types of problems, Strang never makes it clear that the convention of
+$i, j, k$ are _unit_ vectors that fill out the 3 x 3 matrix.
+
+$$ \text{volume} =
+\begin{vmatrix}
+i \\
+j \\
+w \\
+\end{vmatrix}
+$$
+
+$$ \text{volume} =
+\begin{vmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+2 & 3 & 4 \\
+\end{vmatrix}
+$$
+
+$$
+\left[\begin{array}{ccc}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+2 & 3 & 4 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 3 & 4 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 4 \\
+\end{array}\right] = U
+$$
+
+$$ \text{volume} =
+\begin{vmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+2 & 3 & 4 \\
+\end{vmatrix} = (1)(1)(4) = 4
+$$
+
+_What is the matrix with this determinant?:_
+
+$$
+\left[\begin{array}{ccc}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+2 & 3 & 4 \\
+\end{array}\right]
+$$
+
+_What is $i \times j$ and what is its dot product with $w$?:_
+
+$$ i \times j =
+\begin{vmatrix}
+i & j & k \\
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+\end{vmatrix}
+$$
+
+Found via cross product:
+
+$$ [(0)(1) - (0)(1)]i + (-1)[(0)(0) - (1)(0)]j + [(1)(1) - (0)(0)]k = k $$
+
+_dot product with $w$:_
+
+$$ k \cdot w =
+\left[\begin{array}{ccc}
+0 & 0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}2\\3\\4\end{bmatrix} = 4
+$$
 
 25. An $n$-dimensional cube has how many corners? How many edges? How many
     $(n - 1)$-dimensional faces? The cube in $\R^n$ whose edges are the rows of
     $2I$ has volume ____. A hypercube computer has parallel processors at the
     corners with connections along the edges.
 
+_Solution:_
+
+_An $n$-dimensional cube has how many corners?:_
+
+$2^n$
+
+_How many edges?:_
+
+$n2^{n - 1}$
+
+_How many $(n - 1)$-dimensional faces?:_
+
+$2n$
+
+_The cube in $\R^n$ whose edges are the rows of $2I$ has volume (?):_
+
+$2^n$
+
 26. The triangle with corners $(0, 0), (1, 0), (0, 1)$ has area $\dfrac{1}{2}$.
     The pyramid in $\R^3$ with four corners
     $(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)$ has volume ____. What is the
     volume of a pyramid in $\R^4$ with five corners at $(0, 0, 0, 0)$ and the
     rows of $I$?
+
+_Solution:_
+
+_The pyramid in $\R^3$ with four corners
+$(0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)$ has volume (?):_
+
+$$ \text{volume} =
+\frac{1}{3!}
+\begin{vmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1 \\
+\end{vmatrix} =
+\frac{1}{6}(1) = \frac{1}{6}
+$$
+
+_What is the volume of a pyramid in $\R^4$ with five corners at $(0, 0, 0, 0)$
+and the rows of $I$?:_
+
+$$ \text{volume} =
+\frac{1}{4!}
+\begin{vmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\end{vmatrix} =
+\frac{1}{24}(1) = \frac{1}{24}
+$$
 
 **Problems 27-30 are about areas $dA$ and volumes $dV$ in calculus.
 
@@ -4834,13 +5017,77 @@ $$
 
 The two columns are orthogonal. Their lengths are ____. Thus $J =$ ____.
 
+_Solution:_
+
+_Their lengths are (?):_
+
+$$ \sqrt{\cos^2\theta + \sin^2\theta} = \sqrt{1} = 1 $$
+
+$$ \sqrt{(-r\sin\theta)^2 + (r\cos\theta)^2} = \sqrt{r^2\sin^2\theta + r^2\cos^2\theta} = \sqrt{r^2(\sin^2\theta + \cos^2\theta)} = \sqrt{r^2(1)} = r $$
+
+_Thus $J =$ (?):_
+
+$$ r $$
+
 28. Spherical coordinates $\rho, \phi,\theta$ satisfy
     $x = \rho\sin\phi\cos\theta$ and $y = \rho\sin\phi\sin\theta$ and
     $z = \rho\cos\phi$. Find the $3$ by $3$ matrix of partial derivatives:
-    $\dfrac{\partial x}{\partial p}, \dfrac{\partial x}{\partial \phi}, \frac{\partial x}{\partial \theta}$
+    $\dfrac{\partial x}{\partial \rho}, \dfrac{\partial x}{\partial \phi}, \dfrac{\partial x}{\partial \theta}$
     in row $1$. Simplify its determinant to $J = \rho^2\sin\phi$. Then $dV$ in
     spherical coordinates is $\rho^2\sin\phi d\rho d\theta$, the volume of an
     infintesimal "coordinate box".
+
+_Solution:_
+
+_Find the $3$ by $3$ matrix of partial derivatives:
+$\dfrac{\partial x}{\partial \rho}, \dfrac{\partial x}{\partial \phi}, \dfrac{\partial x}{\partial \theta}$
+in row $1$:_
+
+$$
+\left[\begin{array}{ccc}
+\frac{\partial x}{\partial \rho} & \frac{\partial x}{\partial \phi} & \frac{\partial x}{\partial \theta} \\
+\frac{\partial y}{\partial \rho} & \frac{\partial y}{\partial \phi} & \frac{\partial y}{\partial \theta} \\
+\frac{\partial z}{\partial \rho} & \frac{\partial z}{\partial \phi} & \frac{\partial z}{\partial \theta} \\
+\end{array}\right]
+$$
+
+Because I did not cover partial derivatives in Calculus 1, we'll do this by hand
+to get a refresher:
+
+$$ \frac{\partial x}{\partial \rho} = \rho'(\sin\phi\cos\theta) = 1\sin\phi\cos\theta = \sin\phi\cos\theta $$
+
+$$ \frac{\partial x}{\partial \phi} = \rho(\sin\phi)'\cos\theta = \rho\cos\phi\cos\theta $$
+
+$$ \frac{\partial x}{\partial \theta} = \rho\sin\phi(\cos\theta)' = -\rho\sin\phi\sin\theta $$
+
+$$ \frac{\partial y}{\partial \rho} = \rho'\sin\phi\sin\theta = \sin\phi\sin\theta $$
+
+$$ \frac{\partial y}{\partial \phi} = \rho(\sin\phi)'\sin\theta = \rho\cos\phi\sin\theta $$
+
+$$ \frac{\partial y}{\partial \theta} = \rho\sin\phi(\sin\theta)' = \rho\sin\phi\cos\theta $$
+
+$$ \frac{\partial z}{\partial \rho} = \rho'\cos\phi = \cos\phi $$
+
+$$ \frac{\partial z}{\partial \phi} = \rho(\cos\phi)' = -\rho\sin\phi $$
+
+$$ \frac{\partial z}{\partial \theta} = 0 $$
+
+This last one is $0$ because since there is no $\theta$ in $z$, we evaluate
+$\rho\cos\phi$ as a constant, and the derivative of a constant is just $0$.
+
+This leaves our matrix as:
+
+$$
+\left[\begin{array}{ccc}
+\sin\phi\cos\theta & \rho\cos\phi\cos\theta & -\rho\sin\phi\sin\theta \\
+\sin\phi\sin\theta & \rho\cos\phi\sin\theta & \rho\sin\phi\cos\theta \\
+\cos\phi & -\rho\sin\phi & 0 \\
+\end{array}\right]
+$$
+
+_Simplify its determinant to $J = \rho^2\sin\phi$:_
+
+Omitted (uses cofactor expansion).
 
 29. The matrix that connects $r, \theta$ to $x, y$ is in Problem 27. Invert that
     $2$ by $2$ matrix:
@@ -4862,6 +5109,51 @@ Gilbert Stgrang, p. 501). Multiplying the matrices $J$ and $J^{-1}$ gives the
 chain rule
 $\dfrac{\partial x}{\partial x} = \dfrac{\partial x}{\partial r} \dfrac{\partial r}{\partial x} + \dfrac{\partial x}{\partial \theta} \dfrac{\partial \theta}{\partial x} = 1$.
 
+_Solution:_
+
+$$ |J| =
+\begin{vmatrix}
+\cos\theta & -r\sin\theta \\
+\sin\theta & r\cos\theta \\
+\end{vmatrix} = (\cos\theta)(r\cos\theta) - (-r\sin\theta)(\sin\theta) = r\cos^2\theta + r\sin^2\theta = r(\cos^2\theta + \sin^2\theta) = r
+$$
+
+$$ J^{-1} = \frac{C^{\mathbf{T}}}{|J|} $$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot r\cos\theta = r\cos\theta $$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot \sin\theta = -\sin\theta $$
+
+$$ C_{(2)(1)} = (-1)^{(2) + (1)} \cdot -r\sin\theta = r\sin\theta $$
+
+$$ C_{(2)(2)} = (-1)^{(2) + (2)} \cdot \cos\theta = \cos\theta $$
+
+$$ C =
+\left[\begin{array}{rr}
+r\cos\theta & -\sin\theta \\
+r\sin\theta & \cos\theta \\
+\end{array}\right]
+$$
+
+$$ C^{\mathbf{T}} =
+\left[\begin{array}{rr}
+r\cos\theta & r\sin\theta \\
+-\sin\theta & \cos\theta \\
+\end{array}\right]
+$$
+
+$$ J^{-1} =
+\frac{1}{r}
+\left[\begin{array}{rr}
+r\cos\theta & r\sin\theta \\
+-\sin\theta & \cos\theta \\
+\end{array}\right] =
+\left[\begin{array}{rr}
+\cos\theta & \sin\theta \\
+-\dfrac{\sin\theta}{r} & \dfrac{\cos\theta}{r} \\
+\end{array}\right] = \frac{1}{r}
+$$
+
 30. The triangle with corners $(0, 0), (6, 0)$, and $(1, 4)$ has area ____. When
     you rotate it by $\theta = 60\degree$ the area is ____. The determinant of
     the rotation matrix is
@@ -4877,6 +5169,35 @@ $$ J =
 \end{vmatrix} = \text{?}
 $$
 
+_Solution:_
+
+_The triangle with corners $(0, 0), (6, 0)$, and $(1, 4)$ has area (?):_
+
+$$ \text{area} =
+\frac{1}{2}
+\begin{vmatrix}
+6 & 1\\
+0 & 4 \\
+\end{vmatrix} = \frac{1}{2}[(6)(4) - (1)(0)] = 12
+$$
+
+_When you rotate it by $\theta = 60\degree$ the area is (?):_
+
+unchanged.
+
+_The determinant of the rotation matrix is:_
+
+$$ J =
+\begin{vmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta \\
+\end{vmatrix} =
+\begin{vmatrix}
+\frac{1}{2} & -\frac{\sqrt{3}}{2}\\
+\frac{\sqrt{3}}{2} & \frac{1}{2} \\
+\end{vmatrix} = \left(\frac{1}{2}\right)\left(\frac{1}{2}\right) - \left(-\frac{\sqrt{3}}{2}\right)\left(\frac{\sqrt{3}}{2}\right) = \frac{1}{4} - \frac{3}{4} = 1
+$$
+
 **Problems 31-38 are about the triple product $(u \times v) \cdot w$ in three
 dimensions.**
 
@@ -4886,33 +5207,151 @@ dimensions.**
     base area, height, and volume for
     $u = (2, 4, 0), v = (-1, 3, 0), w = (1, 2, 2)$.
 
+_Solution:_
+
+$$ u \times v =
+\begin{vmatrix}
+i & j & k \\
+2 & 4 & 0 \\
+-1 & 3 & 0 \\
+\end{vmatrix} = [(4)(0) - (0)(3)]i + (-1)[(2)(0) - (0)(-1)]j + [(2)(3) - (4)(-1)]k = \\
+10k \to
+\begin{bmatrix}{}0\\0\\10\end{bmatrix}
+$$
+
+$$ \text{base} = \|u \times v\| = \sqrt{(0)^2 + (0)^2 + (10)^2} = \sqrt{100} = 10 $$
+
+$$ \|w\| = \sqrt{(1)^2 + (2)^2 + (2)^2} = 3 $$
+
+$$ \text{height} = \|w\|\cos\theta = 3\cos\theta $$
+
+$$ \cos\theta = \frac{w \cdot (u \times v)}{\|w\|\|u \times v\|} $$
+
+$$ w^{\mathbf{T}} \cdot (u \times v) =
+\left[\begin{array}{ccc}
+1 & 2 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}0\\0\\10\end{bmatrix} = 20
+$$
+
+$$ \|w\|\|u \times v \| = 3 \cdot 10 = 30 $$
+
+$$ \cos\theta = \frac{20}{30} = \frac{2}{3} $$
+
+$$ \text{volume} = 10(3)\left(\frac{2}{3}\right) = 20 $$
+
 32. The volume of the same box is given more directly by a $3$ by $3$
     determinant. Evaluate that determinant.
+
+_Solution:_
+
+Simply setting $u$, $v$, and $w$ as rows in a matrix and finding the determinant
+is the more direct route to finding the volume of the box.
+
+$u = (2, 4, 0), v = (-1, 3, 0), w = (1, 2, 2)$.
+
+$$ |A| =
+\begin{vmatrix}
+2 & 4 & 0 \\
+-1 & 3 & 0 \\
+1 & 2 & 2 \\
+\end{vmatrix}
+$$
+
+$$
+\left[\begin{array}{cc|c}
+2 & 4 & 0 \\
+-1 & 3 & 0 \\
+1 & 2 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{cc|c}
+2 & 4 & 0 \\
+0 & 5 & 0 \\
+1 & 2 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{cc|c}
+2 & 4 & 0 \\
+0 & 5 & 0 \\
+0 & 0 & 2 \\
+\end{array}\right] = U \to |A| = (2)(5)(2) = 20
+$$
 
 33. Expand the $3$ by $3$ determinant in equation (13) in cofactors of its row
     $u_1, u_2, u_3$. This expansion is the dot product of $u$ with the vector
     ____.
+
+_Solution:_
+
+The $3$ by $3$ determinant in equation (13) is:
+
+$$ (u \times v) \cdot w =
+\begin{vmatrix}
+w_1 & w_2 & w_3 \\
+u_1 & u_2 & u_3 \\
+v_1 & v_2 & v_3 \\
+\end{vmatrix} =
+\begin{vmatrix}
+u_1 & u_2 & u_3 \\
+v_1 & v_2 & v_3 \\
+w_1 & w_2 & w_3 \\
+\end{vmatrix}
+$$
+
+$$ C_{(1)(1)} = (-1)^{(1) + (1)} \cdot
+\begin{vmatrix}
+v_2 & v_3 \\
+w_2 & w_3 \\
+\end{vmatrix} = 1[(v_2)(w_3) - (v_3)(w_2)] = v_2w_3 - v_3w_2
+$$
+
+$$ C_{(1)(2)} = (-1)^{(1) + (2)} \cdot
+\begin{vmatrix}
+v_1 & v_3 \\
+w_1 & w_3 \\
+\end{vmatrix} = -1[(v_1)(w_3) - (v_3)(w_1)] = v_3w_1 - v_1w_3
+$$
+
+$$ C_{(1)(3)} = (-1)^{(1) + (3)} \cdot
+\begin{vmatrix}
+v_1 & v_2 \\
+w_1 & w_2 \\
+\end{vmatrix} = 1[(v_1)(w_2) - (v_2)(w_1)] = v_1w_2 - v_2w_1
+$$
+
+This is $u \cdot (v \times w)$.
 
 34. Which of the triple products $(u \times w) \cdot v$ and
     $(w \times u) \cdot v$ and $(v \times w) \cdot u$ are the same as
     $(u \times v) \cdot w$? Which orders of the rows $u, v, w$ give the correct
     determinant?
 
+Omitted.
+
 35. Let $P = (1, 0, -1)$ and $Q = (1, 1, 1)$ and $R = (2, 2, 1)$. Choose $S$ so
     that $PQRS$ is a parallelogram and compute its area. Choose $T, U, V$ so
     that $OPQRSTUV$ is a tilted box and compute its volume.
+
+Omitted.
 
 36. Suppose $(x, y, z)$ and $(1, 1, 0)$ and $(1, 2, 1)$ lie on a plane through
     the origin. What determinant is zero? What equation does this give for the
     plane?
 
+Omitted.
+
 37. Suppose $(x, y, z)$ is a linear combination of $(2, 3, 1)$ and $(1, 2, 3)$.
     What determinant is zero? What equation does this give for the plane of all
     combinations?
+
+Omitted.
 
 38.
 
 a. Explain from volumes why $\det 2A = 2^n\det A$ for $n$ by $n$ matrices.
 
+Omitted.
+
 b. For what size matrix is the false statement $\det A + \det A = \det(A + A)$
 true?
+
+Omitted.
