@@ -1757,3 +1757,415 @@ c. $Ax = u$ has no solution. If it did then ____ would be in the column space.
 _Solution:_
 
 $u$
+
+---
+
+Page 325
+
+## Problem Set 6.2
+
+**Questions 1-7 are about the eigenvalue and eigenvector matrices $\Lambda$ and
+$X$.
+
+1.
+
+a. Factor these two matrices into $A\Lambda X^{-1}$:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 1 \\
+3 & 3 \\
+\end{array}\right]
+$$
+
+b. If $A = X\Lambda X^{-1}$ then $A^3 = (\ )(\ )(\ )$ and
+$A^{-1} = (\ )(\ )(\ )$.
+
+2. If $A$ has $\lambda_1 = 2$ and eigenvector
+   $x_1 = \begin{bmatrix}{}1\\0\end{bmatrix}$ and $\lambda_2 = 5$ with
+   $x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}$, use $X\LambdaX^{-1} = A$. No
+   other matrix has the same $\lambda$'s and $x$'s.
+
+3. Suppose $A = X \Lambda X^{-1}$. What is the eigenvalue matrix for $A + 2I$?
+   What is the eigenvector matrix? Check that $A + 2I = (\ )(\ )(\ )^{-1}$.
+
+4. True or false: If the columns of $X$ (eigenvectors of $A$) are linearly
+   independent, then
+
+a. $A$ is invertible
+
+b. $A$ is diagonalizable
+
+c. $X$ is invertible
+
+d. $X$ is diagonalizable
+
+5. If the eigenvectors of $A$ are the columns of $I$, then $A$ is a ____ matrix.
+   If the eigenvector matrix $X$ is triangular, then $X^{-1}$ is triangular.
+   Prove that $A$ is also triangular.
+
+6. Describe all matrices $X$ that diagonalize this matrix $A$ (find all
+   eigenvectors):
+
+$$ A =
+\left[\begin{array}{cc}
+4 & 0 \\
+1 & 2 \\
+\end{array}\right]
+$$
+
+Then describe all matrices that diagonalize $A^{-1}$.
+
+7. Write down the most general matrix that has eigenvectors
+   $\begin{bmatrix}{}1\\1\end{bmatrix}$ and
+   $\begin{bmatrix}{}1\\-1\end{bmatrix}$.
+
+**Questions 8-10 are about Fibonacci and Gibonacci numbers.**
+
+8. Diagonalize the Fibonacci matrix by completing $X^{-1}$:
+
+$$
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 0 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+\lambda_1 & \lambda_2 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\lambda_1 & 0 \\
+0 & \lambda_2 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\text{\ } & \text{\ } \\
+\text{\ } & \text{\ } \\
+\end{array}\right]
+$$
+
+Do the multiplication $X\Lambda^kX^{-1}\begin{bmatrix}{}1\\0\end{bmatrix}$ to
+find its second component. This is the $k$th Fibonacci number
+$F_k = (\lambda_1^k - \lambda_2^k)/(\lambda_1 - \lambda_2)$.
+
+9. Suppose $G_{k + 2}$ is the _average_ of the two previous numbers $G_{k + 1}$
+   and $G_k$:
+
+$$
+G_{k + 2} = \frac{1}{2}G_{k + 1} + \frac{1}{2}G_k \\
+G_{k + 1} = G_{k + 1}
+$$
+
+is
+
+$$
+\begin{bmatrix}{}G_{k + 2}\\G_{k + 1}\end{bmatrix} =
+[A]
+\begin{bmatrix}{}G_{k + 1}\\G_k\end{bmatrix}
+$$
+
+a. Find the eigenvalues and eigenvectors of $A$.
+
+b. Find the limit as $n \to \infty$ of the matrices $A^n = X\Lambda^nX^{}-1$.
+
+c. If $G_0 = 0$ and $G_1 = 1$ show that the Gibonacci numbers approach
+$\dfrac{2}{3}$.
+
+10. Prove that every third Fibonacci number in $0, 1, 1, 2, 3, \dots$ is even.
+
+**Questions 11-14 are about diagonalizablility.**
+
+11. True or false: If the eigenvalues of $A$ are $2, 2, 5$ then the matrix is
+    certainly
+
+a. invertible
+
+b. diagonalizable
+
+c. not diagonalize
+
+12. True or false: If the only eigenvectors of $A$ are multiples of $(1, 4)$
+    then $A$ has
+
+a. no inverse
+
+b. a repeated eigenvalue
+
+c. no diagonalization $X\Lambda X^{-1}$
+
+13. Complete these matrices so that $\det A = 25$. Then check that $\lambda = 5$
+    is repeated - the trace is $10$ so the determinant of $A - \lambda I$ is
+    $(\lambda - 5)^2$. Find an eigenvector with $Ax = 5x$. These matrices will
+    not be diagonalizable because there is no second line of eigenvectors.
+
+$$ A =
+\left[\begin{array}{cc}
+8 & \text{\ } \\
+\text{\ } & 2 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A =
+\left[\begin{array}{cc}
+9 & 4 \\
+\text{\ } & 1 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A =
+\left[\begin{array}{cc}
+10 & 5 \\
+-5 & \text{\ } \\
+\end{array}\right]
+$$
+
+14. The matrix $A = \left[\begin{array}{cc}3 & 1 \\0 & 3 \\\end{array}\right]$
+    is not diagonalizable because the rank of $A - 3I$ is ____. Change one entry
+    to make $A$ diagonalizable. Which entries could you change?
+
+**Questions 15-19 are about powers of matrices.**
+
+15. $A^k = X\Lambda^kX^{-1}$ approaches the zero matrix as $k \to \infty$ if and
+    only if every $\lambda$ has absolute value less than ____. Which of these
+    matrices has $A^k \to 0$?
+
+$$ A_1 =
+\left[\begin{array}{cc}
+.6 & .9 \\
+.4 & .1 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A_2 =
+\left[\begin{array}{cc}
+.6 & .9 \\
+.1 & .6 \\
+\end{array}\right]
+$$
+
+16. (Recommended) Find $\Lambda$ and $X$ to diagonalize $A_1$ in Problem 15.
+    What is the limit of $\Lambda^k$ as $k \to \infty$? What is the limit of
+    $X\Lambda^kX^{-1}$? In the columns of this limiting matrix you see the ____.
+
+17. Find $\Lambda$ and $X$ to diagonalize $A_2$ in Problem 15. What is
+    $(A_2)^{10}u_0$ for these $u_0$?
+
+$$ u_0 = \begin{bmatrix}{}3\\1\end{bmatrix} $$
+
+and
+
+$$ u_0 = \begin{bmatrix}{}3\\-1\end{bmatrix} $$
+
+and
+
+$$ u_0 = \begin{bmatrix}{}6\\0\end{bmatrix} $$
+
+18. Diagonalize $A$ and compute $X\Lambda^kX^{-1}$ to prove this formula for
+    $A^k$:
+
+$$ A =
+\left[\begin{array}{rr}
+2 & -1 \\
+-1 & 2 \\
+\end{array}\right]
+$$
+
+has
+
+$$ A^k =
+\frac{1}{2}
+\left[\begin{array}{cc}
+1 + 3^k & 1 - 3^k \\
+1 - 3^k & 1 + 3^k \\
+\end{array}\right]
+$$
+
+19. Diagonalize $B$ and compute $X\Lambda^kX^{-1}$ to prove this formula for
+    $B^k$:
+
+$$ B =
+\left[\begin{array}{cc}
+5 & 1 \\
+0 & 4 \\
+\end{array}\right]
+$$
+
+has
+
+$$ B^k =
+\left[\begin{array}{cc}
+5^k & 5^k - 4^k \\
+0 & 4^k \\
+\end{array}\right]
+$$
+
+20. Suppose $A = X\Lambda X^{-1}$. Take determinants to prove
+    $\det A = \det \Lambda = \lambda_1\lambda_2\cdots\lambda_n$. This quick
+    proof only works when $A$ can be ____.
+
+21. Show that trace $XY =$ trace $YX$, by adding the diagonal entries of $XY$
+    and $YX$:
+
+$$ X =
+\left[\begin{array}{cc}
+a & b \\
+c & d \\
+\end{array}\right]
+$$
+
+and
+
+$$ Y =
+\left[\begin{array}{cc}
+q & r \\
+s & t \\
+\end{array}\right]
+$$
+
+Now choose $Y$ to be $\Lambda X^{-1}$. Then $X\Lambda X^{-1}$ has the same trace
+as $\Lambda X^{-1}X = \Lambda$. This proves that _the trace of $A$ equals the
+trace of $\Lambda =$ sum of the eigenvalues_.
+
+22. $AB - BA = I$ is impossible since the left side has trace = ____. But find
+    an elimination matrix so that $A = E$ and $B = E^{\mathbf{T}}$ give
+
+$$ AB - BA =
+\left[\begin{array}{rr}
+-1 & 0 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+which has trace zero.
+
+23. If $A = X\Lambda X^{-1}$, diagonalize the block matrix
+    $B = \left[\begin{array}{cc}A & 0 \\0 & 2A \\\end{array}\right]$. Find its
+    eigenvalue and eigenvector (block) matrices.
+
+24. Consider all $4$ by $4$ matrices $A$ that are diagonalized by the same fixed
+    eigenvector matrix $X$. Show that the $A$'s form a subspace ($cA$ and
+    $A_1 + A_2$ have this same $X$). What is this subspace when $X = I$? What is
+    its dimension?
+
+25. Suppose $A^2 = A$. On the left side $A$ multiplies each column of $A$. Which
+    of our four subspaces contains eigenvectors with $\lambda = 1$? Which
+    subspace contains eigenvectors with $\lambda = 0$? From the dimensions of
+    those subspaces, $A$ has full set of independent eigenvectors. So a matrix
+    with $A^2 = A$ can be diagonalized.
+
+26. (Recommended) Suppose $Ax = \lambda x$. If $\lambda = 0$ then $x$ is in the
+    nullspace. If $\lambda \neq 0$ then $x$ is in the column space. Those spaces
+    have dimensions $(n - r) + r = n$. So why doesn't every square matrix have
+    $n$ linearly independent eigenvectors?
+
+27. The eigenvalues of $A$ are $1$ and $9$, and the eigenvalues of $B$ are $-1$
+    and $9$:
+
+$$ A =
+\left[\begin{array}{cc}
+5 & 4 \\
+4 & 5 \\
+\end{array}\right]
+$$
+
+and
+
+$$ B =
+\left[\begin{array}{cc}
+4 & 5 \\
+5 & 4 \\
+\end{array}\right]
+$$
+
+Find a matrix square root of $A$ from $R = X\sqrt{\Lambda}X^{-1}$. Why is there
+no real matrix square root of $B$?
+
+28. If $A$ and $B$ have the same $\lambda$'s with the same independent
+    eigenvectors, their factorizations into ____ are the same. So $A = B$.
+
+29. Suppose the same $X$ diagonalizes both $A$ and $B$. They have the _same
+    eigenvectors_ in $A = X\Lambda_1X^{-1}$ and $B = X\Lambda_2X^{-1}$. Prove
+    that $AB = BA$.
+
+30.
+
+a. If $A = \left[\begin{array}{cc}a & b \\0 & d \\\end{array}\right]$ then the
+determinant of $A - \lambda I$ is $(\lambda - a)(\lambda - d)$. Check the
+"Cayley-Hamilton Theorem" that $(A - aI)(A - dI) =$ _zero matrix_.
+
+b. Test the Cayley-Hamilton Theorem on Fibonacci's
+$A = \left[\begin{array}{cc|c}1 & 1 \\1 & 0 \\\end{array}\right]$. The theorem
+predicts that $A^2 - A - I = 0$, since the polynomial $\det(A - \lambda I)$ is
+$\lambda^2 - \lambda - 1$.
+
+31. Substitute $A = X\Lambda X^{-1}$ into the product
+    $(A - \lambda_1I)(A - \lambda_2I)\cdots(A - \lambda_nI)$ and explain why
+    this produces the zero matrix. We are substituting the matrix $A$ for the
+    number $\lambda$ in the polynomial $p(\lambda) = \det(A - \lambda I)$. The
+    _Cayley-Hamilton Theorem_ says that this product is always $p(A) =$ _zero
+    matrix_, even if $A$ is not diagonalizable.
+
+32. If $A = \left[\begin{array}{cc}1 & 0 \\0 & 2 \\\end{array}\right]$ and
+    $AB = BA$, show that
+    $B = \left[\begin{array}{cc}a & b \\c & d \\\end{array}\right]$ is also a
+    diagonal matrix. $B$ has the same eigen ____ as $A$ but different eigen
+    ____. These diagonal matrices $B$ form a two-dimensional subspace of matrix
+    space. $AB - BA = 0$ gives four equations for the unknowns $a, b, c, d$ -
+    find the rank of the $4$ by $4$ matrix.
+
+33. The powers $A^k$ approach zero if all $|\lambda_i| < 1$ and they blow up if
+    any $|\lambda_i > 1$. Peter Lax gives these striking examples in his book
+    _Linear Algebra_:
+
+$$ A =
+\left[\begin{array}{cc}
+3 & 2 \\
+2 & 4 \\
+\end{array}\right]
+$$
+
+$$ \|A^{1024}\| > 10^{700} $$
+
+$$ B =
+\left[\begin{array}{rr}
+3 & 2 \\
+-5 & -3 \\
+\end{array}\right]
+$$
+
+$$ B^{1024} = I $$
+
+$$ C =
+\left[\begin{array}{rr}
+5 & 7 \\
+-3 & -4 \\
+\end{array}\right]
+$$
+
+$$ C^{1024} = -C $$
+
+$$ D =
+\left[\begin{array}{rr}
+5 & 6.9 \\
+-3 & -4 \\
+\end{array}\right]
+$$
+
+$$ \|D^{1024}\| < 10^{-78} $$
+
+Find the eigenvalues $\lambda = e^{i\theta}$ of $B$ and $C$ to show $B^4 = I$
+and $C^3 = -I$.

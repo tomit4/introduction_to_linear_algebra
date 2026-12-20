@@ -115,3 +115,104 @@ Page 307
 
 $A$ and $B$ share the same $n$ _independent_ eigenvectors if and only if
 $AB = BA$.
+
+---
+
+Page 315
+
+## 6.2 Diagonalizing a Matrix
+
+---
+
+Page 315
+
+1. The columns of $AX = X\Lambda$ are $Ax_k = \lambda_kx_k$. The eigenvalue
+   matrix $\Lambda$ is diagonal.
+
+2. $n$ independent eigenvectors in $X$ diagonalize $A$
+   $\boxed{A = X\Lambda X^{-1} \text{ and } \Lambda = X^{-1}AX}$
+
+3. The eigenvector matrix $X$ also diagonalizes all powers $A^k$:
+   $\boxed{A^k = X\Lambda^kX^{-1}}$
+
+4. Solve $u_{k + 1} = Au_k$ by
+   $u_k = A^ku_0 = X\Lambda^kX^{-1}u_0 = \boxed{c_1(\lambda_1)^kx_1 + \cdots + c_n(\lambda_n)^kx_n}$
+
+5. **No equal eigenvalues** $\Leftrightarrow X$ is invertible and $A$ can be
+   diagonalized.
+
+   **Equal eigenvalues** $\Leftrightarrow A$ _might_ have too few independent
+   eigenvectors. Then $X^{-1}$ fails.
+
+6. Every matrix $C = B^{-1}AB$ has the **same eigenvalues** as $A$. These $C$'s
+   are "**similar**" to $A$.
+
+---
+
+Page 315
+
+**Diagonalization** Suppose the $n$ by $n$ matrix $A$ has $n$ linearly
+independent eigenvectors $x_1, \dots, x_n$. Put them into the columns of an
+_eigenvector matrix_ $X$. Then $X^{-1}AX$ is the _eigenvalue matrix_ $\Lambda$:
+
+**Eigenvector matrix $X$**
+
+**Eigenvalue matrix $\Lambda$**
+
+$$ X^{-1}AX = \Lambda =
+\left[\begin{array}{ccc}
+\lambda_1 & \text{\ } & \text{\ } \\
+\text{\ } & \ddots & \text{\ } \\
+\text{\ } & \text{\ } & \lambda_n \\
+\end{array}\right]
+$$
+
+---
+
+Page 316
+
+$$ AX = X\Lambda \text{ is } X^{-1}AX = \Lambda \text{ or } A = X\Lambda X^{-1} $$
+
+---
+
+Page 317
+
+**Independent $x$ from different $\lambda$**
+
+Eigenvectors $x_1, \dots, x_j$ that correspond to distinct (all different)
+eigenvalues are linearly independent. An $n$ by $n$ matrix that has $n$
+different eigenvalues (no repeated $\lambda$'s) must be diagonlizable.
+
+---
+
+Page 318
+
+**Same $X$ for $A^2$**
+
+$$ A^2 = X\Lambda X^{-1}X\Lambda X^{-1} = X\Lambda^2X^{-1} $$
+
+---
+
+Page 318
+
+**Question**
+
+When does $A^k \to$ zero matrix?
+
+**Answer**
+
+All $|\lambda| < 1$.
+
+---
+
+Page 319
+
+All matrices $A = BCB^{-1}$ are "similar." They all share the eigenvalues of
+$C$.
+
+---
+
+Page 319
+
+The sequence $0, 1, 1, 2, 3, 5, 8, 13, \dots$ comes from
+$F_{k + 2} = F_{k + 1} + F_k$.
