@@ -1103,8 +1103,6 @@ If we set $\lambda = 0$, notice that the given formula becomes:
 
 $$ \det(A - (0)I) = \det(A) = (\lambda_1)(\lambda_2)\cdots(\lambda_n) $$
 
-(LEFT OFF HERE)
-
 17. The sum of the diagonal entries (the _trace_) equals the sum of the
     eigenvalues:
 
@@ -1124,10 +1122,55 @@ $\lambda = \dfrac{(a + d + \sqrt{\text{\ \ \ }})}{2}$ and $\lambda =$ ____.
 Their sum is ____. If $A$ has $\lambda_1 = 3$ and $\lambda_2 = 4$ then
 $\det(A - \lambda I) =$ ____.
 
+_Solution:_
+
+$$ \lambda = \frac{-(-(a + d)) \pm \sqrt{(-(a + d))^2 - 4(1)(ad - bc)}}{2(1)} $$
+
+$$ \lambda = \frac{-(-d - a) \pm \sqrt{(-d - a)^2 - 4(1)(ad - bc)}}{2(1)} $$
+
+$$ \lambda = \frac{(a + d) \pm \sqrt{(-d - a)^2 - 4(1)(ad - bc)}}{2(1)} $$
+
+$$ \lambda = \frac{(a + d) \pm \sqrt{d^2 - 2ad + a^2 + 4bc}}{2} $$
+
+The quadratic formula gives these two eigenvalues.
+
+Their sum is $a + d$.
+
+If $A$ has $\lambda_1 = 3, \lambda_2 = 4$, then:
+
+$$ \det(A - \lambda I) = (\lambda - 3)(\lambda - 4) = \lambda^2 - 7\lambda + 12 $$
+
 18. If $A$ has $\lambda_1 = 4$ and $\lambda_2 = 5$ then
     $\det(A - \lambda I) = (\lambda - 4)(\lambda - 5) = \lambda^2 - 9\lambda + 20$.
     Find three matrices that have trace $a + d = 9$ and determinant $20$ and
     $\lambda = 4, 5$.
+
+_Solution:_
+
+The easiest strategy is use the original $\lambda$'s as main diagonals and then
+add subtract from them, adjusting the reverse diagonal accordingly to ensure the
+determinant is still $20$, and the trace is still $9$.
+
+$$ A_1 =
+\left[\begin{array}{cc}
+4 & 0 \\
+0 & 5 \\
+\end{array}\right]
+$$
+
+$$ A_2 =
+\left[\begin{array}{rr}
+3 & -1 \\
+2 & 6 \\
+\end{array}\right]
+$$
+
+$$ A_3 =
+\left[\begin{array}{cc}
+2 & 3 \\
+-2 & 7 \\
+\end{array}\right]
+$$
 
 19. A $3$ by $3$ matrix $B$ is known to have eigenvalues $0, 1, 2$. This
     information is enough to find three of these (give the answers where
@@ -1135,11 +1178,23 @@ $\det(A - \lambda I) =$ ____.
 
 a. the rank of $B$
 
+Since one of the eigenvalues is $0$, we know that is one free variable, thus
+$r = n - r = 3 - 1 = 2$.
+
 b. The determinant of $B^{\mathbf{T}}B$
+
+Since we know that $B$ is singular, we know that
+$|B| = 0 \to |B^{\mathbf{T}}| = 0 \to |B^{\mathbf{T}}B| = 0$.
 
 c. the eigenvalues of $B^{\mathbf{T}}B$
 
+We cannot answer this directly without knowing the exact values of $B$.
+
 d. the eigenvalues of $(B^2 + I)^{-1}$.
+
+The eigenvalues of $B^2$ are the eigenvalues of $B$, each squared, $0, 1, 4$,
+then shifted by $1$ since we add $I$, is $1, 2, 5$, then inverted, means that
+they are $1/{\text{eigenvalue}}$: $1, \dfrac{1}{2}, \dfrac{1}{5}$.
 
 20. Choose the last rows of $A$ and $C$ to give eigenvalues $4, 7$ and
     $1, 2, 3$:
@@ -1161,19 +1216,260 @@ $$ C =
 \end{array}\right]
 $$
 
+_Solution:_
+
+For $A$:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+0 -\lambda & 1 \\
+\text{*} & \text{*} - \lambda \\
+\end{vmatrix} \\
+= (-\lambda)(\text{*} - \lambda) - (1)(\text{*}) \\
+= \lambda^2 - \text{*}\lambda - \text{*}
+$$
+
+$$ (\lambda - 4)(\lambda - 7) = \lambda^2 - 11\lambda + 28 $$
+
+$$ A = \left[\begin{array}{cc} 0 & 1 \\ -28 & 11 \\ \end{array}\right] $$
+
+For $C$:
+
+For differentiation sake, let's call each $\text{*}$ their own variable name:
+
+$$ |C - \lambda I| =
+\begin{vmatrix}
+0 - \lambda & 1 & 0 \\
+0 & 0 - \lambda & 1 \\
+a & b & c - \lambda \\
+\end{vmatrix} \\
+= (0 - \lambda)[(0 - \lambda)(c - \lambda) - (1)(b)] - (1)[(0)(c - \lambda) - (1)(a)] + (0)[(0)(b) - (0 - \lambda)(a)] \\
+= (-\lambda)[(-\lambda)(c - \lambda) - b] - [-a] \\
+= (-\lambda)[\lambda^2 - c\lambda  - b] + a \\
+= -\lambda^3 + c\lambda^2 + b\lambda + a \\
+$$
+
+$$
+(\lambda - 1)(\lambda - 2)(\lambda - 3) = \\
+(\lambda^2 - 3\lambda + 2)(\lambda - 3) = \\
+\lambda^2(\lambda - 3) - 3\lambda(\lambda - 3) + 2(\lambda - 3) = \\
+\lambda^3 - 3\lambda^2 - 3\lambda^2 + 9\lambda + 2\lambda - 6 = \\
+\lambda^3 - 6\lambda^2 + 11\lambda - 6 = \\
+-\lambda^3 + 6\lambda^2 - 11\lambda + 6 \\
+$$
+
+Now set equal:
+
+$$ -\lambda^3 + 6\lambda^2 - 11\lambda + 6 = -\lambda^3 + c\lambda^2 + b\lambda + a $$
+
+So, $a = 6, b = -11, c = 6$
+
+$$ C =
+\left[\begin{array}{rrr}
+0 & 1 & 0 \\
+0 & 0 & 1 \\
+6 & -11 & 6 \\
+\end{array}\right]
+$$
+
 21. The eigenvalues of $A$ equal the eigenvalues of $A^{\mathbf{T}}$. This is
     because $\det(A - \lambda I)$ equals $\det(A^{\mathbf{T}} - \lambda I)$.
     That is true because ____. Show by an example that the eigenvectors of $A$
     and $A^{\mathbf{T}}$ are _not_ the same.
+
+_Solution:_
+
+_That is true because (?):_
+
+For all square matrices $A$:
+
+$$ \det(A) = \det(A^{\mathbf{T}}) $$
+
+_Show by an example that the eigenvectors of $A$ and $A^{\mathbf{T}}$ are _not_
+the same:_
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & 0 \\
+1 & -\lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(-\lambda) - (0)(1) \\
+= \lambda^2 - \lambda \\
+= \lambda(\lambda - 1) \\
+\to \lambda_1 = 0, \lambda_2 = 1
+$$
+
+$$ (A - \lambda_1 I)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2 I)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}0\\1\end{bmatrix}
+$$
+
+$$ A^{\mathbf{T}} =
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ (A^{\mathbf{T}} - \lambda_1 I)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (A^{\mathbf{T}} - \lambda_2 I)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\-1\end{bmatrix}
+$$
 
 22. Construct any $3$ by $3$ Markov matrix $M$: positive entries down each
     column add to $1$. Show that $M^{\mathbf{T}}(1, 1, 1) = (1, 1, 1)$. By
     Problem 21, $\lambda = 1$ is also an eigenvalue of $M$. Challenge: A $3$ by
     $3$ singular Markov matrix with trace $\dfrac{1}{2}$ has what $\lambda$'s?
 
+_Solution:_
+
+_Construct any $3$ by $3$ Markov matrix $M$: positive entries down each column
+add to $1$:_
+
+All entries must be positive, and all columns must add to $1$ when their entries
+are summed together.
+
+$$ M =
+\left[\begin{array}{ccc}
+.8 & .2 & .3 \\
+.1 & .7 & .4 \\
+.1 & .1 & .3 \\
+\end{array}\right]
+$$
+
+_Show that $M^{\mathbf{T}}(1, 1, 1) = (1, 1, 1)$:_
+
+$$ M^{\mathbf{T}}\begin{bmatrix}{}1\\1\\1\end{bmatrix} =
+\left[\begin{array}{ccc}
+.8 & .1 & .1 \\
+.2 & .7 & .1 \\
+.3 & .4 & .3 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\1\\1\end{bmatrix} \\
+= \begin{bmatrix}{}.8 + .1 + .1\\.2 + .7 + .1\\.3 + .4 + .3\end{bmatrix} =
+\begin{bmatrix}{}1\\1\\1\end{bmatrix}
+$$
+
+_Challenge:_
+
+Omitted.
+
 23. Find three $2$ by $2$ matrices that have $\lambda_1 = \lambda_2 = 0$. The
     trace is zero and the determinant is zero. $A$ might not be the zero matrix
     but check that $A^2 = 0$.
+
+_Solution:_
+
+For all three $A$'s, this must be true:
+
+$$ |A - \lambda I| = \lambda^2 $$
+
+To find the general formula, consider a generic $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+a & b \\
+c & d \\
+\end{array}\right]
+$$
+
+Then the generic $\lambda$ formula would be:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+a - \lambda & b \\
+c & d - \lambda \\
+\end{vmatrix} \\
+= (a - \lambda)(d - \lambda) - (b)(c) = \\
+= \lambda^2 - d\lambda - a\lambda + ad - bc \\
+= \lambda^2 - (a + d)\lambda + (ad - bc) \\
+$$
+
+Since this must equal $\lambda^2$, it follows that:
+
+$$ a + d = 0 $$
+
+and
+
+$$ ad - bc = 0 $$
+
+$$ a = -d $$
+
+and
+
+$$ ad = bc $$
+
+So:
+
+$$ (-d)d = bc $$
+
+$$ -d^2 = bc $$
+
+or
+
+$$ -a^2 = bc $$
+
+From this we have a few ideas:
+
+$$ A_1 =
+\left[\begin{array}{rr}
+-1 & \frac{1}{4} \\
+-4 & 1 \\
+\end{array}\right]
+$$
+
+$$ A_2 =
+\left[\begin{array}{rr}
+1 & -2 \\
+\frac{1}{2} & -1 \\
+\end{array}\right]
+$$
+
+$$ A_3 =
+\left[\begin{array}{rr}
+2 & \frac{1}{16} \\
+-64 & -2 \\
+\end{array}\right]
+$$
+
+Checks for each squared reveal they indeed = $0$.
 
 24. This matrix is singular with rank one. Find three $\lambda$'s and three
     eigenvectors:
@@ -1190,10 +1486,97 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+2 - \lambda & 1 & 2 \\
+4 & 2 - \lambda & 4 \\
+2 & 1 & 2 - \lambda \\
+\end{vmatrix} \\
+= (2 - \lambda)[(2 - \lambda)(2 - \lambda) - (4)(1)] - (1)[(4)(2 - \lambda) - (4)(2)] + (2)[(4)(1) - (2 - \lambda)(2)] \\
+= (2 - \lambda)[\lambda^2 - 4\lambda + 4 - 4] - [8 - 4\lambda - 8] + (2)[4 - (4 - 2\lambda)] \\
+= (2 - \lambda)[\lambda^2 - 4\lambda] - [-4\lambda] + (2)[4 - 4 + 2\lambda] \\
+= (2 - \lambda)[\lambda^2 - 4\lambda] - [-4\lambda] + (2)[2\lambda] \\
+= (2 - \lambda)[\lambda^2 - 4\lambda] + 4\lambda + 4\lambda \\
+= (2 - \lambda)[\lambda^2 - 4\lambda] + 8\lambda \\
+= [\lambda^2(2 - \lambda) - (4\lambda)(2 - \lambda)] + 8\lambda \\
+= [(2\lambda^2 - \lambda^3) - (4\lambda)(2 - \lambda)] + 8\lambda \\
+= [(2\lambda^2 - \lambda^3) - (8\lambda - 4\lambda^2)] + 8\lambda \\
+= [2\lambda^2 - \lambda^3 - 8\lambda + 4\lambda^2] + 8\lambda \\
+= [-\lambda^3 + 6\lambda^2 - 8\lambda] + 8\lambda \\
+= -\lambda^3 + 6\lambda^2 - 8\lambda + 8\lambda \\
+= -\lambda^3 + 6\lambda^2 \\
+= \lambda^3 - 6\lambda^2 \\
+= \lambda^2(\lambda - 6) \\
+$$
+
+$$ \lambda_1 = 0, \lambda_2 = 0, \lambda_3 = 6 $$
+
+$$ (A - \lambda_1 I)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+2 & 1 & 2 \\
+4 & 2 & 4 \\
+2 & 1 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\2\\0\end{bmatrix},
+x_2 = \begin{bmatrix}{}-1\\0\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_3 I)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-4 & 1 & 2 \\
+4 & -4 & 4 \\
+2 & 1 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}\text{?}\\\text{?}\\\text{?}\end{bmatrix}
+$$
+
+We only have one free variable, do elimination to see:
+
+$$
+\left[\begin{array}{rrr}
+-4 & 1 & 2 \\
+4 & -4 & 4 \\
+2 & 1 & -4 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-4 & 1 & 2 \\
+0 & -3 & 6 \\
+2 & 1 & -4 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-4 & 1 & 2 \\
+0 & -3 & 6 \\
+0 & \frac{3}{2} & -3 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-4 & 1 & 2 \\
+0 & -3 & 6 \\
+0 & 0 & 0 \\
+\end{array}\right] = U
+$$
+
+Choose $x_{33} = 1$, then:
+
+$$ -3x_{32} + 6x_{33} = 0 \to -3x_{32} + 6 = 0 \to -3x_{32} = -6 \to x_{32} = 2 $$
+
+$$ -4x_{31} + 1x_{32} + 2x_{33} = 0 \to -4x_{31} + 1(2) + 2(1) = 0 \to -4x_{31} + 2 + 2 = 0 \to -4x_{31} + 4 = 0 \to x_{31} = 1 $$
+
+So:
+
+$$ x_3 = \begin{bmatrix}{}1\\2\\1\end{bmatrix} $$
+
 25. Suppose $A$ and $B$ have the same eigenvalues $\lambda_1, \dots, \lambda_n$
     with the same independent eigenvectors $x_1, \dots, x_n$. Then $A = B$.
     _Reason_: Any vector $x$ is a combination $c_1x_1 + \cdots + c_nx_n$. What
     is $Ax$? What is $Bx$?
+
+Omitted.
 
 26. The block $B$ has eigenvalues $1, 2$ and $C$ has eigenvalues $3, 4$ and $D$
     has eigenvalues $5, 7$. Find the eigenvalues of the $4$ by $4$ matrix $A$:
@@ -1210,6 +1593,25 @@ B & C \\
 0 & 0 & 1 & 6 \\
 \end{array}\right]
 $$
+
+_Solution:_
+
+This matrix is already upper triangular, so:
+
+$$ |A - \lambda I| =
+|B - \lambda I| \cdot |D - \lambda I|
+$$
+
+Since we know the eigenvalues, we can find these two terms values and substitute
+like so:
+
+$$ |A - \lambda I| =
+(\lambda - 1)(\lambda - 2) \cdot (\lambda - 5)(\lambda - 7)
+$$
+
+So the eigenvalues of the 4 by 4 matrix $A$ are:
+
+$$ \lambda_1 = 1, \lambda_2 = 2, \lambda_3 = 5, \lambda_4 = 7 $$
 
 27. Find the rank and the four eigenvalues of $A$ and $C$:
 
@@ -1233,6 +1635,8 @@ $$ C =
 \end{array}\right]
 $$
 
+Omitted.
+
 28. Subtract $I$ from the previous $A$. Find the $\lambda$'s and then the
     determinants of
 
@@ -1255,6 +1659,8 @@ $$ C = I - A =
 -1 & -1 & -1 & 0 \\
 \end{array}\right]
 $$
+
+Omitted.
 
 29. (Review) Find the eigenvalues of $A, B$, and $C$:
 
@@ -1286,6 +1692,8 @@ $$ C =
 \end{array}\right]
 $$
 
+Omitted.
+
 30. When $a + b = c + d$ show that $(1, 1)$ is an eigenvector and find both
     eigenvalues:
 
@@ -1295,6 +1703,8 @@ a & b \\
 c & d \\
 \end{array}\right]
 $$
+
+Omitted.
 
 31. If we exchange rows $1$ and $2$ _and_ columns $1$ and $2$, the eigenvalues
     don't change. Find eigenvectors of $A$ and $B$ for $\lambda = 11$. _Rank one
@@ -1318,11 +1728,32 @@ $$ B = PAP^{\mathbf{T}} =
 \end{array}\right]
 $$
 
+Omitted.
+
 32. Suppose $A$ has eigenvalues $0, 3, 5$ with independent eigenvectors
     $u, v, w$.
 
 a. Give a basis for the nullspace and a basis for the column space.
 
+_Solution:_
+
+A basis for the nullspace is $u$ (since $u$ is an eigenvector that corresponds
+to eigenvalue $0$).
+
+By similar logic, $v, w$ are a basis for the column space.
+
 b. Find a particular solution to $Ax = v + w$. Find all solutions.
 
+_Solution:_
+
+$$ x_{\text{complete}} = x_{\text{particular}} + x_{\text{null}} $$
+
+$$ A(v + w) = 3v + 5w $$
+
+$$ x = \frac{1}{3}v + \frac{1}{5}w $$
+
 c. $Ax = u$ has no solution. If it did then ____ would be in the column space.
+
+_Solution:_
+
+$u$
