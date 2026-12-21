@@ -4361,3 +4361,370 @@ Find the eigenvalues $\lambda = e^{i\theta}$ of $B$ and $C$ to show $B^4 = I$
 and $C^3 = -I$.
 
 Omitted.
+
+---
+
+Page 343
+
+## Problem Set 6.3
+
+1. Find two $\lambda$'s and $x$'s so that $u = e^{\lambda t}x$ solves
+
+$$ \frac{du}{dt} =
+\left[\begin{array}{cc}
+4 & 3 \\
+0 & 1 \\
+\end{array}\right]u
+$$
+
+What combination $u = c_1e^{\lambda_1t}x_1 + c_2e^{\lambda_2t}x_2$ starts from
+$u(0) =(5, -2)$?
+
+2. Solve Problem 1 for $u = (y, z)$ by back substitution, $z$ before $y$:
+
+Solve $\dfrac{dz}{\sout{dt}} = z$ from $z(0) = -2$.
+
+Then solve $\dfrac{dy}{\sout{dt}} = 4y + 3z$ from $y(0) = 5$.
+
+The solution for $y$ will be a combination of $e^{4t}$ and $e^t$. The
+$\lambda$'s are $4$ and $1$.
+
+3.
+
+a. If every column of $A$ adds to zero, why is $\lambda = 0$ an eigenvalue?
+
+b. With negative diagonal and positive off-diagonal adding to zero, $u' = Au$
+will be a "continuous" Markov equation. Find the eigenvalues and eigenvectors,
+and the _steady state_ as $t \to \infty$.
+
+Solve
+
+$$ \frac{du}{dt} =
+\left[\begin{array}{rr}
+-2 & 3 \\
+2 & -3 \\
+\end{array}\right]u
+$$
+
+with
+
+$$ u(0) = \begin{bmatrix}{}4\\1\end{bmatrix} $$
+
+What is $u(\infty)$?
+
+4. A door is opened between rooms that hold $v(0) = 30$ people and $w(0) = 10$
+   people. The movement between rooms is proportional to the difference $v - w$:
+
+$$ \frac{dv}{dt} = w - v $$
+
+and
+
+$$\frac{dw}{dt} = v - w $$
+
+Show that the total $v + w$ is constant ($40$ people). Find the matrix in
+$\dfrac{du}{dt} = Au$ and its eigenvalues and eigenvectors. What are $v$ and $w$
+at $t = 1$ and $t = \infty$?
+
+5. Reverse the diffusion of people in Problem 4 to $\dfrac{du}{dt} = -Au$:
+
+$$ \frac{dv}{dt} = v - w $$
+
+and
+
+$$ \frac{dw}{dt} = w - v $$
+
+The total $v + w$ still remains constant. How are the $\lambda$'s changed now
+that $A$ is changed to $-A$? But show that $v(t)$ grows to infinity from
+$v(0) = 30$.
+
+6. $A$ has real eigenvalues but $B$ has complex eigenvalues:
+
+$$ A =
+\left[\begin{array}{cc}
+a & 1 \\
+1 & a \\
+\end{array}\right]
+$$
+
+$$ B =
+\left[\begin{array}{rr}
+b & -1 \\
+1 & b \\
+\end{array}\right]
+$$
+
+($a$ and $b$ are real)
+
+Find the conditions on $a$ and $b$ so that all solutions of
+$\dfrac{du}{dt} = Au$ and $\dfrac{dv}{dt} = Bv$ approach zero as
+$t \to \infty : \R e\lambda < 0$ for all eigenvalues.
+
+7. Suppose $P$ is the projection matrix onto the $45\degree$ line $y = x$ in
+   $\R^2$. What are its eigenvalues? If $\dfrac{du}{dt} = -Pu$ (notice minus
+   sign) can 6ou find the limit of $u(t)$ at $t = \infty$ starting from
+   $u(0) = (3, 1)$?
+
+8. The rabbit population shows fast growth (from $6r$) but loss to wolves (from
+   $-2w$) . The wolf population always grows in this model ($-w^2$ would control
+   wolves):
+
+$$ \frac{dr}{dt} = 6r - 2w $$
+
+and
+
+$$ \frac{dw}{dt} = 2r + w $$
+
+Find the eigenvalues and eigenvectors. If $r(0) = w(0) = 30$ what are the
+populations at time $t$? After a long time, what is the ratio of rabbits to
+wolves?
+
+9.
+
+a. Write $(4, 0)$ as a combination $c_1x_1 + c_2x_2$ of these two eigenvectors
+of $A$:
+
+$$
+\left[\begin{array}{rr}
+0 & 1 \\
+-1 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\i\end{bmatrix} =
+i\begin{bmatrix}{}1\\i\end{bmatrix}
+$$
+
+$$
+\left[\begin{array}{rr}
+0 & 1 \\
+-1 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\-i\end{bmatrix} =
+-i\begin{bmatrix}{}1\\-i\end{bmatrix}
+$$
+
+b. The solution to $\dfrac{du}{dt} = Au$ starting from $(4, 0)$ is
+$c_1e^{it}x_1 + c_2e^{-it}x_2$. Substitute $e^{it} = \cos t + i\sin t$ and
+$e^{-it} = \cos t - i\sin t$ to find $u(t)$.
+
+**Questions 10-13 reduce second-order equations to first-order systems for
+$(y, y')$.**
+
+10. Find $A$ to change the scalar equation $y'' = 5y' + 4y$ into a vector
+    equation for $u = (y, y')$:
+
+$$ \frac{du}{dt} = \begin{bmatrix}{}y'\\y''\end{bmatrix} = []\begin{bmatrix}{}y\\y'\end{bmatrix} = Au $$
+
+What are the eigenvalues of $A$? Find them also by substituting
+$y = e^{\lambda t}$ into $y'' = 5y' + 4y$.
+
+11. The solution to $y'' = 0$ is a straight line $y = C + Dt$. Convert to a
+    matrix equation:
+
+$$ \frac{d}{\sout{dt}}\begin{bmatrix}{}y\\y'\end{bmatrix} =
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}y\\y'\end{bmatrix}
+$$
+
+has the solution
+
+$$ \begin{bmatrix}{}y\\y'\end{bmatrix} =
+e^{At}\begin{bmatrix}{}y(0)\\y'(0)\end{bmatrix}
+$$
+
+This matrix $A$ has $\lambda = 0, 0$ and it cannot be diagonalized. Find $A^2$
+and compute $e^{At} = I + At + \dfrac{1}{2}A^2t^2 + \cdots$. Multiply your
+$e^{At}$ times $(y(0), y'(0))$ to check the straight line
+$y(t) = y(0) + y'(0)t$.
+
+12. Substitute $y = e^{\lambda t}$ into $y'' = 6y' - 9y$ to show that
+    $\lambda = 3$ is a repeated root. This is trouble; we need a second solution
+    after $e^{3t}$. The matrix equation is
+
+$$ \frac{d}{dt}\begin{bmatrix}{}y\\y'\end{bmatrix} =
+\left[\begin{array}{rr}
+0 & 1 \\
+-9 & 6 \\
+\end{array}\right]
+\begin{bmatrix}{}y\\y'\end{bmatrix}
+$$
+
+Show that this matrix has $\lambda = 3, 3$ and only one line of eigenvectors.
+_Trouble here too_. Show that the second solution to $y'' = 6y' - 9y$ is
+$y = te^{3t}$.
+
+13.
+
+a. Write down two familiar functions that solve the equation
+$\dfrac{d^2y}{dt^2} = -9y$. Which one starts with $y(0) = 3$ and $y'(0) = 0$?
+
+b. This second-order equation $y'' = -9y$ produces a vector equation $u' = Au$:
+
+$$ u = \begin{bmatrix}{}y\\y'\end{bmatrix} $$
+
+$$ \frac{du}{dt} = \begin{bmatrix}{}y'\\y''\end{bmatrix} =
+\left[\begin{array}{rr}
+0 & 1 \\
+-9 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}y\\y'\end{bmatrix} = Au
+$$
+
+Find $u(t)$ by using the eigenvalues and eigenvectors of $A: u(0) = (3, 0)$.
+
+14. The matrix in this equation is skew-symmetric ($A^{\mathbf{T}} = -A$):
+
+$$ \frac{du}{dt} =
+\left[\begin{array}{rrr}
+0 & c & -b \\
+-c & 0 & a \\
+b & -a & 0 \\
+\end{array}\right]u
+$$
+
+or
+
+$$
+\begin{array}{l}
+u_1' = cu_2 - bu_3 \\
+u_2' = au_3 - cu_1 \\
+u_3' = bu_1 - au_2
+\end{array}
+$$
+
+a. The derivative of $\|u(t)\|^2 = u_1^2 + u_2^2 + u_3^2$ is
+$2u_1u_1' + 2u_2u_2' + 2u_3u_3'$. Substitute $u_1', u_2', u_3'$ to get _zero_.
+Then $\|u(t)\|^2$ stays equal to $\|u(0)\|^2$.
+
+b. _When $A$ is skew-symmetric_, $Q = e^{At}$ is _orthogonal_. Prove
+$Q^{\mathbf{T}} = e^{-At}$ from the series for $Q = e^{At}$. Then
+$Q^{\mathbf{T}}Q = I$.
+
+15. A particular solution to $\dfrac{du}{dt} = Au - b$ is $u_p = A^{-1}b$, if
+    $A$ is invertible. The usual solutions to $\dfrac{du}{dt} = Au$ give $u_n$.
+    Find the complete solution $u = u_p + u_n$:
+
+a. $\dfrac{du}{dt} = u - 4$
+
+b.
+$\dfrac{du}{dt} = \left[\begin{array}{cc}1 & 0 \\1 & 1 \\\end{array}\right]u - \begin{bmatrix}{}4\\6\end{bmatrix}$.
+
+16. If $c$ is not an eigenvalue of $A$, substitute $u = e^{ct}v$ and find a
+    particular solution to $\dfrac{du}{dt} = au - e^{ct}b$. How does it break
+    down when $c$ is an eigenvalue of $A$? The "nullspace" of
+    $\dfrac{du}{dt} = Au$ contains the usual solutions $e^{\lambda_it}x_i$.
+
+17. Find a matrix $A$ to illustrate each of the unstable regions in Figure 6.5:
+
+a. $\lambda_1 < 0$ and $\lambda_2 > 0$
+
+b. $\lambda_1 > 0$ and $\lambda_2 > 0$
+
+c. $\lambda = a \pm ib$ with $a > 0$.
+
+**Questions 18-27 are about the matrix exponential $e^{At}$.
+
+18. Write five terms of the infinite series for $e^{At}$. Take the $t$
+    derivative of each term. Show that you have four terms of $Ae^{At}$.
+    Conclusion: $e^{At}u_0$ solves $u' = Au$.
+
+19. The matrix $B = \left[\begin{array}{rr}0 & -4 \\0 & 0 \\\end{array}\right]$
+    has $B^2 = 0$. Find $e^{Bt}$ from a (short) infinite series. Check that the
+    derivative of $e^{Bt}$ is $Be^{Bt}$.
+
+20. Starting from $u(0)$ the solution at time $T$ is $e^{AT}u(0)$. Go an
+    additional time $t$ to reach $e^{At}e^{AT}u(0)$. This solution at time
+    $t + T$ can also be written as ____. Conclusion: $e^{At}$ times $e^{AT}$
+    equals ____.
+
+21. Write $A = \left[\begin{array}{cc}1 & 4 \\0 & 0 \\\end{array}\right]$ in the
+    form $X\Lambda X^{-1}$. Find $e^{At}$ from $Xe^{\Lambda t}X^{-1}$.
+
+22. If $A^2 = A$ show that the infinite series produces
+    $e^{At} = I + (e^t - 1)A$. For
+    $A = \left[\begin{array}{cc}1 & 4 \\0 & 0 \\\end{array}\right]$ in Problem
+    21 this gives $e^{At} =$ ____.
+
+23. Generally $e^Ae^B$ is different from $e^Be^A$. They are both different from
+    $e^{A + B}$. Check this using Problems 21-22 and 19. (If $AB = BA$, all
+    three are the same.)
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 4 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ B =
+\left[\begin{array}{rr}
+0 & -4\\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ A + B =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+24. Write $A = \left[\begin{array}{cc}1 & 1 \\0 & 3 \\\end{array}\right]$ as
+    $X\Lambda X^{-1}$. Multiply $Xe^{\Lambda t}X^{-1}$ to find the matrix
+    exponential $e^{At}$. Check $e^{At}$ and the derivative of $e^{At}$ when
+    $t = 0$.
+
+25. Put $A = \left[\begin{array}{cc}1 & 3 \\0 & 0 \\\end{array}\right]$ into the
+    infinite series to find $e^{At}$. First compute $A^2$ and $A^n$:
+
+$$ e^{At} =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 1 \\
+\end{array}\right] +
+\left[\begin{array}{cc}
+t & 3t \\
+0 & 0 \\
+\end{array}\right] +
+\frac{1}{2}
+\left[\begin{array}{cc}
+\text{\ } & \text{\ } \\
+\text{\ } & \text{\ } \\
+\end{array}\right] + \cdots =
+\left[\begin{array}{cc}
+e^t & \text{\ } \\
+0 & \text{\ } \\
+\end{array}\right]
+$$
+
+26. (Recommended) Give two reasons why the matrix exponential $e^{At}$ is never
+    singular:
+
+a. Write down its inverse.
+
+b. Why are these eigenvalues nonzero? If $Ax = \lambda x$ then $e^{At}x =$
+____$x$.
+
+27. Find a solution $x(t), y(t)$ that gets large as $t \to \infty$. To avoid
+    this instability a scientist exchanged the two equations:
+
+$$
+\begin{array}{l}
+\frac{dx}{dt} = 0x - 4y \\
+\frac{dy}{dt} = -2x + 2y
+\begin{end}
+$$
+
+becomes
+
+$$
+\begin{array}{l}
+\frac{dy}{dt} = -2x + 2y
+\frac{dx}{dt} = 0x - 4y \\
+\begin{end}
+$$
+
+Now the matrix $\left[\begin{array}{rr}-2 & 2 \\0 & -4 \\\end{array}\right]$ is
+stable. It has negative eigenvalues. How can this be?

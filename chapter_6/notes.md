@@ -216,3 +216,119 @@ Page 319
 
 The sequence $0, 1, 1, 2, 3, 5, 8, 13, \dots$ comes from
 $F_{k + 2} = F_{k + 1} + F_k$.
+
+---
+
+Page 330
+
+## 6.3 Systems of Differential Equations
+
+1. If $Ax = \lambda x$ then $u(t) = e^{\lambda t}x$ will solve
+   $\dfrac{du}{dt} = Au$. Each $\lambda$ and $x$ give a solution
+   $e^{\lambda t}x$.
+
+2. If $A = X\Lambda X^{-1}$ then
+   $\boxed{u(t) = e^{At}u(0) = Xe^{\Lambda t}X^{-1}u(0) = c_1e^{\lambda_1t}x_1 + \cdots + c_ne^{\lambda_nt}x_n}$.
+
+3. $A$ is **stable** and $u(t) \to \mathbf{0}$ and $e^{At} \to 0$ when all
+   eigenvalues of $A$ have real part $< 0$.
+
+4. **Matrix exponential**
+   $e^{At} = I + At + \cdots + (At)^n/n! + \cdots = Xe^{\Lambda t}X^{-1}$ if $A$
+   is diagonalizable.
+
+5. **Second order equation First order system** $u'' + Bu' + Cu = 0$ is
+   equivalent to
+   $\begin{bmatrix}{}u\\u'\end{bmatrix}' = \left[\begin{array}{rr}0 & 1 \\-C & -B \\\end{array}\right]\begin{bmatrix}{}u\\u'\end{bmatrix}$.
+
+---
+
+Page 330
+
+**System of $n$ equations**
+
+$$ \frac{du}{dt} = Au $$
+
+starting from the vector
+
+$$ u(0) = \begin{bmatrix}{}u_1(0)\\\cdots\\u_n(0)\end{bmatrix} $$
+
+at $t = 0$.
+
+---
+
+Page 331
+
+Choose $u = e^{\lambda t}x$ when $Ax = \lambda x$
+
+$$ \frac{du}{dtd} = \lambda e^{\lambda t}x $$
+
+agrees with
+
+$$ Au = Ae^{\lambda t}x $$
+
+---
+
+Page 332
+
+1. Write $u(0)$ as a **combination** $c_1x_1 + \cdots + c_nx_n$ **of the
+   eigenvectors of $A$**.
+
+2. Multiply each eigenvector $x_i$ by **its growth factor** $e^{\lambda_i t}$.
+
+3. The solution is the same combination of those pure solutions
+   $e^{\lambda t}x$:
+
+$$ \frac{du}{dt} = Au $$
+
+$$ u(t) = c_1e^{\lambda_1 t}x_1 + \cdots + c_ne^{\lambda_n t}x_n $$
+
+---
+
+Page 336
+
+**Stability**
+
+$A$ is _stable_ and $u(t) \to \mathbf{0}$ when all eigenvalues $\lambda$ have
+_negative real parts_. The $2$ by $2$ matrix
+$A = \left[\begin{array}{cc}a & b \\c & d \\\end{array}\right]$ must pass two
+tests:
+
+$$ \lambda_1 + \lambda_2 < 0 $$
+
+The trace $T = a + d$ must be negative.
+
+$$ \lambda_1\lambda_2 > 0 $$
+
+The determinant $D = ad - bc$ must be positive.
+
+---
+
+Page 337
+
+**Matrix exponential $e^{At}$
+
+$$ e^{At} = I + At +\frac{1}{2}(At)^2 + \frac{1}{6}(At)^3 + \cdots $$
+
+Its $t$ derivative is $Ae^{At}$
+
+$$ A + A^2t + \frac{1}{2}A^3t^2 + \cdots = Ae^{At} $$
+
+Its eigenvalues are $e^{\lambda t}$
+
+$$ \left(I + At + \frac{1}{2}(At)^2 + \cdots\right)x = \left(1 + \lambda t + \frac{1}{2}(\lambda t)^2 + \cdots\right)x $$
+
+---
+
+Page 338
+
+1. $u(0) = c_1x_1 + \cdots c_nx_n = Xc$. Here we need $n$ independent
+   eigenvectors.
+
+2. Multiply each $x_i$ by its growth factor $e^{\lambda_i t}$ to follow it
+   forward in time.
+
+3. The best form of $e^{At}u(0)$ is
+   $u(t) = c_1e^{\lambda_1 t}x_1 + \cdots + c_ne^{\lambda_n t}x_n$.
+
+---
