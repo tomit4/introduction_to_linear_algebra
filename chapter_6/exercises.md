@@ -1787,31 +1787,427 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+First $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & 2 \\
+0 & 3 - \lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(3 - \lambda) - (2)(0) \\
+= \lambda^2 - 4\lambda + 3 \\
+= (\lambda - 3)(\lambda - 1) \\
+\to \lambda_1 = 1, \lambda_2 = 3
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 2 \\
+0 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-2 & 2 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+Now, set up these $x$'s in the eigenvector matrix $X$:
+
+$$ X =
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+Similarly, set up the $\lambda$'s in the eigenvalue matrix $\Lambda$ (respect
+the ordering from $X$).
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+Now, find $X^{-1}$ via Gauss-Jordan:
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{cc|cc}
+1 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 1 & -1 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] = X^{-1}
+$$
+
+Finally, check that $A = X\Lambda X^{-1}$:
+
+$$ X\Lambda X^{-1} =
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+1 & 3 \\
+0 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 3 \\
+\end{array}\right] = A
+$$
+
+Second $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 1 \\
+3 & 3 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+1- \lambda & 1 \\
+3 & 3 - \lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(3 - \lambda) - (1)(3) \\
+= \lambda^2 - 4\lambda + 3 - 3 \\
+= \lambda^2 - 4\lambda \\
+= \lambda(\lambda - 4) \\
+\to \lambda_1 = 0, \lambda_2 = 4
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0}  \to \\
+\left[\begin{array}{cc}
+1 & 1 \\
+3 & 3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0}  \to \\
+\left[\begin{array}{cc}
+-3 & 1 \\
+3 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\3\end{bmatrix}
+$$
+
+Now, find $X$:
+
+$$ X =
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 3 \\
+\end{array}\right]
+$$
+
+Now find $\Lambda$:
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 4 \\
+\end{array}\right]
+$$
+
+Now find $X^{-1}$ (via Gauss-Jordan):
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+-1 & 1 & 1 & 0 \\
+1 & 3 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+1 & 3 & 0 & 1 \\
+\end{array}\right] \to $$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+0 & 4 & 1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+0 & 1 & \frac{1}{4} & \frac{1}{4} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & -\frac{3}{4} & \frac{1}{4} \\
+0 & 1 & \frac{1}{4} & \frac{1}{4} \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+-\frac{3}{4} & \frac{1}{4} \\
+\frac{1}{4} & \frac{1}{4} \\
+\end{array}\right] = X^{-1}
+$$
+
+Check $A = X\Lambda X^{-1}$
+
+$$ X\Lambda X^{-1} =
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 3 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 4 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-\frac{3}{4} & \frac{1}{4} \\
+\frac{1}{4} & \frac{1}{4} \\
+\end{array}\right] =
+\left[\begin{array}{rr}
+0 & 4 \\
+0 & 12 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-\frac{3}{4} & \frac{1}{4} \\
+\frac{1}{4} & \frac{1}{4} \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+1 & 1 \\
+3 & 3 \\
+\end{array}\right] = A
+$$
+
 b. If $A = X\Lambda X^{-1}$ then $A^3 = (\ )(\ )(\ )$ and
 $A^{-1} = (\ )(\ )(\ )$.
 
+_Solution:_
+
+$$
+A^{3} = (X\Lambda X^{-1})(X\Lambda X^{-1})(X\Lambda X^{-1}) \\
+= X\Lambda X^{-1}X\Lambda X^{-1}X\Lambda X^{-1} \\
+= X\Lambda (X^{-1}X)\Lambda (X^{-1}X)\Lambda X^{-1} \\
+= X\Lambda(I)\Lambda(I)\Lambda X^{-1} \\
+= X\Lambda\Lambda\Lambda X^{-1} \\
+= X\Lambda^3X^{-1} \\
+$$
+
+$$
+A^{-1} = (X \Lambda X^{-1})^{-1} \\
+= X\Lambda^{-1}X^{-1}
+$$
+
 2. If $A$ has $\lambda_1 = 2$ and eigenvector
    $x_1 = \begin{bmatrix}{}1\\0\end{bmatrix}$ and $\lambda_2 = 5$ with
-   $x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}$, use $X\LambdaX^{-1} = A$. No
-   other matrix has the same $\lambda$'s and $x$'s.
+   $x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}$, use $X\Lambda X^{-1}$ to find
+   $A$. No other matrix has the same $\lambda$'s and $x$'s.
+
+_Solution:_
+
+$$ X =
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & 5 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{cc|cc}
+1 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 1 & -1 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ X\Lambda X^{-1} =
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & 5 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] \\
+= \left[\begin{array}{cc}
+2 & 5 \\
+0 & 5 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & -1 \\
+0 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{rr}
+2 & 3 \\
+0 & 5 \\
+\end{array}\right] = A
+$$
 
 3. Suppose $A = X \Lambda X^{-1}$. What is the eigenvalue matrix for $A + 2I$?
    What is the eigenvector matrix? Check that $A + 2I = (\ )(\ )(\ )^{-1}$.
+
+_Solution:_
+
+_What is the eigenvalue matrix for $A + 2I$?:_
+
+If $A = X \Lambda X^{-1}$, it follows that $\Lambda$ is the eigenvalue matrix
+for $A$. Thus, the eigenvalue matrix for $A + 2I$ is $\Lambda + 2I$.
+
+_What is the eigenvector matrix?:_
+
+The eigenvector matrix for $A$ is $X$, and adding $2I$ to $A$ does not change
+the eigenvector matrix for $A + 2I$, thus the eigenvector matrix for $A + 2I$ is
+$X$.
+
+_Check that $A + 2I = (\ )(\ )(\ )^{-1}$:_
+
+$$
+A + 2I \\
+= (X)(\Lambda + 2I)(X)^{-1} \\
+= X\Lambda X^{-1} + X2IX^{-1} \\
+= X\Lambda X^{-1} + 2XIX^{-1} \\
+= X\Lambda X^{-1} + 2XX^{-1} \\
+= X\Lambda X^{-1} + 2I \\
+= A + 2I \\
+$$
 
 4. True or false: If the columns of $X$ (eigenvectors of $A$) are linearly
    independent, then
 
 a. $A$ is invertible
 
+False, if the columns of $X$ are linearly independent, this tells us if any of
+the eigenvalues $\lambda = 0$ (which would tell us if $A$ is invertible or not).
+
 b. $A$ is diagonalizable
+
+True, if $X$ is linearly independent, then $X^{-1}$ exists, and this means
+$A = X\Lambda X^{-1}$ is possible, which confirms that $A$ is diagonalizable.
 
 c. $X$ is invertible
 
+Yes, by the definition for invertible, if the columns of $X$ are linearly
+independent, then $X$ is invertible.
+
 d. $X$ is diagonalizable
+
+False, in order to determine this, we would need to find the eigenvectors of
+$X$.
 
 5. If the eigenvectors of $A$ are the columns of $I$, then $A$ is a ____ matrix.
    If the eigenvector matrix $X$ is triangular, then $X^{-1}$ is triangular.
    Prove that $A$ is also triangular.
+
+_Solution:_
+
+_If the eigenvectors of $A$ are the columns of $I$, then $A$ is a (?) matrix:_
+
+diagonal
+
+More succinctly, if $X = I$, then $A = X\Lambda X^{-1} = \Lambda$, and thus $A$
+is diagonal.
+
+_Prove that $A$ is also triangular:_
+
+**Proof:**
+
+Suppose $A$ is any matrix where the eigenvector matrix of $A$, $X$, is
+triangular. It is known then that $X^{-1}$ is also triangular.
+
+It is to be shown that $A$ is also triangular.
+
+Consider the eigenvector/eigenvalue equation for $A$:
+
+$$ A = X\Lambda X^{-1} $$
+
+Where $\Lambda$ is the eigenvalue matrix. By the definition for $\Lambda$, a
+generic form of $\Lambda$ is the identity matrix where each eigenvalue
+$\lambda_{ij}$ occupies the diagonal, and $0$'s occupy all other components:
+
+$$ \Lambda =
+\left[\begin{array}{cccc}
+\lambda_{11} & 0 & \dots & 0 \\
+0 & \lambda_{22} & \dots & 0 \\
+0 & 0 & \ddots & 0 \\
+0 & 0 &\dots & \lambda_{nn}
+\end{array}\right]
+$$
+
+This means that $\Lambda$ is always diagonal.
+
+In the case where $X$ is upper triangular, it follows that $X^{-1}$ is also
+upper triangular, then multiplying $X \Lambda X^{-1}$ will also remain upper
+triangular, and therefore $A$ is upper triangular.
+
+Similar reasoning applies when $X$ is lower triangular, leading to the
+conclusion that $A$ is lower triangular.
+
+In both cases, it can be concluded that $A$ is triangular.
+
+This is what was to be shown.
+
+Q.E.D.
 
 6. Describe all matrices $X$ that diagonalize this matrix $A$ (find all
    eigenvectors):
@@ -1825,9 +2221,214 @@ $$
 
 Then describe all matrices that diagonalize $A^{-1}$.
 
+_Solution:_
+
+_Describe all matrices $X$ that diagonalize this matrix $A$ (find all
+eigenvectors):_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+4 - \lambda & 0 \\
+1 & 2 - \lambda \\
+\end{vmatrix} \\
+= (4 - \lambda)(2 - \lambda) - (0)(1) \\
+= \lambda^2 - 6\lambda + 8 \\
+= (\lambda - 2)(\lambda - 4) \\
+\to \lambda_1 = 2, \lambda_2 = 4
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+2 & 0 \\
+1 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 0 \\
+1 & -2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}2\\1\end{bmatrix}
+$$
+
+$$ X =
+\left[\begin{array}{cc}
+0 & 2 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+All matrices of any nonzero scalar multiples times the columns of $X$ will
+diagonalize $A$.
+
+_Then describe all matrices that diagonalize $A^{-1}$:_
+
+$$
+\left[\begin{array}{cc}
+A & I \\
+\end{array}\right] =
+\left[\begin{array}{cc|cc}
+4 & 0 & 1 & 0 \\
+1 & 2 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{cc|cc}
+1 & 0 & \frac{1}{4} & 0 \\
+1 & 2 & 0 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{1}{4} & 0 \\
+0 & 2 & -\frac{1}{4} & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{1}{4} & 0 \\
+0 & 1 & -\frac{1}{8} & \frac{1}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+\frac{1}{4} & 0 \\
+-\frac{1}{8} & \frac{1}{2} \\
+\end{array}\right] = A^{-1}
+$$
+
+$$ |A^{-1} - \lambda I | =
+\begin{vmatrix}
+\frac{1}{4} - \lambda & 0 \\
+-\frac{1}{8} & \frac{1}{2} - \lambda \\
+\end{vmatrix} \\
+= \left(\frac{1}{4} - \lambda\right)\left(\frac{1}{2} - \lambda\right) - (0)\left(-\frac{1}{8}\right) \\
+= \lambda^2 -\frac{3}{4}\lambda + \frac{1}{8}
+$$
+
+$$ \lambda = \frac{-\left(-\dfrac{3}{4}\right) \pm \sqrt{\left(-\dfrac{3}{4}\right)^2 - 4(1)\left(\dfrac{1}{8}\right)}}{2(1)} $$
+
+$$ \lambda = \frac{\dfrac{3}{4} \pm \sqrt{\dfrac{1}{16}}}{2} $$
+
+$$ \lambda = \frac{\dfrac{3}{4} \pm \dfrac{1}{4}}{2} $$
+
+$$ \lambda = \frac{3}{8} \pm \frac{1}{8} $$
+
+$$ \lambda_1 = \frac{3}{8} + \frac{1}{8} = \frac{4}{8} = \frac{1}{2} $$
+
+$$ \lambda_2 = \frac{3}{8} - \frac{1}{8} = \frac{2}{8} = \frac{1}{4} $$
+
+You could have skipped this by looking at the fact that $A^{-1}$ is lower
+triangular (the $\lambda$'s are the pivots of $A^{-1}$).
+
+$$ (A^{-1} - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-\frac{1}{4} & 0 \\
+-\frac{1}{8} & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\1\end{bmatrix}
+$$
+
+$$ (A^{-1} - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+0 & 0 \\
+-\frac{1}{8} & \frac{1}{4} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}2\\1\end{bmatrix}
+$$
+
+Thus $X$ is:
+
+$$ X =
+\left[\begin{array}{cc}
+0 & 2 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+Notice that this is the same matrix $X$ that diagonalizes $A$. Thus all forms of
+$X$ where it's columns are scaled by any nonzero multiple accurately describes
+all matrices that diagonalize $A^{-1}$.
+
 7. Write down the most general matrix that has eigenvectors
    $\begin{bmatrix}{}1\\1\end{bmatrix}$ and
    $\begin{bmatrix}{}1\\-1\end{bmatrix}$.
+
+_Solution:_
+
+$$ A = X\Lambda X^{-1} $$
+
+$$ X =
+\left[\begin{array}{rr}
+1 & 1 \\
+1 & -1 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+1 & 1 & 1 & 0 \\
+1 & -1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 1 & 1 & 0 \\
+0 & -2 & -1 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & 1 & 1 & 0 \\
+0 & 1 & \frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{1}{2} & \frac{1}{2} \\
+0 & 1 & \frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+\frac{1}{2} & \frac{1}{2} \\
+\frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ X\Lambda X^{-1} =
+\left[\begin{array}{rr}
+1 & 1 \\
+1 & -1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\lambda_1 & 0 \\
+0 & \lambda_2 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+\frac{1}{2} & \frac{1}{2} \\
+\frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{rr}
+\lambda_1 & \lambda_2 \\
+\lambda_1 & -\lambda_2 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+\frac{1}{2} & \frac{1}{2} \\
+\frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right] =
+\frac{1}{2}
+\left[\begin{array}{rr}
+\lambda_1 + \lambda_2 & \lambda_1 - \lambda_2 \\
+\lambda_1 - \lambda_2 & \lambda_1 + \lambda_2 \\
+\end{array}\right] = A
+$$
 
 **Questions 8-10 are about Fibonacci and Gibonacci numbers.**
 
@@ -1856,6 +2457,84 @@ Do the multiplication $X\Lambda^kX^{-1}\begin{bmatrix}{}1\\0\end{bmatrix}$ to
 find its second component. This is the $k$th Fibonacci number
 $F_k = (\lambda_1^k - \lambda_2^k)/(\lambda_1 - \lambda_2)$.
 
+_Solution:_
+
+_Diagonalize the Fibonacci matrix by completing $X^{-1}$:_
+
+Gauss Jordan gets mess here, use the default formula for $A^{-1}$ and apply it
+to $X^{-1}$:
+
+$$ A^{-1} =
+\frac{1}{ad - bc}
+\left[\begin{array}{cc}
+d & -b \\
+-c & a \\
+\end{array}\right]
+$$
+
+So:
+
+$$ X^{-1} =
+\frac{1}{\lambda_1 - \lambda_2}
+\left[\begin{array}{cc}
+1 & -\lambda_2 \\
+-1 & \lambda_1 \\
+\end{array}\right]
+$$
+
+_Do the multiplication $X\Lambda^kX^{-1}\begin{bmatrix}{}1\\0\end{bmatrix}$ to
+find its second component:_
+
+$$ X\Lambda^kX^{-1}\begin{bmatrix}{}1\\0\end{bmatrix} =
+\frac{1}{\lambda_1 - \lambda_2}
+\left[\begin{array}{cc}
+\lambda_1 & \lambda_2 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\lambda_1^k & 0 \\
+0 & \lambda_2^k \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & -\lambda_2 \\
+-1 & \lambda_1 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+Going right to left is easier here since we always end up with a vector.
+
+$$ =
+\frac{1}{\lambda_1 - \lambda_2}
+\left[\begin{array}{cc}
+\lambda_1 & \lambda_2 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\lambda_1^k & 0 \\
+0 & \lambda_2^k \\
+\end{array}\right]
+\begin{bmatrix}{}1\\-1\end{bmatrix}
+$$
+
+$$ =
+\frac{1}{\lambda_1 - \lambda_2}
+\left[\begin{array}{cc}
+\lambda_1 & \lambda_2 \\
+1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}\lambda_1^k\\-\lambda_2^k\end{bmatrix}
+$$
+
+$$ =
+\frac{1}{\lambda_1 - \lambda_2}
+\begin{bmatrix}{}\lambda_1^{k + 1} - \lambda_2^{k + 1}\\\lambda_1^k - \lambda_2^k\end{bmatrix}
+$$
+
+Thus the second component is
+$\dfrac{\lambda_1^k - \lambda_2^k}{\lambda_1 - \lambda_2}$, which is what the
+problem statement had given.
+
 9. Suppose $G_{k + 2}$ is the _average_ of the two previous numbers $G_{k + 1}$
    and $G_k$:
 
@@ -1874,12 +2553,236 @@ $$
 
 a. Find the eigenvalues and eigenvectors of $A$.
 
+_Solution:_
+
+Since:
+
+$$
+G_{k + 2} = \frac{1}{2}G_{k + 1} + \frac{1}{2}G_k \\
+G_{k + 1} = G_{k + 1}
+$$
+
+We know then that $A$ is:
+
+$$ A =
+\left[\begin{array}{cc}
+.5 & .5 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+So now to find the eigenvectors/eigenvalues as per usual:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+.5 - \lambda & .5 \\
+1 & 0 - \lambda \\
+\end{vmatrix} \\
+= (.5 - \lambda)(-\lambda) - (.5)(1) \\
+= \lambda^2 - .5\lambda - .5 \\
+= \lambda^2 - \frac{1}{2}\lambda - \frac{1}{2} \\
+= 2\lambda^2 - \lambda - 1
+$$
+
+$$ \lambda = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(2)(-1)}}{2(2)} $$
+
+$$ \lambda = \frac{1 \pm 3}{4} $$
+
+$$ \lambda_1 = \frac{1}{4} + \frac{3}{4} = 1 $$
+
+$$ \lambda_2 = \frac{1}{4} - \frac{3}{4} = -\frac{1}{2}  $$
+
+Now find the eigenvectors:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-.5 & .5 \\
+1 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & .5 \\
+1 & .5 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\2\end{bmatrix}
+$$
+
 b. Find the limit as $n \to \infty$ of the matrices $A^n = X\Lambda^nX^{}-1$.
+
+_Solution:_
+
+$$ \Lambda^n =
+\left[\begin{array}{cc}
+1^n & 0 \\
+0 & \left(-\frac{1}{2}\right)^n \\
+\end{array}\right]
+$$
+
+Thus as $n \to \infty$:
+
+$$ \Lambda^{\infty} =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+It follows then that as $n \to \infty$, that $A^{\infty}$ becomes:
+
+First find $X^{-1}$:
+
+$$ X =
+\left[\begin{array}{rr}
+1 & -1 \\
+1 & 2 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+1 & 2 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+0 & 3 & -1 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+0 & 1 & -\frac{1}{3} & \frac{1}{3} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{2}{3} & \frac{1}{3} \\
+0 & 1 & -\frac{1}{3} & \frac{1}{3} \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+\frac{2}{3} & \frac{1}{3} \\
+-\frac{1}{3} & \frac{1}{3} \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ A^{\infty} = X\Lambda^{\infty}X^{-1} =
+\left[\begin{array}{rr}
+1 & -1 \\
+1 & 2 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+\frac{2}{3} & \frac{1}{3} \\
+-\frac{1}{3} & \frac{1}{3} \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{rr}
+1 & 0 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+\frac{2}{3} & \frac{1}{3} \\
+-\frac{1}{3} & \frac{1}{3} \\
+\end{array}\right] =
+\left[\begin{array}{rr}
+\frac{2}{3} & \frac{1}{3} \\
+\frac{2}{3} & \frac{1}{3} \\
+\end{array}\right] =
+\frac{1}{3}
+\left[\begin{array}{cc}
+2 & 1 \\
+2 & 1 \\
+\end{array}\right]
+$$
 
 c. If $G_0 = 0$ and $G_1 = 1$ show that the Gibonacci numbers approach
 $\dfrac{2}{3}$.
 
+_Solution:_
+
+We can apply $A^{\infty}$ to $\begin{bmatrix}{}1\\0\end{bmatrix}$:
+
+$$ A^{\infty}\begin{bmatrix}{}1\\0\end{bmatrix} =
+\frac{1}{3}
+\left[\begin{array}{cc}
+2 & 1 \\
+2 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\0\end{bmatrix} =
+\begin{bmatrix}{}\frac{2}{3}\\\frac{2}{3}\end{bmatrix}
+$$
+
 10. Prove that every third Fibonacci number in $0, 1, 1, 2, 3, \dots$ is even.
+
+_Solution:_
+
+**Proof (by induction):**
+
+Suppose $n$ is any non-negative integer and $n$ is a multiple of $3$.
+
+Let $F_n$ denote a value derived from the Fibonacci sequence.
+
+Suppose $P(n)$ is the statement:
+
+$F_n$ is even.
+
+_Basis Step:_
+
+Prove $P(0)$:
+
+$F_0 = 0$, and $0 = 2(0)$. Since $0$ is an integer, and since $0$ is a multiple
+of $2$, it follows that $F_0$ is even, and thus $P(0)$ is true.
+
+_Inductive Step:_
+
+Let $k$ be any non-negative integer that is a multiple of $3$.
+
+Suppose $P(k)$, that is:
+
+$F_k$ is even.
+
+Prove $P(k + 3)$, that is:
+
+$F_{k + 3}$ is even.
+
+By the definition for the Fibonacci sequence, we know that:
+
+$$ F_{k + 3} = F_{k + 2} + F_{k + 1} $$
+
+We can expand the first term recursively by the definition of the Fibonacci
+sequence:
+
+$$ = (F_{k + 1} + F_k) + F_{k + 1} $$
+
+$$ = 2F_{k + 1} + F_k $$
+
+Now, by the supposition, $F_k$ is even, so let $F_k = 2p$ for some integer $p$.
+Then, by substitution:
+
+$$ = 2F_{k + 1} + 2p $$
+
+Then, by algebra:
+
+$$ = 2(F_{k + 1} + p) $$
+
+Now, $F_{k + 1} + p$ is an integer, by the sum of integers, and thus by the
+definition of even $F_{k + 3}$ is even and $P(k + 3)$ is true.
+
+Q.E.D.
 
 **Questions 11-14 are about diagonalizablility.**
 
@@ -1888,18 +2791,35 @@ $\dfrac{2}{3}$.
 
 a. invertible
 
+True, since no $\lambda = 0$.
+
 b. diagonalizable
 
+Not necessarily, since there are two equal eigenvalues, it is possible that the
+eigenvector matrix $X$ is not invertible, and thus $A$ is not diagonalizable.
+
 c. not diagonalize
+
+Not necessarily, having two equal eigenvalues does not guarantee that $X^{-1}$
+does not exist.
 
 12. True or false: If the only eigenvectors of $A$ are multiples of $(1, 4)$
     then $A$ has
 
 a. no inverse
 
+False, we can only know if $A$ has no inverse if we know if any $\lambda = 0$.
+
 b. a repeated eigenvalue
 
+True, at least one eigenvector is missing (since we know that $A$ is
+$2 \times 2$ by the problem statement), which can only happen with repeated
+eigenvalues.
+
 c. no diagonalization $X\Lambda X^{-1}$
+
+True, there is only one line of eigenvectors. $X^{-1}$ cannot exist since $X$ is
+singular.
 
 13. Complete these matrices so that $\det A = 25$. Then check that $\lambda = 5$
     is repeated - the trace is $10$ so the determinant of $A - \lambda I$ is
@@ -1931,9 +2851,215 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+First $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+8 & \text{\ } \\
+\text{\ } & 2 \\
+\end{array}\right]
+$$
+
+Denote this as:
+
+$$ A =
+\left[\begin{array}{cc}
+8 & b \\
+c & 2 \\
+\end{array}\right]
+$$
+
+$$ |A| = (8)(2) - (b)(c) = 25 $$
+
+$$ = 16 - bc = 25 $$
+
+$$ = -bc = 9 $$
+
+$$ = bc = -9 $$
+
+So, let $c = 3, b = -3$:
+
+$$ A =
+\left[\begin{array}{cc}
+8 & -3 \\
+3 & 2 \\
+\end{array}\right]
+$$
+
+Now to check that $\lambda = 5$ is repeated:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+8 - \lambda & -3 \\
+3 & 2 - \lambda \\
+\end{vmatrix} \\
+= (8 - \lambda)(2 - \lambda) - (-3)(3) \\
+= \lambda^2 - 10\lambda + 16 + 9 \\
+= \lambda^2 - 10\lambda + 25 \\
+= (\lambda - 5)(\lambda - 5) \\
+\to \lambda_1 = 5, \lambda_2 = 5
+$$
+
+So yes, all $\lambda$'s equal $5$.
+
+Now to find an eigenvector with $Ax = 5x$.
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+3 & -3 \\
+3 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+Second $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+9 & 4 \\
+\text{\ } & 1 \\
+\end{array}\right]
+$$
+
+Denote this as:
+
+$$ A =
+\left[\begin{array}{cc}
+9 & 4 \\
+c & 1 \\
+\end{array}\right]
+$$
+
+$$ |A| = (9)(1) - (4)(c) = 25 $$
+
+$$ = 9 - 4c = 25 $$
+
+$$ = -4c = 16 $$
+
+$$ = c = -4 $$
+
+Thus:
+
+$$ A =
+\left[\begin{array}{rr}
+9 & 4 \\
+-4 & 1 \\
+\end{array}\right]
+$$
+
+Check to see $\lambda = 5$:
+
+$$ |A - \lambda I | =
+\begin{vmatrix}
+9 - \lambda & 4 \\
+-4 & 1 - \lambda \\
+\end{vmatrix} \\
+= (9 - \lambda)(1 - \lambda) - (4)(-4) \\
+= \lambda^2 - 10\lambda + 9 + 16 \\
+= \lambda^2 - 10\lambda + 25 \\
+= (\lambda - 5)(\lambda - 5) \\
+\to \lambda_1 = 5, \lambda_2 = 5
+$$
+
+Now find an eigenvector with $Ax = 5x$:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+4 & 4 \\
+-4 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+Third $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+10 & 5 \\
+-5 & \text{\ } \\
+\end{array}\right]
+$$
+
+Denote this:
+
+$$ A =
+\left[\begin{array}{cc}
+10 & 5 \\
+-5 & d \\
+\end{array}\right]
+$$
+
+$$ |A| = (10)(d) - (5)(-5) = 25 $$
+
+$$ = 10d + 25 = 25 $$
+
+$$ = 10d = 0 $$
+
+$$ = d = 0 $$
+
+Thus:
+
+$$ A =
+\left[\begin{array}{cc}
+10 & 5 \\
+-5 & 0 \\
+\end{array}\right]
+$$
+
+Now to check that $\lambda = 5$:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+10 - \lambda & 5 \\
+-5 & 0 - \lambda \\
+\end{vmatrix} \\
+= (10 - \lambda)(-\lambda) - (5)(-5) \\
+= \lambda^2 - 10\lambda + 25 \\
+= (\lambda - 5)(\lambda - 5) \\
+\to \lambda_1 = 5, \lambda_2 = 5
+$$
+
+Find an eigenvector with $Ax = 5x$:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+5 & 5 \\
+-5 & -5 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
 14. The matrix $A = \left[\begin{array}{cc}3 & 1 \\0 & 3 \\\end{array}\right]$
     is not diagonalizable because the rank of $A - 3I$ is ____. Change one entry
     to make $A$ diagonalizable. Which entries could you change?
+
+_Solution:_
+
+_The matrix $A = \left[\begin{array}{cc}3 & 1 \\0 & 3 \\\end{array}\right]$ is
+not diagonalizable because the rank of $A - 3I$ is (?):_
+
+$1$
+
+_Change one entry to make $A$ diagonalizable:_
+
+$$ A =
+\left[\begin{array}{cc} 3 & 1 \\
+0 & 2 \\
+\end{array}\right]
+$$
+
+_Which entries could you change?:_
+
+You can change any entries except for $a_{12}$, (you could change $a_{12} =  0$,
+which gives an identity, but that's it)to make $A$ diagonalizable.
 
 **Questions 15-19 are about powers of matrices.**
 
@@ -1957,9 +3083,209 @@ $$ A_2 =
 \end{array}\right]
 $$
 
+_Solution:_
+
+_$A^k = X\Lambda^kX^{-1}$ approaches the zero matrix as $k \to \infty$ if and
+only if every $\lambda$ has absolute value less than (?):_
+
+$1$
+
+_Which of these matrices has $A^k \to 0$?:_
+
+Evaluating $A_1$:
+
+$$ |A_1 - \lambda I| =
+\begin{vmatrix}
+.6 - \lambda & .9 \\
+.4 & .1 - \lambda \\
+\end{vmatrix} \\
+= (.6 - \lambda)(.1 - \lambda) - (.9)(.4) \\
+= \lambda^2 - .7\lambda + .06 - .36 \\
+= \lambda^2 - .7\lambda - .3 \\
+$$
+
+$$ \lambda = \frac{-(-.7) \pm \sqrt{(-.7)^2 - 4(1)(-.3)}}{2(1)} $$
+
+$$ \lambda = \frac{.7 \pm 1.3}{2} $$
+
+$$ \lambda_1 = \frac{.7 + 1.3}{2} = 1 $$
+
+$$ \lambda_2 = \frac{.7 - 1.3}{2} = -0.3 $$
+
+Since $\lambda_1 = 1$, this matrix $A_1$ does _not_ have $A^k \to 0$.
+
+Now evaluating $A_2$:
+
+$$ |A_2 - \lambda I| =
+\begin{vmatrix}
+.6 - \lambda & .9 \\
+.1 & .6 - \lambda \\
+\end{vmatrix} \\
+= (.6 - \lambda)(.6 - \lambda) - (.9)(.1) \\
+= \lambda^2 - 1.2\lambda + .36 - .09 \\
+= \lambda^2 - 1.2\lambda + .27 \\
+$$
+
+$$ \lambda = \frac{-(-1.2) \pm \sqrt{(-1.2)^2 - 4(1)(.27)}}{2(1)} $$
+
+$$ \lambda = .6 \pm .3 $$
+
+$$ \lambda_1 = .6 + .3 = .9 $$
+
+$$ \lambda_2 = .6 -.3 = .3 $$
+
+Since $|\lambda_1| < 1, |\lambda_2| < 1$, it follows that $A_2$ has $A^k \to 0$.
+
 16. (Recommended) Find $\Lambda$ and $X$ to diagonalize $A_1$ in Problem 15.
     What is the limit of $\Lambda^k$ as $k \to \infty$? What is the limit of
     $X\Lambda^kX^{-1}$? In the columns of this limiting matrix you see the ____.
+
+_Solution:_
+
+_Find $\Lambda$ and $X$ to diagonalize $A_1$ in Problem 15:_
+
+From problem 15, we found:
+
+$$ \lambda_1 = \frac{.7 + 1.3}{2} = 1 $$
+
+$$ \lambda_2 = \frac{.7 - 1.3}{2} = -0.3 $$
+
+Now to find $x_1, x_2$:
+
+$$ (A_1 - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-.4 & .9 \\
+.4 & -.9 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}9\\4\end{bmatrix}
+$$
+
+$$ (A_1 - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+.9  & .9 \\
+.4 & .4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+So then $X$ is:
+
+$$ X =
+\left[\begin{array}{rr}
+9 & -1 \\
+4 & 1 \\
+\end{array}\right]
+$$
+
+And $\Lambda$ is:
+
+$$ \Lambda =
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & -.3 \\
+\end{array}\right]
+$$
+
+_What is the limit of $\Lambda^k$ as $k \to \infty$?:_
+
+$$ \Lambda^{\infty} =
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+_What is the limit of $X\Lambda^kX^{-1}$?:_
+
+Find $X^{-1}$:
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+9 & -1 & 1 & 0 \\
+4 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{9} & \frac{1}{9} & 0 \\
+4 & 1 & 0 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{9} & \frac{1}{9} & 0 \\
+1 & \frac{1}{4} & 0 & \frac{1}{4} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{9} & \frac{1}{9} & 0 \\
+0 & \frac{13}{36} & -\frac{1}{9} & \frac{1}{4} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{9} & \frac{1}{9} & 0 \\
+0 & 1 & -\frac{4}{13} & \frac{9}{13} \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{1}{13} & \frac{1}{13} \\
+0 & 1 & -\frac{4}{13} & \frac{9}{13} \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+\frac{1}{13} & \frac{1}{13} \\
+-\frac{4}{13} & \frac{9}{13} \\
+\end{array}\right] =
+\frac{1}{13}
+\left[\begin{array}{rr}
+1 & 1 \\
+-4 & 9 \\
+\end{array}\right] = X^{-1}
+$$
+
+Now find $X\Lambda^{\infty}X^{-1}$:
+
+$$ X\Lambda^{\infty}X^{-1} =
+\frac{1}{13}
+\left[\begin{array}{rr}
+9 & -1 \\
+4 & 1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 1 \\
+-4 & 9 \\
+\end{array}\right]
+$$
+
+$$ =
+\frac{1}{13}
+\left[\begin{array}{rr}
+9 & 0 \\
+4 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 1 \\
+-4 & 9 \\
+\end{array}\right] \\
+= \frac{1}{13}
+\left[\begin{array}{rr}
+9 & 9 \\
+4 & 4 \\
+\end{array}\right]
+$$
+
+_In the columns of this limiting matrix you see the (?):_
+
+steady state, it does not approach $0$ since $|\lambda_1| \cancel{<} 1$.
 
 17. Find $\Lambda$ and $X$ to diagonalize $A_2$ in Problem 15. What is
     $(A_2)^{10}u_0$ for these $u_0$?
@@ -1973,6 +3299,88 @@ $$ u_0 = \begin{bmatrix}{}3\\-1\end{bmatrix} $$
 and
 
 $$ u_0 = \begin{bmatrix}{}6\\0\end{bmatrix} $$
+
+_Solution:_
+
+_Find $\Lambda$ and $X$ to diagonalize $A_2$ in Problem 15:_
+
+From problem 15, we have:
+
+$$ \lambda_1 = .9 $$
+
+$$ \lambda_2 = .3 $$
+
+Here we can find $x_1, x_2$:
+
+$$ A_2 =
+\left[\begin{array}{cc}
+.6 & .9 \\
+.1 & .6 \\
+\end{array}\right]
+$$
+
+$$ (A_2 - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-.3 & .9 \\
+.1 & -.3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}3\\1\end{bmatrix}
+$$
+
+$$ (A_2 - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+.3 & .9 \\
+.1 & .3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-3\\1\end{bmatrix}
+$$
+
+Thus $X$ is:
+
+$$ X =
+\left[\begin{array}{rr}
+3 & -3 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+And $\Lambda$ is:
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+.9 & 0 \\
+0 & .3 \\
+\end{array}\right]
+$$
+
+_What is $(A_2)^{10}u_0$ for these $u_0$?:_
+
+Notice that each $u_0$ is a combination of the eigenvectors. Recall that since
+$Ax = \lambda x$, we can also say that $A^{10}x = \lambda^{10}x$, so:
+
+$$ (A_2)^{10}u_0 = \lambda^{10}u_0 =
+.9^{10}\begin{bmatrix}{}3\\1\end{bmatrix} =
+\begin{bmatrix}{}3(.9^{10})\\.9^{10}\end{bmatrix}
+$$
+
+Similarly for the second $u_0$:
+
+$$ (A_2)^{10}u_0 = \lambda^{10}u_0 =
+.3^{10}\begin{bmatrix}{}3\\-1\end{bmatrix} =
+\begin{bmatrix}{}3(.3^{10})\\-.3^{10}\end{bmatrix}
+$$
+
+Now, for the third $u_0$, notice that it is a sum of the first to $u_0$'s, thus:
+
+$$ (A_2)^{10}u_0 = \lambda^{10}u_0 =
+\begin{bmatrix}{}3(.9^{10})\\.9^{10}\end{bmatrix} +
+\begin{bmatrix}{}3(.3^{10})\\-.3^{10}\end{bmatrix} =
+\begin{bmatrix}{}3(.9^{10}) + 3(.3^{10})\\.9^{10} - .3^{10}\end{bmatrix}
+$$
 
 18. Diagonalize $A$ and compute $X\Lambda^kX^{-1}$ to prove this formula for
     $A^k$:
@@ -1994,6 +3402,124 @@ $$ A^k =
 \end{array}\right]
 $$
 
+_Solution:_
+
+_Diagonalize $A$:_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+2 - \lambda & -1 \\
+-1 & 2 - \lambda \\
+\end{vmatrix} \\
+= (2 - \lambda)(2 - \lambda) - (-1)(-1) \\
+= \lambda^2 - 4\lambda + 4 - 1 \\
+= \lambda^2 - 4\lambda + 3 \\
+= (\lambda - 3)(\lambda - 1) \\
+\to \lambda_1 = 1, \lambda_2 = 3
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+1 & -1 \\
+-1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-1 & -1 \\
+-1 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ X =
+\left[\begin{array}{rr}
+1 & -1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+0 & 2 & -1 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -1 & 1 & 0 \\
+0 & 1 & -\frac{1}{2} & \frac{1}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & \frac{1}{2} & \frac{1}{2} \\
+0 & 1 & -\frac{1}{2} & \frac{1}{2} \\
+\end{array}\right] \to
+\frac{1}{2}
+\left[\begin{array}{rr}
+1 & 1 \\
+-1 & 1 \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+_Compute $X\Lambda^kX^{-1}$:
+
+$$ X\Lambda^kX^{-1} =
+\frac{1}{2}
+\left[\begin{array}{rr}
+1 & -1 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1^k & 0 \\
+0 & 3^k \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 1 \\
+-1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\frac{1}{2}
+\left[\begin{array}{rr}
+1^k & -3^k \\
+1^k & 3^k \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 1 \\
+-1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\frac{1}{2}
+\left[\begin{array}{rr}
+1 + 3^k & 1 - 3^k \\
+1 - 3^k & 1 + 3^k \\
+\end{array}\right] = A^k
+$$
+
 19. Diagonalize $B$ and compute $X\Lambda^kX^{-1}$ to prove this formula for
     $B^k$:
 
@@ -2013,9 +3539,131 @@ $$ B^k =
 \end{array}\right]
 $$
 
+_Solution:_
+
+$$ |B - \lambda I| =
+\begin{vmatrix}
+5 - \lambda & 1 \\
+0 & 4 - \lambda \\
+\end{vmatrix} \\
+= (5 - \lambda)(4 - \lambda) - (1)(0) \\
+= \lambda^2 - 9\lambda + 20 \\
+= (\lambda - 4)(\lambda - 5) \\
+\to \lambda_1 = 4, \lambda_2 = 5
+$$
+
+$$ (B - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (B - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+0 & 1 \\
+0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+$$ X =
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+4 & 0 \\
+0 & 5 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+-1 & 1 & 1 & 0 \\
+1 & 0 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+-1 & 1 & 1 & 0 \\
+0 & 1 & 1 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+0 & 1 & 1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 0 & 1 \\
+0 & 1 & 1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 1 \\
+\end{array}\right] = X^{-1}
+$$
+
+Now compute $X\Lambda^kX^{-1}$:
+
+$$ X\Lambda^kX^{-1} =
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+4^k & 0 \\
+0 & 5^k \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\left[\begin{array}{rr}
+-4^k & 5^k \\
+4^k & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\left[\begin{array}{rr}
+5^k & 5^k - 4^k \\
+0 & 4^k \\
+\end{array}\right] = B^k
+$$
+
 20. Suppose $A = X\Lambda X^{-1}$. Take determinants to prove
     $\det A = \det \Lambda = \lambda_1\lambda_2\cdots\lambda_n$. This quick
     proof only works when $A$ can be ____.
+
+_Take determinants to prove
+$\det A = \det \Lambda = \lambda_1\lambda_2\cdots\lambda_n$:_
+
+$$ |A| = |X\Lambda X^{-1}| =
+|X||\Lambda||X^{-1}| = |\Lambda| = \lambda_1\lambda_2\cdots\lambda_n
+$$
+
+_This quick proof only works when $A$ can be (?):_
+
+diagonalized
 
 21. Show that trace $XY =$ trace $YX$, by adding the diagonal entries of $XY$
     and $YX$:
@@ -2040,6 +3688,34 @@ Now choose $Y$ to be $\Lambda X^{-1}$. Then $X\Lambda X^{-1}$ has the same trace
 as $\Lambda X^{-1}X = \Lambda$. This proves that _the trace of $A$ equals the
 trace of $\Lambda =$ sum of the eigenvalues_.
 
+_Solution:_
+
+_Show that trace $XY =$ trace $YX$, by adding the diagonal entries of $XY$ and
+$YX$:_
+
+$$ XY =
+\left[\begin{array}{cc}
+aq + bs & ar + bt \\
+cq + ds & cr + dt \\
+\end{array}\right]
+$$
+
+Trace $XY$ is: $(aq + bs) + (cr + dt) = aq + bs + cr + dt$.
+
+$$ YX =
+\left[\begin{array}{cc}
+qa + rc & qb + rd \\
+sa + ct & sb + td \\
+\end{array}\right]
+$$
+
+Trace $YX$ is: $(qa + rc) + (sb + td) = aq + bs + cr + dt =$ trace of $XY$.
+
+_Now choose $Y$ to be $\Lambda X^{-1}$:_
+
+Then $XY = X\Lambda X^{-1}$, and $YX = \Lambda X^{-1}X = \Lambda$, and
+$\text{Trace of } X\Lambda X^{-1} = \text{Trace of } \Lambda$.
+
 22. $AB - BA = I$ is impossible since the left side has trace = ____. But find
     an elimination matrix so that $A = E$ and $B = E^{\mathbf{T}}$ give
 
@@ -2052,14 +3728,131 @@ $$
 
 which has trace zero.
 
+_Solution:_
+
+_$AB - BA = I$ is impossible since the left side has trace = (?):_
+
+$0 \neq \text{trace of } I = n$
+
+_Find an elimination matrix which gives the given $AB - BA$:_
+
+Omitted, see answer guide.
+
 23. If $A = X\Lambda X^{-1}$, diagonalize the block matrix
     $B = \left[\begin{array}{cc}A & 0 \\0 & 2A \\\end{array}\right]$. Find its
     eigenvalue and eigenvector (block) matrices.
+
+_Solution:_
+
+$$ 2A = 2X\Lambda X^{-1} = X(2\Lambda)X^{-1} $$
+
+$$ B =
+\left[\begin{array}{cc}
+X\Lambda X^{-1} & \mathbf{0} \\
+\mathbf{0} & X(2\Lambda)X^{-1} \\
+\end{array}\right] \\
+= \left[\begin{array}{cc}
+X & \mathbf{0} \\
+\mathbf{0} & X \\
+\end{array}\right]
+\left[\begin{array}{cc}
+\Lambda & \mathbf{0} \\
+\mathbf{0} & 2\Lambda \\
+\end{array}\right]
+\left[\begin{array}{cc}
+X^{-1} & \mathbf{0} \\
+\mathbf{0} & X^{-1} \\
+\end{array}\right]
+$$
+
+Thus the eigenvector matrix $X_B$ is:
+
+$$ X_B =
+\left[\begin{array}{cc}
+X & \mathbf{0} \\
+\mathbf{0} & \mathbf{0} \\
+\end{array}\right]
+$$
+
+And the eigenvalue matrix $\Lambda_B$ is:
+
+$$ \Lambda_B =
+\left[\begin{array}{cc}
+\Lambda & \mathbf{0} \\
+\mathbf{0} & 2\Lambda \\
+\end{array}\right]
+$$
 
 24. Consider all $4$ by $4$ matrices $A$ that are diagonalized by the same fixed
     eigenvector matrix $X$. Show that the $A$'s form a subspace ($cA$ and
     $A_1 + A_2$ have this same $X$). What is this subspace when $X = I$? What is
     its dimension?
+
+_Solution:_
+
+**Proof:**
+
+Suppose $S$ is the set of all $4 \times 4$ matrices that are diagonalized by the
+fixed eigenvector matrix $X$.
+
+It is to be demonstrated that $\forall A \in S$, these $A$'s form a subspace. To
+demonstrate this, it is sufficient to show that $S$ is closed under scalar
+multiplication and addition.
+
+First, let us demonstrate that $S$ is closed under scalar multiplication:
+
+Since $A$ can be diagonalized by $X$, it follows that $A$ can be expressed by:
+
+$$ A = X\Lambda X^{-1} $$
+
+where $\Lambda$ represents the eigenvalue matrix for $A$.
+
+Consider applying a scalar multiple $c$ to $A$:
+
+$$ cA = cX\Lambda X^{-1} $$
+
+By the commutative property of numbers, we can re-arrange this $c$ to:
+
+$$ = X(c\Lambda)X^{-1} $$
+
+This shows that $cA \in S$, since $X$ is still the fixed eigenvector matrix that
+diagonalizes $cA$, and thus it can be concluded that $S$ is closed under scalar
+multiplication.
+
+Now, let us demonstrate that $S$ is closed under addition.
+
+Let $A_1, A_2 \in S$, then, if we add $A_1 + A_2$, we get:
+
+$$ A_1 + A_2 = X\Lambda_1X^{-1} + X\Lambda_2X^{-1} $$
+
+We can then factor out the $X$'s, as along as we maintain the proper ordering,
+thus:
+
+$$ = X(\Lambda_1 + \Lambda_2)X^{-1} $$
+
+This demonstrates that $(A_1 + A_2) \in S$ since $X$ is still the eigenvector
+matrix that diagonalizes $A_1 + A_2$. It can be concluded that $S$ is closed
+under addition.
+
+Since it has been demonstrated that $S$ is closed under scalar multiplication
+and addition, it can be concluded that $S$ is a subspace. This is what was to be
+demonstrated.
+
+Q.E.D.
+
+_What is this subspace when $X = I$?:_
+
+When $X = I$, $A$ becomes:
+
+$$ A = X\Lambda X^{-1} = \Lambda $$
+
+And thus this subspace becomes the subspace of all possible $\Lambda$, which is
+just a diagonal matrix. SO this subspace spans the space of all diagonal
+matrices (that are $4 \times 4$ per the problem statement).
+
+_What is its dimension?:_
+
+The dimension is $4$.
 
 25. Suppose $A^2 = A$. On the left side $A$ multiplies each column of $A$. Which
     of our four subspaces contains eigenvectors with $\lambda = 1$? Which
@@ -2067,10 +3860,30 @@ which has trace zero.
     those subspaces, $A$ has full set of independent eigenvectors. So a matrix
     with $A^2 = A$ can be diagonalized.
 
+_Solution:_
+
+Which of our four subspaces contains eigenvectors with $\lambda = 1$?
+
+The column space.
+
+Which subspace contains eigenvectors with $\lambda = 0$?
+
+The nullspace.
+
 26. (Recommended) Suppose $Ax = \lambda x$. If $\lambda = 0$ then $x$ is in the
     nullspace. If $\lambda \neq 0$ then $x$ is in the column space. Those spaces
     have dimensions $(n - r) + r = n$. So why doesn't every square matrix have
     $n$ linearly independent eigenvectors?
+
+_Solution:_
+
+Suppose $x \in C(A)$. This does not guarantee that $x$ is an eigenvector of $A$.
+
+Now suppose $x \in N(A)$, where $x \neq \mathbf{0}$. This does guarantee that
+$x$ is an eigenvector.
+
+In fact, it is possible that $x \in C(A)$ and $x \in N(A)$, and that means that
+$A$ doesn't have $n$ linearly independent eigenvectors.
 
 27. The eigenvalues of $A$ are $1$ and $9$, and the eigenvalues of $B$ are $-1$
     and $9$:
@@ -2094,12 +3907,192 @@ $$
 Find a matrix square root of $A$ from $R = X\sqrt{\Lambda}X^{-1}$. Why is there
 no real matrix square root of $B$?
 
+_Solution:_
+
+_Find a matrix square root of $A$ from $R = X\sqrt{\Lambda}X^{-1}$:_
+
+First let's find $x$'s and $X$ from $A$ using the given eigenvalues for $A$:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+4 & 4 \\
+4 & 4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-4 & 4 \\
+4 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ X =
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+-1 & 1 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+-1 & 1 & 1 & 0 \\
+0 & 2 & 1 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+0 & 2 & 1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -1 & -1 & 0 \\
+0 & 1 & \frac{1}{2} & \frac{1}{2} \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & 0 & -\frac{1}{2} & \frac{1}{2} \\
+0 & 1 & \frac{1}{2} & \frac{1}{2} \\
+\end{array}\right] \to
+\frac{1}{2}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 9 \\
+\end{array}\right]
+$$
+
+$$ R = X\sqrt{\Lambda}X^{-1} =
+\frac{1}{2}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\frac{1}{2}
+\left[\begin{array}{rr}
+-1 & 3 \\
+1 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ =
+\frac{1}{2}
+\left[\begin{array}{rr}
+4 & 2 \\
+2 & 4 \\
+\end{array}\right]
+$$
+
+$$ =
+\left[\begin{array}{rr}
+2 & 1 \\
+1 & 2 \\
+\end{array}\right]
+$$
+
+_Why is there no real matrix square root of $B$?:_
+
+Because if we try to find $\sqrt{\Lambda}$ for $B$ we get:
+
+$$ \sqrt{\Lambda} =
+\left[\begin{array}{cc}
+i & 0 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
 28. If $A$ and $B$ have the same $\lambda$'s with the same independent
     eigenvectors, their factorizations into ____ are the same. So $A = B$.
+
+_Solution:_
+
+$$ X\Lambda X^{-1} $$
 
 29. Suppose the same $X$ diagonalizes both $A$ and $B$. They have the _same
     eigenvectors_ in $A = X\Lambda_1X^{-1}$ and $B = X\Lambda_2X^{-1}$. Prove
     that $AB = BA$.
+
+_Solution:_
+
+**Proof:**
+
+Suppose $A$ and $B$ are any matrices where an eigenvector matrix $X$
+diagonalizes both $A$ and $B$.
+
+It follows that both $A$ and $B$ have the same eigenvectors, and thus they can
+be expressed as:
+
+$$ A = X\Lambda_1X^{-1}, B = X\Lambda_2X^{-1} $$
+
+It is to be demonstrated that $AB = BA$.
+
+By substitution:
+
+$$ AB = (X\Lambda_1X^{-1})(X\Lambda_2X^{-1}) $$
+
+By the law of associativity:
+
+$$ AB = X\Lambda_1(X^{-1}X)\Lambda_2X^{-1} $$
+
+By the identity law for inverses:
+
+$$ AB = X\Lambda_1(I)\Lambda_2X^{-1} $$
+
+$$ AB = X\Lambda_1\Lambda_2X^{-1} $$
+
+Similarly, by substitution for $BA$:
+
+$$ BA = (X\Lambda_2X^{-1})(X\Lambda_1X^{-1}) $$
+
+$$ BA = X\Lambda_2(X^{-1}X)\Lambda_1X^{-1} $$
+
+$$ BA = X\Lambda_2(I)\Lambda_1X^{-1} $$
+
+$$ BA = X\Lambda_2\Lambda_1X^{-1} $$
+
+Since diagonal matrices commute, $\Lambda_1\Lambda_2 = \Lambda_2\Lambda_1$, and
+it can thus be concluded that $AB = BA$.
+
+This is what was to be demonstrated.
+
+Q.E.D.
 
 30.
 
@@ -2107,10 +4100,93 @@ a. If $A = \left[\begin{array}{cc}a & b \\0 & d \\\end{array}\right]$ then the
 determinant of $A - \lambda I$ is $(\lambda - a)(\lambda - d)$. Check the
 "Cayley-Hamilton Theorem" that $(A - aI)(A - dI) =$ _zero matrix_.
 
+_Solution:_
+
+$$ A - aI =
+\left[\begin{array}{cc}
+a & b \\
+0 & d \\
+\end{array}\right] -
+\left[\begin{array}{cc}
+a & 0 \\
+0 & a \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+0 & b \\
+0 & d - a \\
+\end{array}\right]
+$$
+
+$$ A - dI =
+\left[\begin{array}{cc}
+a & b \\
+0 & d \\
+\end{array}\right] -
+\left[\begin{array}{cc}
+d & 0 \\
+0 & d \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+a - d & b \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ (A - aI)(A - dI) =
+\left[\begin{array}{cc}
+0 & b \\
+0 & d - a \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a - d & b \\
+0 & 0 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
 b. Test the Cayley-Hamilton Theorem on Fibonacci's
-$A = \left[\begin{array}{cc|c}1 & 1 \\1 & 0 \\\end{array}\right]$. The theorem
+$A = \left[\begin{array}{cc}1 & 1 \\1 & 0 \\\end{array}\right]$. The theorem
 predicts that $A^2 - A - I = 0$, since the polynomial $\det(A - \lambda I)$ is
 $\lambda^2 - \lambda - 1$.
+
+_Solution:_
+
+$$ A^2 =
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 0 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+2 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ A^2 - A - I =
+\left[\begin{array}{cc}
+2 & 1 \\
+1 & 1 \\
+\end{array}\right] -
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 0 \\
+\end{array}\right] -
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
 
 31. Substitute $A = X\Lambda X^{-1}$ into the product
     $(A - \lambda_1I)(A - \lambda_2I)\cdots(A - \lambda_nI)$ and explain why
@@ -2119,6 +4195,8 @@ $\lambda^2 - \lambda - 1$.
     _Cayley-Hamilton Theorem_ says that this product is always $p(A) =$ _zero
     matrix_, even if $A$ is not diagonalizable.
 
+Omitted.
+
 32. If $A = \left[\begin{array}{cc}1 & 0 \\0 & 2 \\\end{array}\right]$ and
     $AB = BA$, show that
     $B = \left[\begin{array}{cc}a & b \\c & d \\\end{array}\right]$ is also a
@@ -2126,6 +4204,118 @@ $\lambda^2 - \lambda - 1$.
     ____. These diagonal matrices $B$ form a two-dimensional subspace of matrix
     space. $AB - BA = 0$ gives four equations for the unknowns $a, b, c, d$ -
     find the rank of the $4$ by $4$ matrix.
+
+_Solution:_
+
+**Proof:**
+
+Suppose $A$ is the following $2 \times 2$ matrix:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 2 \\
+\end{array}\right]
+$$
+
+Furthermore, suppose $B$ is a generic $2 \times 2$ matrix:
+
+$$ B =
+\left[\begin{array}{cc}
+a & b \\
+c & d \\
+\end{array}\right]
+$$
+
+Lastly, suppose $AB =BA$.
+
+It is to be demonstrated that $B$ is a diagonal matrix.
+
+Consider $AB$:
+
+$$ AB =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 2 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a & b \\
+c & d \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+a & b \\
+2c & 2d \\
+\end{array}\right]
+$$
+
+Then, consider $BA$:
+
+$$ BA =
+\left[\begin{array}{cc}
+a & b \\
+c & d \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 2 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+a & 2b \\
+c & 2d \\
+\end{array}\right]
+$$
+
+By the supposition, $AB = BA$, so, by substitution:
+
+$$ AB =
+\left[\begin{array}{cc}
+a & b \\
+2c & 2d \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+a & 2b \\
+c & 2d \\
+\end{array}\right] = BA
+$$
+
+Thus we have the following equalities:
+
+$$
+a = a \\
+b = 2b \\
+2c = c \\
+2d = 2d \\
+$$
+
+This evaluates to:
+
+$$
+a = a \\
+b = 0 \\
+c = 0 \\
+d = d \\
+$$
+
+The reason for this is because when $2x = x$ for some $x \in \R$, the only
+possible value for $x$ is $x = 0$.
+
+When we rewrite $b$ with these re-evaluated entries we get:
+
+$$ B =
+\left[\begin{array}{cc}
+a & 0 \\
+0 & d \\
+\end{array}\right]
+$$
+
+This is a diagonal matrix by the definition of diagonal. This is what was to be
+demonstrated.
+
+Q.E.D.
+
+_$B$ has the same eigen (?) as $A$ but different eigen (?):_
+
+vectors; values
 
 33. The powers $A^k$ approach zero if all $|\lambda_i| < 1$ and they blow up if
     any $|\lambda_i > 1$. Peter Lax gives these striking examples in his book
@@ -2169,3 +4359,5 @@ $$ \|D^{1024}\| < 10^{-78} $$
 
 Find the eigenvalues $\lambda = e^{i\theta}$ of $B$ and $C$ to show $B^4 = I$
 and $C^3 = -I$.
+
+Omitted.
