@@ -4380,18 +4380,134 @@ $$
 What combination $u = c_1e^{\lambda_1t}x_1 + c_2e^{\lambda_2t}x_2$ starts from
 $u(0) =(5, -2)$?
 
+_Solution:_
+
+Since this matrix is triangular, we can see that $\lambda_1 = 4$ and
+$\lambda_2 = 1$. Now to find our eigenvectors:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 3 \\
+0 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+3 & 3 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+Here is where we get into some new material, so from here we take our two
+eigenvectors and we solve for our constants $c$'s by setting them equal to the
+given $u(0)$:
+
+$$ c_1\begin{bmatrix}{}1\\0\end{bmatrix} + c_2\begin{bmatrix}{}-1\\1\end{bmatrix} = \begin{bmatrix}{}5\\-2\end{bmatrix} $$
+
+This yields:
+
+$$
+\begin{array}{l}
+c_1 - c_2 = 5 \\
+c_2 = -2 \\
+\end{array} \Rightarrow
+\begin{array}{l}
+c_1 = 3 \\
+c_2 = -2 \\
+\end{array}
+$$
+
+Now it's a simple matter of plugging it into the linear combination for $u$,
+that is:
+
+$$ u(t) = c_1e^{\lambda_1 t}x_1 + c_2e^{\lambda_2 t}x_2 $$
+
+$$ u(t) = 3e^{4t}\begin{bmatrix}{}1\\0\end{bmatrix} - 2e^{t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
 2. Solve Problem 1 for $u = (y, z)$ by back substitution, $z$ before $y$:
 
-Solve $\dfrac{dz}{\sout{dt}} = z$ from $z(0) = -2$.
+Solve $\dfrac{dz}{dt} = z$ from $z(0) = -2$.
 
-Then solve $\dfrac{dy}{\sout{dt}} = 4y + 3z$ from $y(0) = 5$.
+Then solve $\dfrac{dy}{dt} = 4y + 3z$ from $y(0) = 5$.
 
 The solution for $y$ will be a combination of $e^{4t}$ and $e^t$. The
 $\lambda$'s are $4$ and $1$.
 
+_Solution:_
+
+Now, keep in mind that $u = \begin{bmatrix}{}y\\z\end{bmatrix}$, so we can take
+our found solution from Problem 1:
+
+$$ u(t) = c_1e^{\lambda_1 t}x_1 + c_2e^{\lambda_2 t}x_2 $$
+
+And plug in all except for the given $u(0)$:
+
+$$ c_1e^{4t}\begin{bmatrix}{}1\\0\end{bmatrix} + c_2e^t\begin{bmatrix}{}-1\\1\end{bmatrix} = \begin{bmatrix}{}y\\z\end{bmatrix} $$
+
+Again, this yields:
+
+$$
+\begin{array}{l}
+c_1e^{4t} - c_2e^t = y \\
+c_2e^t = z \\
+\end{array}
+$$
+
+Now, here is where we solve one of our first differential equations ever, we
+have from Strang to:
+
+Solve $\dfrac{dz}{dt} = z$ from $z(0) = -2$.
+
+From our yield above we know that:
+
+$$ c_2e^t = z $$
+
+This can be read as:
+
+$$ z(t) = c_2e^t $$
+
+Find $c_2$ from $z(0) = -2$ like so:
+
+$$ z(0) = c_2e^{(0)} = -2 $$
+
+$$ c_2(1) = -2 $$
+
+$$ c_2 = -2 $$
+
+Now, since we know that $c_2 = -2$, we plug that in for our solution to $y$ from
+before:
+
+$$ c_1e^{4t} - c_2e^t = y \to c_1e^{4t} + 2e^t = y $$
+
+Here, we solve from the given $y(0) = 5$:
+
+$$ y(t) = c_1e^{4t} + 2e^t $$
+
+$$ y(0) = c_1e^{4(0)} + 2e^{(0)} = 5 $$
+
+$$ c_1(1) + 2(1) = 5 $$
+
+$$ c_1 + 2 = 5 $$
+
+$$ c_1 = 3 $$
+
+Notice that since $z(0) = -2$, and $y(0) = 5$, these correspond to the given
+$u(0) = (5, -2)$ from Problem 1, and we come up with the same linear combination
+when plugging in these found $c_1, c_2$.
+
 3.
 
 a. If every column of $A$ adds to zero, why is $\lambda = 0$ an eigenvalue?
+
+If every column of $A$ adds to zero, then $A$ is singular since the rows are
+dependent, and thus $|A - \lambda I|$ will yield at least one $\lambda = 0$.
 
 b. With negative diagonal and positive off-diagonal adding to zero, $u' = Au$
 will be a "continuous" Markov equation. Find the eigenvalues and eigenvectors,
@@ -4412,6 +4528,84 @@ $$ u(0) = \begin{bmatrix}{}4\\1\end{bmatrix} $$
 
 What is $u(\infty)$?
 
+_Solution:_
+
+Firstly, let's establish that this:
+
+$$ \frac{du}{dt} =
+\left[\begin{array}{rr}
+-2 & 3 \\
+2 & -3 \\
+\end{array}\right]u
+$$
+
+is $u' = Au$ (just clarifying for future self notes).
+
+So, let's find our $\lambda$'s and $x$'s as per usual:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+-2 - \lambda & 3 \\
+2 & -3 - \lambda \\
+\end{vmatrix} \\
+= (-2 - \lambda)(-3 - \lambda) - (3)(2) \\
+= \lambda^2 + 5\lambda + 6 -  6 \\
+= \lambda^2 + 5\lambda \\
+= \lambda(\lambda + 5) \\
+\to \lambda_1 = 0, \lambda_2 = -5
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-2 & 3 \\
+2 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}3\\2\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+3 & 3 \\
+2 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+Now, find $u(0)$ and then solve for the $c$'s:
+
+$$ u(0) = c_1\begin{bmatrix}{}3\\2\end{bmatrix} + c_2\begin{bmatrix}{}-1\\1\end{bmatrix} = \begin{bmatrix}{}4\\1\end{bmatrix} $$
+
+$$
+\begin{array}{l}
+3c_1 - c_2 = 4 \\
+2c_1 + c_2 = 1 \\
+\end{array} \Rightarrow \\
+\begin{array}{l}
+5c_1 = 5 \to c_1 = 1
+\end{array} \Rightarrow \\
+2(1) + c_2 = 1 \to c_2 = -1
+$$
+
+Now, we plug in $c_1, c_2$ for our more general $t$ with the growth factors
+$e$'s:
+
+$$ u(t) = (1)e^{0t}\begin{bmatrix}{}3\\2\end{bmatrix} + (-1)e^{-5t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}3\\2\end{bmatrix} - e^{-5t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
+_What is $u(\infty)$?:_
+
+As $t \to \infty$, the second term
+$-e^{-5}t\begin{bmatrix}{}-1\\1\end{bmatrix} \to 0$, and thus $u(\infty) is:$
+
+$$ u(\infty) = \begin{bmatrix}{}3\\2\end{bmatrix} $$
+
+And this is the _steady state_ Strang asked for.
+
 4. A door is opened between rooms that hold $v(0) = 30$ people and $w(0) = 10$
    people. The movement between rooms is proportional to the difference $v - w$:
 
@@ -4425,6 +4619,111 @@ Show that the total $v + w$ is constant ($40$ people). Find the matrix in
 $\dfrac{du}{dt} = Au$ and its eigenvalues and eigenvectors. What are $v$ and $w$
 at $t = 1$ and $t = \infty$?
 
+_Solution:_
+
+First, define $A$, to do this notice that:
+
+$$
+\begin{array}{l}
+\dfrac{dv}{dt} = w - v
+\dfrac{dw}{dt} = v - w
+\end{array}
+$$
+
+Can be organized into a matrix as along as the $v$'s and $w$'s are in the same
+"columns:"
+
+$$
+\begin{array}{l}
+\dfrac{dv}{dt} = -v + w
+\dfrac{dw}{dt} = v - w
+\end{array}
+$$
+
+Now we translate this into $A$:
+
+$$ A =
+\left[\begin{array}{cc}
+-1 & 1 \\
+1 & -1 \\
+\end{array}\right]
+$$
+
+So now we derive the eigenvalues/eigenvectors:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+-1 - \lambda & 1 \\
+1 & -1 - \lambda \\
+\end{vmatrix} \\
+= (-1 - \lambda)(-1 - \lambda) - (1)(1) \\
+= \lambda^2 + 2\lambda + 1 - 1 \\
+= \lambda^2 + 2\lambda \\
+= \lambda(\lambda + 2) \\
+\to \lambda_1 = 0, \lambda_2 = -2
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-1 & 1 \\
+1 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+Now find $c$'s from $v(0), w(0), x_1, x_2$:
+
+$$ u(0) = c_1\begin{bmatrix}{}1\\1\end{bmatrix} + c_2\begin{bmatrix}{}-1\\1\end{bmatrix} = \begin{bmatrix}{}30\\10\end{bmatrix} $$
+
+$$
+\begin{array}{l}
+c_1 - c_2 = 30 \\
+c_1 + c_2 = 10 \\
+\end{array} \Rightarrow \\
+2c_1 = 40 \to c_1 = 20 \Rightarrow \\
+(20) - c_2 = 30 \to c_2 = -10
+$$
+
+Then, our generic $u(t)$ is:
+
+$$ u(t) = 20e^{0t}\begin{bmatrix}{}1\\1\end{bmatrix} + (-10)e^{-2t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
+$$ u(t) = 20\begin{bmatrix}{}1\\1\end{bmatrix} - 10e^{-2t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}20\\20\end{bmatrix} - 10e^{-2t}\begin{bmatrix}{}-1\\1\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}20\\20\end{bmatrix} + e^{-2t}\begin{bmatrix}{}10\\-10\end{bmatrix} $$
+
+Now find $v$ and $w$ at $t = 1$:
+
+$$ u(1) = \begin{bmatrix}{}20\\20\end{bmatrix} + e^{-2(1)}\begin{bmatrix}{}10\\-10\end{bmatrix} $$
+
+$$ = \begin{bmatrix}{}20\\20\end{bmatrix} + e^{-2}\begin{bmatrix}{}10\\-10\end{bmatrix} $$
+
+$$ = \begin{bmatrix}{}20\\20\end{bmatrix} + \begin{bmatrix}{}10e^{-2}\\-10e^{-2}\end{bmatrix} $$
+
+$$ = \begin{bmatrix}{}20 + 10e^{-2}\\20 - 10e^{-2}\end{bmatrix} = \begin{bmatrix}{}v(1)\\w(1)\end{bmatrix} $$
+
+Now find $v$ and $w$ at $t = \infty$:
+
+$$ u(\infty) = \begin{bmatrix}{}20\\20\end{bmatrix} + e^{-2(\infty)}\begin{bmatrix}{}10\\-10\end{bmatrix} $$
+
+As $t \to \infty$, $e^{-2t} \to 0$, and thus:
+
+$$ u(\infty) = \begin{bmatrix}{}20\\20\end{bmatrix} $$
+
 5. Reverse the diffusion of people in Problem 4 to $\dfrac{du}{dt} = -Au$:
 
 $$ \frac{dv}{dt} = v - w $$
@@ -4436,6 +4735,64 @@ $$ \frac{dw}{dt} = w - v $$
 The total $v + w$ still remains constant. How are the $\lambda$'s changed now
 that $A$ is changed to $-A$? But show that $v(t)$ grows to infinity from
 $v(0) = 30$.
+
+_Solution:_
+
+Here the sign changes do make a difference, since we have $-A$:
+
+$$ -A =
+\left[\begin{array}{rr}
+1 & -1 \\
+-1 & 1 \\
+\end{array}\right]
+$$
+
+Now find the $\lambda$'s, $x$'s:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & -1 \\
+-1 & 1 - \lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(1 - \lambda) - (-1)(-1) \\
+= \lambda^2 - 2\lambda + 1 - 1 \\
+= \lambda^2 - 2\lambda \\
+= \lambda(\lambda - 2) \\
+\to \lambda_1 = 0, \lambda_2 = 2
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+1 & -1 \\
+-1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-1 & -1 \\
+-1 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+These are the same eigenvectors as from problem 4 (as was established in 6.2,
+$-A$ has the same eigen**vectors** as $A$, but not the same eigenvalues).
+
+This changes our final generic $u(t)$ found in problem $4$ slightly (recall that
+we have a second growth factor of $e^{\lambda_2 t}$), so:
+
+$$ u(t) = \begin{bmatrix}{}20\\20\end{bmatrix} + e^{2t}\begin{bmatrix}{}10\\-10\end{bmatrix} $$
+
+So, as we can see, since we derived this $u$ from $v(0) = 30$, we can see that
+as $t \to \infty$, then $e^{2t} \to \infty$, specifically:
+
+$$ v(t) = 20 + 10e^{2t} \to \infty \text{ as } t \to \infty $$
 
 6. $A$ has real eigenvalues but $B$ has complex eigenvalues:
 
@@ -4459,10 +4816,189 @@ Find the conditions on $a$ and $b$ so that all solutions of
 $\dfrac{du}{dt} = Au$ and $\dfrac{dv}{dt} = Bv$ approach zero as
 $t \to \infty : \R e\lambda < 0$ for all eigenvalues.
 
+_Solution:_
+
+Recall the generic formula for $u(t)$:
+
+$$ u(t) = c_1e^{\lambda_1 t}x_1 + c_2e^{\lambda_2 t}x_2 + \cdots + c_ne^{\lambda_n t}x_n $$
+
+It becomes apparent that as $t \to \infty$, whether or not $u(t) \to 0$ or
+$u(t) \to \infty$ depends on whether any $e^{\lambda_n t} \to 0$ or
+$e^{\lambda_n t} \to \infty$. Specifically, it depends on if the real value part
+of the $\lambda$'s (_i.e._ $\lambda = r + i$, where $r \in \R$) are $> 0$ or
+$< 0$.
+
+Thus consider what happens when we find the $\lambda$'s for $A$:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+a - \lambda & 1 \\
+1 & a - \lambda \\
+\end{vmatrix} \\
+= (a - \lambda)(a - \lambda) - (1)(1) \\
+= \lambda^2 - 2a\lambda + a^2 - 1 \\
+\to \lambda^2 - 2a\lambda + a^2 - 1 = 0 \\
+\to \lambda^2 - 2a\lambda + a^2 = 1 \\
+\to (\lambda - a)^2 = 1 \\
+\to \sqrt{(\lambda - a)} = \pm 1 \\
+\to \lambda - a = \pm 1 \\
+\to \lambda_1 = a + 1, \lambda_2 = a - 1
+$$
+
+It follows that the condition on $a$ so that all solutions of
+$\dfrac{du}{dt} = Au$ to approach $0$ as $t \to \infty$, it will require that
+$a + 1 < 0 \to a < -1$ and $a - 1 < 0 \to a < 1$, or equivalently $a < -1$.
+
+Similarly, we can find the determinant of $B$ for a similar conclusion for $b$:
+
+$$ |B - \lambda I| =
+\begin{vmatrix}
+b - \lambda & -1 \\
+1 & b - \lambda \\
+\end{vmatrix} \\
+= (b - \lambda)(b - \lambda) - (-1)(1) \\
+= (b - \lambda)^2 + 1 \\
+\to (b - \lambda)^2 + 1 = 0 \\
+\to (b - \lambda)^2 = -1 \\
+\to \sqrt{b - \lambda} = \pm i \\
+\to b - \lambda = \pm i \\
+\to b - \lambda_1 = i, b - \lambda_2 = -i \\
+\to \lambda_1 = b - i , \lambda_2 = b + i \\
+$$
+
+And so, for $u(t) \to 0$ as $t \to \infty$, it follows that $b - i < 0$ and
+$b + i < 0$, but recall that the real part of $\lambda$ is the part that causes
+the greatest impact on the change in the growth factor $e^{\lambda_n t}$, so:
+the condition becomes $b < 0$.
+
 7. Suppose $P$ is the projection matrix onto the $45\degree$ line $y = x$ in
    $\R^2$. What are its eigenvalues? If $\dfrac{du}{dt} = -Pu$ (notice minus
-   sign) can 6ou find the limit of $u(t)$ at $t = \infty$ starting from
+   sign) can you find the limit of $u(t)$ at $t = \infty$ starting from
    $u(0) = (3, 1)$?
+
+_Solution:_
+
+_Suppose $P$ is the projection matrix onto the $45\degree$ line $y = x$ in
+$\R^2$. What are its eigenvalues?:_
+
+If $y = x$, then any vector of $\begin{bmatrix}{}x\\x\end{bmatrix}$ works.
+Recall the generic projection matrix formula:
+
+$$ P = \frac{aa^{\mathbf{T}}}{a^{\mathbf{T}}a} $$
+
+So, for $y = x$, let $a = \begin{bmatrix}{}1\\1\end{bmatrix}$, then:
+
+$$ aa^{\mathbf{T}} =
+\begin{bmatrix}{}1\\1\end{bmatrix}
+\left[\begin{array}{cc}
+1 & 1 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ a^{\mathbf{T}}a =
+\left[\begin{array}{cc}
+1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}1\\1\end{bmatrix} = 2
+$$
+
+$$ P =
+\frac{1}{2}
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+Then its eigenvalues are:
+
+$$ |P - \lambda I| =
+\begin{vmatrix}
+\frac{1}{2} - \lambda & \frac{1}{2} \\
+\frac{1}{2} & \frac{1}{2} - \lambda \\
+\end{vmatrix} \\
+= \left(\frac{1}{2} - \lambda\right)\left(\frac{1}{2} - \lambda\right) - \left(\frac{1}{2}\right)\left(\frac{1}{2}\right) \\
+= \lambda^2 - \lambda + \frac{1}{4} - \frac{1}{4} \\
+= \lambda(\lambda - 1) \\
+\to \lambda_1 = 0, \lambda_2 = 1
+$$
+
+_If $\dfrac{du}{dt} = -Pu$ (notice minus sign) can you find the limit of $u(t)$
+at $t = \infty$ starting from $u(0) = (3, 1)$?:_
+
+$$ -P =
+-\frac{1}{2}
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ |-P - \lambda I| =
+\begin{vmatrix}
+-\frac{1}{2} - \lambda & -\frac{1}{2} \\
+-\frac{1}{2} & -\frac{1}{2} - \lambda \\
+\end{vmatrix} \\
+= \left(-\frac{1}{2} - \lambda\right)\left(-\frac{1}{2} - \lambda\right) - \left(-\frac{1}{2}\right)\left(-\frac{1}{2}\right) \\
+= \lambda^2 + \lambda + \frac{1}{4} - \frac{1}{4} \\
+= \lambda(\lambda + 1) \\
+\to \lambda_1 = 0, \lambda_2 = -1 \\
+$$
+
+$$ (-P - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-\frac{1}{2} & -\frac{1}{2} \\
+-\frac{1}{2} & -\frac{1}{2} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (-P - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+\frac{1}{2} & -\frac{1}{2} \\
+-\frac{1}{2} & \frac{1}{2} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+Recall from the problem statement that $u(0) = (3, 1)$:
+
+$$ u(0) = c_1\begin{bmatrix}{}-1\\1\end{bmatrix} + c_2\begin{bmatrix}{}1\\1\end{bmatrix} = \begin{bmatrix}{}3\\1\end{bmatrix} $$
+
+$$
+\begin{array}{l}
+c_2 - c_1 = 3 \\
+c_1 + c_2 = 1 \\
+\end{array} \Rightarrow \\
+2c_2 = 4 \to c_2 = 2 \Rightarrow \\
+2 - c_1 = 3 \to c_1 = -1
+$$
+
+Now, generic $u(t)$ becomes:
+
+$$ u(t) = (-1)e^{0t}\begin{bmatrix}{}-1\\1\end{bmatrix} + (2)e^{-1t}\begin{bmatrix}{}1\\1\end{bmatrix} $$
+
+$$ u(t) = (-1)\begin{bmatrix}{}-1\\1\end{bmatrix} + e^{-t}\begin{bmatrix}{}2\\2\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}1\\-1\end{bmatrix} + e^{-t}\begin{bmatrix}{}2\\2\end{bmatrix} $$
+
+Now consider as $t \to \infty$ with $u(\infty)$:
+
+$$ u(\infty) = \begin{bmatrix}{}1\\-1\end{bmatrix} + e^{-\infty}\begin{bmatrix}{}2\\2\end{bmatrix} $$
+
+Thus as $t \to \infty$, $e^{-\infty} \to 0$, and thus:
+
+$$ u(\infty) = \begin{bmatrix}{}1\\-1\end{bmatrix} $$
+
+a _steady state_.
 
 8. The rabbit population shows fast growth (from $6r$) but loss to wolves (from
    $-2w$) . The wolf population always grows in this model ($-w^2$ would control
@@ -4477,6 +5013,76 @@ $$ \frac{dw}{dt} = 2r + w $$
 Find the eigenvalues and eigenvectors. If $r(0) = w(0) = 30$ what are the
 populations at time $t$? After a long time, what is the ratio of rabbits to
 wolves?
+
+_Solution:_
+
+Put $r'$ and $w'$ in a matrix, $A$:
+
+$$ A =
+\left[\begin{array}{rr}
+6 & -2 \\
+2 & 1 \\
+\end{array}\right]
+$$
+
+Find eigenvalues/eigenvectors:
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+6 - \lambda & -2 \\
+2 & 1 - \lambda \\
+\end{vmatrix} \\
+= (6 - \lambda)(1 - \lambda) - (-2)(2) \\
+= \lambda^2 - 7\lambda + 6 + 4 \\
+= \lambda^2 - 7\lambda + 10 \\
+= (\lambda - 5)(\lambda - 2) \\
+\to \lambda_1 = 2, \lambda_2 = 5
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+4 & -2 \\
+2 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\2\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+1 & -2 \\
+2 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}2\\1\end{bmatrix}
+$$
+
+Now find all $c$'s:
+
+$$ u(0) = c_1\begin{bmatrix}{}1\\2\end{bmatrix} + c_2\begin{bmatrix}{}2\\1\end{bmatrix} = \begin{bmatrix}{}30\\30\end{bmatrix} $$
+
+$$
+\begin{array}{l}
+c_1 + 2c_2 = 30 \\
+2c_1 + c_2 = 30 \\
+\end{array} \Rightarrow \\
+3c_1 + 3c_2 = 60 \Rightarrow \\
+c_1 + c_2 = 20 \Rightarrow \\
+(c_1 + 2c_2 = 30) - (c_1 + c_2 = 20) \to c_2 = 10 \Rightarrow \\
+c_1 + 2(10) = 30 \to c_1 = 10 \\
+$$
+
+Now, generic $u(t)$ is:
+
+$$ u(t) = 10e^{2t}\begin{bmatrix}{}1\\2\end{bmatrix} + 10e^{5t}\begin{bmatrix}{}2\\1\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}10e^{2t} + 20e^{5t}\\20e^{2t} +10e^{5t}\end{bmatrix} = \begin{bmatrix}{}r(t)\\w(t)\end{bmatrix}$$
+
+Given enough time (_i.e._ as $t \to \infty$) the terms with the larger exponent
+power $e^{5t}$ dominate, and thus over time, there will roughly always be twice
+as many rabbits are there are wolves.
 
 9.
 
@@ -4501,9 +5107,31 @@ $$
 -i\begin{bmatrix}{}1\\-i\end{bmatrix}
 $$
 
+_Solution:_
+
+$$ c_1\begin{bmatrix}{}1\\i\end{bmatrix} + c_2\begin{bmatrix}{}1\\-i\end{bmatrix} = \begin{bmatrix}{}4\\0\end{bmatrix} $$
+
+$$
+c_1 + c_2 = 4 \\
+ic_1 - ic_2 = 0 \Rightarrow \\
+i(c_1 - c_2) = 0 \to c_1 - c_2 = 0 \Rightarrow \\
+2c_1 = 4 \to c_1 = 2
+2 + c_2 = 4 \to c_2 = 2
+$$
+
+$$ 2\begin{bmatrix}{}1\\i\end{bmatrix} + 2\begin{bmatrix}{}1\\-i\end{bmatrix} = \begin{bmatrix}{}4\\0\end{bmatrix} $$
+
 b. The solution to $\dfrac{du}{dt} = Au$ starting from $(4, 0)$ is
 $c_1e^{it}x_1 + c_2e^{-it}x_2$. Substitute $e^{it} = \cos t + i\sin t$ and
 $e^{-it} = \cos t - i\sin t$ to find $u(t)$.
+
+_Solution:_
+
+$$ u(t) = 2(\cos t + i\sin t)\begin{bmatrix}{}1\\i\end{bmatrix} + 2(\cos t - i\sin t)\begin{bmatrix}{}1\\-i\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}2\cos t + 2i\sin t\\2i\cos t - 2\sin t\end{bmatrix} + \begin{bmatrix}{}2\cos t - 2i\sin t\\-2i\cos t - 2\sin t\end{bmatrix} $$
+
+$$ u(t) = \begin{bmatrix}{}4\cos t\\-4\sin t\end{bmatrix} $$
 
 **Questions 10-13 reduce second-order equations to first-order systems for
 $(y, y')$.**
@@ -4516,10 +5144,72 @@ $$ \frac{du}{dt} = \begin{bmatrix}{}y'\\y''\end{bmatrix} = []\begin{bmatrix}{}y\
 What are the eigenvalues of $A$? Find them also by substituting
 $y = e^{\lambda t}$ into $y'' = 5y' + 4y$.
 
+_Solution:_
+
+Since we are given $y'' = 5y' + 4y$, we can derive
+$\begin{bmatrix}{}y'\\y''\end{bmatrix}$ like so:
+
+$$
+y' = 0y + 1y' \\
+y'' = 4y + 5y' \\
+$$
+
+Thus $A$ is:
+
+$$ A =
+\left[\begin{array}{cc}
+0 & 1 \\
+4 & 5 \\
+\end{array}\right]
+$$
+
+Thus we have:
+
+$$ \frac{du}{dt} = \begin{bmatrix}{}y'\\y''\end{bmatrix} = \left[\begin{array}{cc}0 & 1 \\4 & 5 \\\end{array}\right]\begin{bmatrix}{}y\\y'\end{bmatrix} = Au $$
+
+_What are the eigenvalues of $A$?:_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+0 - \lambda & 1 \\
+4 & 5 - \lambda \\
+\end{vmatrix} \\
+= (-\lambda)(5 - \lambda) - (1)(4) \\
+= \lambda^2 - 5\lambda - 4 \\
+$$
+
+$$ \lambda = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(-4)}}{2(1)} $$
+
+$$ \lambda = \frac{5 \pm \sqrt{41}}{2} $$
+
+$$ \lambda_1 = \frac{5 + \sqrt{41}}{2} $$
+
+$$ \lambda_2 = \frac{5 - \sqrt{41}}{2} $$
+
+_Find them also by substituting $y = e^{\lambda t}$ into $y'' = 5y' + 4y$:_
+
+$$ y'' = 5y' + 4y $$
+
+$$ (e^{\lambda t})'' = 5(e^{\lambda t})' + 4(e^{\lambda t})  $$
+
+$$ (\lambda e^{\lambda t})' = 5(\lambda e^{\lambda t}) + 4e^{\lambda t}  $$
+
+$$ \lambda^2 e^{\lambda t} = 5\lambda e^{\lambda t} + 4e^{\lambda t}  $$
+
+$$ \lambda^2 e^{\lambda t} - 5\lambda e^{\lambda t} - 4e^{\lambda t} = 0 $$
+
+$$ \lambda = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(-4)}}{2(1)} $$
+
+$$ \lambda = \frac{5 \pm \sqrt{41}}{2} $$
+
+$$ \lambda_1 = \frac{5 + \sqrt{41}}{2} $$
+
+$$ \lambda_2 = \frac{5 - \sqrt{41}}{2} $$
+
 11. The solution to $y'' = 0$ is a straight line $y = C + Dt$. Convert to a
     matrix equation:
 
-$$ \frac{d}{\sout{dt}}\begin{bmatrix}{}y\\y'\end{bmatrix} =
+$$ \frac{d}{dt}\begin{bmatrix}{}y\\y'\end{bmatrix} =
 \left[\begin{array}{cc}
 0 & 1 \\
 0 & 0 \\
@@ -4538,6 +5228,67 @@ and compute $e^{At} = I + At + \dfrac{1}{2}A^2t^2 + \cdots$. Multiply your
 $e^{At}$ times $(y(0), y'(0))$ to check the straight line
 $y(t) = y(0) + y'(0)t$.
 
+_Solution:_
+
+$$ A^2 =
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+Since $A^2 = \mathbf{0}$, it follows that $e^{At}$ is:
+
+$$ e^{At} = I + At + \mathbf{0} + \cdots + \mathbf{0} + \cdots $$
+
+since all other powers of $A$ will also be $\mathbf{0}$.
+
+$$ e^{At} =
+I +
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]t
+$$
+
+$$ e^{At} =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 1 \\
+\end{array}\right] +
+\left[\begin{array}{cc}
+0 & t \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ e^{At} =
+\left[\begin{array}{cc}
+1 & t \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+_Multiply your $e^{At}$ times $(y(0), y'(0))$ to check the straight line
+$y(t) = y(0) + y'(0)t$:_
+
+$$ e^{At}\begin{bmatrix}{}y(0)\\y'(0)\end{bmatrix} =
+\left[\begin{array}{cc}
+1 & t \\
+0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}y(0)\\y'(0)\end{bmatrix} =
+\begin{bmatrix}{}y(0) + y'(0)t\\y'(0)\end{bmatrix}
+$$
+
 12. Substitute $y = e^{\lambda t}$ into $y'' = 6y' - 9y$ to show that
     $\lambda = 3$ is a repeated root. This is trouble; we need a second solution
     after $e^{3t}$. The matrix equation is
@@ -4554,10 +5305,142 @@ Show that this matrix has $\lambda = 3, 3$ and only one line of eigenvectors.
 _Trouble here too_. Show that the second solution to $y'' = 6y' - 9y$ is
 $y = te^{3t}$.
 
+_Solution:_
+
+_Substitute $y = e^{\lambda t}$ into $y'' = 6y' - 9y$ to show that $\lambda = 3$
+is a repeated root:_
+
+$$ (e^{\lambda t})'' = 6(e^{\lambda t})' - 9(e^{\lambda t}) $$
+
+$$ (\lambda e^{\lambda t})' = 6(\lambda e^{\lambda t}) - 9e^{\lambda t} $$
+
+$$ \lambda^2 e^{\lambda t} = 6\lambda e^{\lambda t} - 9e^{\lambda t} $$
+
+$$ \lambda^2 e^{\lambda t} - 6\lambda e^{\lambda t} + 9e^{\lambda t} = 0 $$
+
+$$ e^{\lambda t}(\lambda^2 - 6\lambda + 9) = 0 $$
+
+$$ \lambda^2 - 6\lambda + 9 = 0 $$
+
+$$ (\lambda - 3)^2 = 0 $$
+
+$$ \lambda_1 = 3, \lambda_2 = 3 $$
+
+_Show that this matrix has $\lambda = 3, 3$ and only one line of eigenvectors:_
+
+$$ A =
+\left[\begin{array}{rr}
+0 & 1 \\
+-9 & 6 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda| =
+\begin{vmatrix}
+0 - \lambda & 1 \\
+-9 & 6 - \lambda \\
+\end{vmatrix} \\
+= (-\lambda)(6 - \lambda) - (1)(-9) \\
+= \lambda^2 - 6\lambda + 9 \\
+= (\lambda - 3)^2 \\
+\to \lambda_1 = 3, \lambda_2 = 3
+$$
+
+_Show that the second solution to $y'' = 6y' - 9y$ is $y = te^{3t}$:_
+
+Substitute $y = te^{3t}$ to $y'' = 6y' - 9y$ to solve:
+
+$$ (te^{3t})'' = 6(te^{3t})' - 9(te^{3t}) $$
+
+Evaluate left-hand side first:
+
+$$ (te^{3t})'' $$
+
+First derivative first:
+
+$$ (te^{3t})' = (t)'(e^{3t}) + (t)(e^{3t})' $$
+
+$$ = 1(e^{3t}) + (t)(3e^{3t}) $$
+
+$$ = e^{3t} + 3te^{3t} $$
+
+now take second derivative:
+
+$$ = (e^{3t} + 3te^{3t})' $$
+
+$$ = (e^{3t})' + (3te^{3t})' $$
+
+$$ = 3e^{3t} + [(3t)'(e^{3t}) + (3t)(e^{3t})'] $$
+
+$$ = 3e^{3t} + [3e^{3t} + (3t)(3e^{3t})] $$
+
+$$ = 3e^{3t} + 3e^{3t} + 9te^{3t} $$
+
+$$ = 6e^{3t} + 9te^{3t} $$
+
+Now the right-hand side:
+
+$$ 6(te^{3t})' - 9(te^{3t}) $$
+
+$$ 6[(t)'(e^{3t}) + (t)(e^{3t})'] - 9te^{3t} $$
+
+$$ 6[1(e^{3t}) + (t)(3e^{3t})] - 9te^{3t} $$
+
+$$ 6[e^{3t} + 3te^{3t})] - 9te^{3t} $$
+
+$$ 6e^{3t} + 18te^{3t}) - 9te^{3t} $$
+
+$$ 6e^{3t} + 9te^{3t} $$
+
+The right-hand and left-hand sides are equal, and so $y = te^{3t}$ is a solution
+to $y'' = 6y' - 9y$.
+
 13.
 
 a. Write down two familiar functions that solve the equation
 $\dfrac{d^2y}{dt^2} = -9y$. Which one starts with $y(0) = 3$ and $y'(0) = 0$?
+
+_Solution:_
+
+The two familiar functions are:
+
+$$ \sin(3t)' = 3\cos(3t) $$
+
+$$ \sin(3t)'' = -9\sin(3t) $$
+
+and:
+
+$$ \cos(3t)' = -3\sin(3t) $$
+
+$$ \cos(3t)'' = -9\cos(3t) $$
+
+$y(0) = 3$ is:
+
+$$ y(0) = 3 $$
+
+$$ y(0) = C\cos(3 \cdot 0) = 3 $$
+
+$$ y(0) = C\cos(0) = 3 $$
+
+$$ y(0) = C(1) = 3 $$
+
+$$ y(0) = 3(1) = 3 $$
+
+$$ C = 3 $$
+
+$$ y(t) = 3\cos(3t) $$
+
+$$ y'(t) = (3\cos(3t))' $$
+
+$$ y'(t) = -9\sin(3t) $$
+
+$$ y'(0) = -9\sin(3(0)) $$
+
+$$ y'(0) = -9\sin(0) $$
+
+$$ y'(0) = -9(0) $$
+
+$$ y'(0) = 0 $$
 
 b. This second-order equation $y'' = -9y$ produces a vector equation $u' = Au$:
 
@@ -4572,6 +5455,58 @@ $$ \frac{du}{dt} = \begin{bmatrix}{}y'\\y''\end{bmatrix} =
 $$
 
 Find $u(t)$ by using the eigenvalues and eigenvectors of $A: u(0) = (3, 0)$.
+
+_Solution:_
+
+$$ A =
+\left[\begin{array}{rr}
+0 & 1 \\
+-9 & 0 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda I |  =
+\begin{vmatrix}
+0 - \lambda & 1 \\
+-9 & 0 - \lambda  \\
+\end{vmatrix} \\
+= (-\lambda)(-\lambda) - (1)(-9) \\
+= \lambda^2 + 9 \\
+\to \lambda^2 = -9 \\
+\to \lambda = \pm 3i \\
+\to \lambda_1 = 3i, \lambda_2 = -3i
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-3i & 1 \\
+-9 & -3i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\3i\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+3i & 1 \\
+-9 & 3i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\3i\end{bmatrix}
+$$
+
+$$ u(0) = c_1\begin{bmatrix}{}1\\3i\end{bmatrix} + c_2\begin{bmatrix}{}-1\\3i\end{bmatrix} = \begin{bmatrix}{}3\\0\end{bmatrix} $$
+
+$$
+c_1 - c_2 = 3 \\
+3ic_1 + 3ic_2 = 0 \to 3i(c_1 + c_2) = 0 \to c_1 + c_2 = 0 \\
+(c_1 - c_2 = 3) - (c_1 + c_2 = 0) \to -2c_2 = 3 \to c_2 = -\frac{3}{2} \\
+c_1 - \left(-\frac{3}{2}\right) = 3 \to c_1 = \frac{3}{2}
+$$
+
+$$ u(t) = \frac{3}{2}e^{3it}\begin{bmatrix}{}1\\3i\end{bmatrix} - \frac{3}{2}e^{-3it}\begin{bmatrix}{}-1\\3i\end{bmatrix} $$
 
 14. The matrix in this equation is skew-symmetric ($A^{\mathbf{T}} = -A$):
 
@@ -4597,9 +5532,65 @@ a. The derivative of $\|u(t)\|^2 = u_1^2 + u_2^2 + u_3^2$ is
 $2u_1u_1' + 2u_2u_2' + 2u_3u_3'$. Substitute $u_1', u_2', u_3'$ to get _zero_.
 Then $\|u(t)\|^2$ stays equal to $\|u(0)\|^2$.
 
+_Solution:_
+
+$$ 2u_1u_1' + 2u_2u_2' + 2u_3u_3' $$
+
+$$ = 2u_1(cu_2 - bu_3) + 2u_2(au_3 - cu_1) + 2u_3(bu_1 - au_2) $$
+
+$$ = 2u_1cu_2 - 2u_1bu_3 + 2u_2au_3 - 2u_2cu_1 + 2u_3bu_1 - 2u_3au_2 $$
+
+$$ = \cancel{2u_1cu_2} - 2u_1bu_3 + 2u_2au_3 \cancel{- 2u_2cu_1} + 2u_3bu_1 - 2u_3au_2 $$
+
+$$ = \cancel{-2u_1bu_3} + 2u_2au_3 \cancel{+ 2u_3bu_1} - 2u_3au_2 $$
+
+$$ = \cancel{2u_2au_3} \cancel{- 2u_3au_2} $$
+
+$$ = 0 $$
+
 b. _When $A$ is skew-symmetric_, $Q = e^{At}$ is _orthogonal_. Prove
 $Q^{\mathbf{T}} = e^{-At}$ from the series for $Q = e^{At}$. Then
 $Q^{\mathbf{T}}Q = I$.
+
+_Solution:_
+
+**Proof:**
+
+Suppose $A$ is any skew-symmetric matrix, where $A^{\mathbf{T}} = -A$.
+
+Then, an orthogonal matrix $Q$ can be derived from $A$ via a growth factor:
+
+$$ Q = e^{At} $$
+
+It is to be demonstrated that $Q^{\mathbf{T}} = e^{-At}$.
+
+Consider $Q$ in its expanded form:
+
+$$ Q = e^{At} = I + At + \frac{1}{2!}(At)^2 + \frac{1}{3!}(At)^3 + \cdots $$
+
+Now, transpose $Q$ to express $Q^{\mathbf{T}}$:
+
+$$ Q^{\mathbf{T}} = e^{A^{\mathbf{T}}t} = I^{\mathbf{T}} + A^{\mathbf{T}}t + \frac{1}{2!}(A^{\mathbf{T}}t)^2 + \frac{1}{3!}(A^{\mathbf{T}}t)^3 + \cdots $$
+
+Now, $I^{\mathbf{T}} = I$:
+
+$$ Q^{\mathbf{T}} = e^{A^{\mathbf{T}}t} = I + A^{\mathbf{T}}t + \frac{1}{2!}(A^{\mathbf{T}}t)^2 + \frac{1}{3!}(A^{\mathbf{T}}t)^3 + \cdots $$
+
+By the supposition, $A$ is a skew-symmetric matrix, and thus
+$A^{\mathbf{T}} = -A$. Thus, by substitution:
+
+$$ Q^{\mathbf{T}} = e^{-At} = I + (-At) + \frac{1}{2!}(-At)^2 + \frac{1}{3!}(-At)^3 + \cdots $$
+
+This is what was to be demonstrated.
+
+To confirm that $Q^{\mathbf{T}} = e^{-At}$, it is sufficient to show that
+$Q^{\mathbf{T}}Q = I$:
+
+$$ Q^{\mathbf{T}}Q = e^{-At}e^{At} = I $$
+
+This follows from the exponential identity.
+
+Q.E.D.
 
 15. A particular solution to $\dfrac{du}{dt} = Au - b$ is $u_p = A^{-1}b$, if
     $A$ is invertible. The usual solutions to $\dfrac{du}{dt} = Au$ give $u_n$.
@@ -4607,21 +5598,238 @@ $Q^{\mathbf{T}}Q = I$.
 
 a. $\dfrac{du}{dt} = u - 4$
 
+From $u - 4$ we can derive $b = 4$ since:
+
+$$ \frac{du}{dt} = Au - b $$
+
+Then $A = [1]$.
+
+Now, find $u_p$:
+
+$$ u_p = A^{-1}b $$
+
+$$ = [1](4) = 4 $$
+
+The general solutions, $u_n$ are:
+
+$$ \frac{du}{dt} = Au_n $$
+
+$$ \frac{du}{dt} = [1]u_n $$
+
+$$ \frac{du}{dt} = u_n $$
+
+this means that $u_n' = u_n$, the only function that returns itself as the
+derivative is $e^n$ (multiplied by a constant $c$), so:
+
+$$ \frac{du}{dt} = u_n = ce^t $$
+
+And thus the complete solution is:
+
+$$ u = u_p + u_n = 4 + ce^t $$
+
 b.
 $\dfrac{du}{dt} = \left[\begin{array}{cc}1 & 0 \\1 & 1 \\\end{array}\right]u - \begin{bmatrix}{}4\\6\end{bmatrix}$.
 
+Here we see $\dfrac{du}{dt} = Au - b$, so:
+
+$$ b = \begin{bmatrix}{}4\\6\end{bmatrix} $$
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ u_p = A^{-1}b $$
+
+$$
+\left[\begin{array}{cc}
+A & I \\
+\end{array}\right] =
+\left[\begin{array}{cc|cc}
+1 & 0 & 1 & 0 \\
+1 & 1 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 1 & 0 \\
+0 & 1 & -1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+1 & 0 \\
+-1 & 1 \\
+\end{array}\right] = A^{-1}
+$$
+
+$$ u_p =
+\left[\begin{array}{rr}
+1 & 0 \\
+-1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}4\\6\end{bmatrix} =
+\begin{bmatrix}{}4\\2\end{bmatrix}
+$$
+
+$$ \frac{du}{dt} = Au_n $$
+
+$$ =
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 1 \\
+\end{array}\right]
+u_n  =
+\begin{bmatrix}{}u_{n1}\\u_{n1} + u_{n2}\end{bmatrix}
+$$
+
+$$ u_{n_1}' = u_{n1} \to u_{n1} = ce^t $$
+
+$$ u_{n2}' = u_{n1} + u_{n2} \to $$
+
+$$ u_{n2}' = ce^t + u_{n2} \to $$
+
+From here this requires we took a class on differential equations, so let's just
+look at the answer and not learn from here on out:
+
+$$ u_{n2}' - u_{n2} = ce^t $$
+
+$$ e^{-t}(u_{n2}' - u_{n2}) = ce^te^{-t} $$
+
+$$ e^{-t}u_{n2}' - e^{-t}u_{n2} = c $$
+
+This is what is derived from the product rule for $e^{-t}u_{n2}$:
+
+$$ \frac{du}{dt}e^{-t}u_{n2} = c $$
+
+Taking the integral of both sides:
+
+$$ \int{\frac{du}{dt}e^{-t}u_n2\, dt} = \int{c\, dt} $$
+
+$$ e^{-t}u_{n2} = c + dt $$
+
+Now multiply both sides by $e^t$ to find $u_{n2}$:
+
+$$ e^te^{-t}u_{n2} = (c + dt)e^t $$
+
+$$ u_{n2} = (c + dt)e^t $$
+
+$$ u_n = \begin{bmatrix}{}c_1e^t\\(c_2 + dt)e^t\end{bmatrix} $$
+
+The complete solution is:
+
+$$ u = u_p + u_n $$
+
+$$ = \begin{bmatrix}{}4\\2\end{bmatrix} + \begin{bmatrix}{}c_1e^t\\(c_2 + dt)e^t\end{bmatrix} $$
+
 16. If $c$ is not an eigenvalue of $A$, substitute $u = e^{ct}v$ and find a
-    particular solution to $\dfrac{du}{dt} = au - e^{ct}b$. How does it break
+    particular solution to $\dfrac{du}{dt} = Au - e^{ct}b$. How does it break
     down when $c$ is an eigenvalue of $A$? The "nullspace" of
     $\dfrac{du}{dt} = Au$ contains the usual solutions $e^{\lambda_it}x_i$.
+
+_Solution:_
+
+Omitted.
 
 17. Find a matrix $A$ to illustrate each of the unstable regions in Figure 6.5:
 
 a. $\lambda_1 < 0$ and $\lambda_2 > 0$
 
+$$ \lambda_1 = -1, \lambda_2 = 1 $$
+
+Then:
+
+$$ (\lambda + 1)(\lambda - 1) = 0 $$
+
+$$ \lambda^2 - 1 = 0 $$
+
+Thus:
+
+$$ A =
+\left[\begin{array}{cc}
+-1 & 0 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
 b. $\lambda_1 > 0$ and $\lambda_2 > 0$
 
+$$ \lambda_1 = 1, \lambda_2 = 1 $$
+
+Then:
+
+$$ (\lambda - 1)(\lambda - 1) = 0 $$
+
+$$ \lambda^2 - 2\lambda + 1 = 0 $$
+
+$$ \to (1 - \lambda)(1 - \lambda) - (0)(0) $$
+
+Thus:
+
+$$ A =
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
 c. $\lambda = a \pm ib$ with $a > 0$.
+
+First quadratic (ignore $a$ and $b$ as they are not related to this original
+$\lambda$):
+
+$$ x = \frac{-(b) \pm \sqrt{(b)^2 - 4(a)(c)}}{2(a)} $$
+
+$$ a = 1, b = -1  $$
+
+$$ (-1)^2 - 4(1)c = -1 $$
+
+$$ 1 - 4c = -1 $$
+
+$$ 4c = 2 $$
+
+$$ c = \frac{1}{2} $$
+
+$$ \lambda = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)\left(\dfrac{1}{2}\right)}}{2(1)} $$
+
+$$ \lambda = \frac{1 \pm i}{2} $$
+
+$$ \lambda = \frac{1}{2} \pm \frac{1}{2}i $$
+
+Now we return to our given formula, to find that:
+
+Thus $a = \dfrac{1}{2}, b = \dfrac{1}{2}$
+
+$$ \lambda_1 = \frac{1}{2} + \frac{1}{2}i $$
+
+$$ \lambda_2 = \frac{1}{2} - \frac{1}{2}i $$
+
+$$ 2\lambda_1 - 1 = i $$
+
+$$ 2\lambda_2 - 1 = -i $$
+
+$$ (2\lambda_1 - 1)^2 = i^2 $$
+
+$$ (2\lambda_2 - 1)^2 = (-i)^2 $$
+
+$$ (2\lambda - 1)^2 = -1 $$
+
+$$ (2\lambda - 1)(2\lambda - 1) = -1 $$
+
+$$ 4\lambda^2 - 4\lambda + 1 = -1 $$
+
+$$ 4\lambda^2 - 4\lambda + 2 = 0 $$
+
+$$ \lambda^2 - \lambda + \frac{1}{2} = 0 $$
+
+$$ \left(\frac{1}{2} - \lambda\right)\left(\frac{1}{2} - \lambda\right) - (1)\left(-\frac{1}{4}\right) = 0 $$
+
+So, our $A$ is:
+
+$$ A =
+\left[\begin{array}{rr}
+\frac{1}{2} & 1 \\
+-\frac{1}{4} & \frac{1}{2} \\
+\end{array}\right]
+$$
 
 **Questions 18-27 are about the matrix exponential $e^{At}$.
 
@@ -4629,22 +5837,213 @@ c. $\lambda = a \pm ib$ with $a > 0$.
     derivative of each term. Show that you have four terms of $Ae^{At}$.
     Conclusion: $e^{At}u_0$ solves $u' = Au$.
 
+_Solution:_
+
+$$ e^{At} = I + At + \frac{1}{2!}(At)^2 + \frac{1}{3!}(At)^3 + \frac{1}{4!}(At)^4 $$
+
+$$ I' = \mathbf{0}  $$
+
+$$ (At)' = A $$
+
+$$ \left(\frac{1}{2!}(At)^2\right)' = \frac{1}{2}(2)AAt = A^2t $$
+
+$$ \left(\frac{1}{3!}(At)^3\right)' = \frac{1}{6}(3)A(At)^2 = \frac{1}{2}A^3t^2 $$
+
+$$ \left(\frac{1}{4!}(At)^4\right)' = \frac{1}{24}(4)A(At)^3 = \frac{1}{6}A^4t^3 $$
+
+$$ (e^{At})' = A + A^2t + \frac{1}{2}A^3t^2 + \frac{1}{6}A^4t^3 $$
+
+$$ (e^{At})' = A(I + At + \frac{1}{2}A^2t^2 + \frac{1}{6}A^3t^3) $$
+
+$$ (e^{At})' = A(I + At + \frac{1}{2}(At)^2 + \frac{1}{6}(At)^3) $$
+
+$$ (e^{At})' = Ae^{At} $$
+
 19. The matrix $B = \left[\begin{array}{rr}0 & -4 \\0 & 0 \\\end{array}\right]$
     has $B^2 = 0$. Find $e^{Bt}$ from a (short) infinite series. Check that the
     derivative of $e^{Bt}$ is $Be^{Bt}$.
 
+Omitted.
+
 20. Starting from $u(0)$ the solution at time $T$ is $e^{AT}u(0)$. Go an
     additional time $t$ to reach $e^{At}e^{AT}u(0)$. This solution at time
     $t + T$ can also be written as ____. Conclusion: $e^{At}$ times $e^{AT}$
-    equals ____.
+    equals ____:
+
+_Solution:_
+
+_This solution at time $t + T$ can also be written as (?):_
+
+$$ t + T = e^{A(t + T)}u(0) $$
+
+_Conclusion: $e^{At}$ times $e^{AT}$ equals (?):_
+
+$$ e^{A(t + T)} $$
 
 21. Write $A = \left[\begin{array}{cc}1 & 4 \\0 & 0 \\\end{array}\right]$ in the
     form $X\Lambda X^{-1}$. Find $e^{At}$ from $Xe^{\Lambda t}X^{-1}$.
+
+_Solution:_
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 4 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+$$ |A - \lambda| =
+\begin{vmatrix}
+1 - \lambda & 4 \\
+0 & -\lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(-\lambda) - (4)(0) \\
+= \lambda^2 - \lambda \\
+= \lambda(\lambda - 1) \\
+\to \lambda_1 = 0, \lambda_2 = 1
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 4 \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-4\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+0 & 4 \\
+0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+$$ X =
+\left[\begin{array}{rr}
+-4 & 1 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+X & I \\
+\end{array}\right] =
+\left[\begin{array}{rr|rr}
+-4 & 1 & 1 & 0 \\
+1 & 0 & 0 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{4} & -\frac{1}{4} & 0 \\
+1 & 0 & 0 & 1 \\
+\end{array}\right] \to
+$$
+
+$$
+\left[\begin{array}{rr|rr}
+1 & -\frac{1}{4} & -\frac{1}{4} & 0 \\
+0 & \frac{1}{4} & \frac{1}{4} & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 0 & 1 \\
+0 & \frac{1}{4} & \frac{1}{4} & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rr|rr}
+1 & 0 & 0 & 1 \\
+0 & 1 & 1 & 4 \\
+\end{array}\right] \to
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 4 \\
+\end{array}\right] = X^{-1}
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+$$ X\Lambda X^{-1} =
+\left[\begin{array}{rr}
+-4 & 1 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 4 \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 4 \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{cc}
+1 & 4 \\
+0 & 0 \\
+\end{array}\right] = A
+$$
+
+Find $e^{At}$ from $Xe^{\Lambda t}X^{-1}$:
+
+$$ Xe^{\Lambda t}X^{-1} =
+\left[\begin{array}{rr}
+-4 & 1 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & e^t \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 4 \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{cc}
+-4 & e^t \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+1 & 4 \\
+\end{array}\right] =
+$$
+
+$$
+\left[\begin{array}{cc}
+e^{t} & 4e^{t} - 4 \\
+0 & 1 \\
+\end{array}\right]
+$$
 
 22. If $A^2 = A$ show that the infinite series produces
     $e^{At} = I + (e^t - 1)A$. For
     $A = \left[\begin{array}{cc}1 & 4 \\0 & 0 \\\end{array}\right]$ in Problem
     21 this gives $e^{At} =$ ____.
+
+Omitted.
 
 23. Generally $e^Ae^B$ is different from $e^Be^A$. They are both different from
     $e^{A + B}$. Check this using Problems 21-22 and 19. (If $AB = BA$, all
@@ -4671,10 +6070,14 @@ $$ A + B =
 \end{array}\right]
 $$
 
+Omitted.
+
 24. Write $A = \left[\begin{array}{cc}1 & 1 \\0 & 3 \\\end{array}\right]$ as
     $X\Lambda X^{-1}$. Multiply $Xe^{\Lambda t}X^{-1}$ to find the matrix
     exponential $e^{At}$. Check $e^{At}$ and the derivative of $e^{At}$ when
     $t = 0$.
+
+Omitted.
 
 25. Put $A = \left[\begin{array}{cc}1 & 3 \\0 & 0 \\\end{array}\right]$ into the
     infinite series to find $e^{At}$. First compute $A^2$ and $A^n$:
@@ -4699,13 +6102,19 @@ e^t & \text{\ } \\
 \end{array}\right]
 $$
 
+Omitted.
+
 26. (Recommended) Give two reasons why the matrix exponential $e^{At}$ is never
     singular:
 
 a. Write down its inverse.
 
+Omitted.
+
 b. Why are these eigenvalues nonzero? If $Ax = \lambda x$ then $e^{At}x =$
 ____$x$.
+
+Omitted.
 
 27. Find a solution $x(t), y(t)$ that gets large as $t \to \infty$. To avoid
     this instability a scientist exchanged the two equations:
@@ -4728,3 +6137,5 @@ $$
 
 Now the matrix $\left[\begin{array}{rr}-2 & 2 \\0 & -4 \\\end{array}\right]$ is
 stable. It has negative eigenvalues. How can this be?
+
+Omitted.
