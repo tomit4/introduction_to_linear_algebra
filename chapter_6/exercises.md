@@ -6139,3 +6139,355 @@ Now the matrix $\left[\begin{array}{rr}-2 & 2 \\0 & -4 \\\end{array}\right]$ is
 stable. It has negative eigenvalues. How can this be?
 
 Omitted.
+
+---
+
+Page 356
+
+## Problem Set 6.4
+
+1. Which of these matrices $ASB$ will be symmetric with eigenvalues $1$ and
+   $-1$?
+
+$$
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & \text{\ } \\
+\text{\ } & -1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 1 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{cc}
+1 & 0 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & \text{\ } \\
+\text{\ } & -1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 0 \\
+-1 & 1 \\
+\end{array}\right]
+$$
+
+$$
+\left[\begin{array}{rr}
+0 & -1 \\
+1 & 0 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & \text{\ } \\
+\text{\ } & -1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+0 & 1 \\
+-1 & 0 \\
+\end{array}\right]
+$$
+
+$B$ = A^{\mathbf{T}}$ doesn't do it. $B = A^{-1}$ doesn't do it. $B =$ ____ $=$
+____ will succeed. So $B$ must be an ____ matrix.
+
+2. Suppose $S = S^{\mathbf{T}}$. When is $ASB$ also symmetric with the same
+   eigenvalues as $S$?
+
+a. Transpose $ASB$ to see that it stays symmetric when $B =$ ____.
+
+b. $ASB$ is similar to $S$ (same eigenvalues) when $B =$ ____.
+
+Put (a) and (b) together. The symmetric matrices similar to $S$ look like
+$(\text{\_\_\_})S(\text{\_\_\_}))$.
+
+3. Write $A$ as $S + N$, symmetric matrix $S$ plus skew-symmetric matrix $N$:
+
+$$ A =
+\left[\begin{array}{ccc}
+1 & 2 & 4 \\
+4 & 3 & 0 \\
+8 & 6 & 5 \\
+\end{array}\right] = S + N
+$$
+
+$$ (S^{\mathbf{T}} = S \text{ and } N^{\mathbf{T}} = N) $$
+
+For any square matrix, $S = \dfrac{1}{2}(A + A^{\mathbf{T}})$ and $N =$ ____ add
+up to $A$.
+
+4. If $C$ is symmetric prove that $A^{\mathbf{T}}CA$ is also symmetric.
+   (Transpose it.) When $A$ is $6$ by $3$, what are the shapes of $C$ and
+   $A^{\mathbf{T}}CA$?
+
+5. Find the eigenvalues and the unit eigenvectors of
+
+$$ S =
+\left[\begin{array}{ccc}
+2 & 2 & 2 \\
+2 & 0 & 0 \\
+2 & 0 & 0 \\
+\end{array}\right]
+$$
+
+6. Find an orthogonal matrix $Q$ that diagonalizes
+   $S = \left[\begin{array}{rr}-2 & 6 \\6 & 7 \\\end{array}\right]$. What is
+   $\Lambda$?
+
+7. Find an orthogonal matrix $Q$ that diagonalizes this symmetric matrix:
+
+$$ S =
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+2 & -2 & 0 \\
+\end{array}\right]
+$$
+
+8. Find _all_ orthogonal matrices that diagonalize
+   $S = \left[\begin{array}{cc}9 & 12 \\12 & 16 \\\end{array}\right]$.
+
+9.
+
+a. Find a symmetric matrix
+$\left[\begin{array}{cc}1 & b \\b & 1 \\\end{array}\right]$ that has a negative
+eigenvalue.
+
+b. How do you know it must have a negative pivot?
+
+c. How do you know it can't have two negative eigenvalues?
+
+10. If $A^3 = 0$ then the eigenvalues of $A$ must be ____. Give an example that
+    has $A \neq 0$. But if $A$ is symmetric, diagonalize it to prove that $A$
+    must be a zero matrix.
+
+11. If $\lambda = a + ib$ is an eigenvalue of a real matrix $A$, then its
+    conjugate $\overline{\lambda} = a - ib$ is also an eigenvalue. (If
+    $Ax = \lambda x$ then also
+    $A\overline{x} = \overline{\lambda}\overlinen{x}$: a conjugate pair
+    $\lambda$ and $\overline{lambda}$.) Explain why every real $3$ by $3$ matrix
+    has at least one real eigenvalue.
+
+12. Here is a quick "proof" that the eigenvalues of every real matrix $A$ are
+    real:
+
+**False proof**
+
+$$ Ax = \lambda x $$
+
+gives
+
+$$ x^{\mathbf{T}}Ax = \lambda x^{\mathbf{T}}x $$
+
+so
+
+$$ \lambda = \frac{x^{\mathbf{T}}Ax}{x^{\mathbf{T}}x} = \frac{\text{real}}{\text{real}} $$
+
+Find the flaw in this reasoning - a hidden assumption that is not justified. You
+could test those steps on the $90\degree$ rotation matrix
+$\left[\begin{array}{cc}0 & -1 \\1 & 0 \\\end{array}\right]$ with $\labmda = i$
+and $x = (i, 1)$.
+
+13. Write $S$ and $B$ in the form
+    $\lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}}$ of the special
+    theorem $Q\Lambda Q^{\mathbf{T}}$:
+
+$$ S =
+\left[\begin{array}{cc}
+3 & 1 \\
+1 & 3 \\
+\end{array}\right]
+$$
+
+$$ B =
+\left[\begin{array}{cc}
+9 & 12 \\
+12 & 16 \\
+\end{array}\right]
+$$
+
+(keep $\|x_1\| = \|x_2\| = 1$).
+
+14. Every $2$ by $2$ symmetric matrix is
+    $\lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}} = \lambda_1P_1 + \lambda_2P_2$
+    . Explain $P_1 + P_2 = x_1x_1^{\mathbf{T}} + x_2x_2^{\mathbf{T}} = I$ from
+    columns times rows of $Q$. Why is $P_1P_2 = 0$?
+
+15. What are the eigenvalues of
+    $A = \left[\begin{array}{cc}0 & b \\-b & 0 \\\end{array}\right]$? Create a
+    $4$ by $4$ antisymmetric matrix ($A^{\mathbf{T}} = -A$) and verify that all
+    its eigenvalues are imaginary.
+
+16. (Recommended) This matrix $M$ is antisymmetric and also ____. Then all its
+    eigenvalues are pure imaginary and they also have $|\lambda| = 1$.
+    ($\|M\| = \|x\|$ for every $x$ so $\|\lambda x\| = \|x\|$ for eigenvectors.)
+    Find all four eigenvalues from the trace of $M$:
+
+$$ M =
+\frac{1}{\sqrt{3}}
+\left[\begin{array}{rrrr}
+0 & 1 & 1 & 1 \\
+-1 & 0 & -1 & 1 \\
+-1 & 1 & 0 & -1 \\
+-1 & -1 & 1 & 0 \\
+\end{array}\right]
+$$
+
+can only have eigenvalues $i$ or $-i$.
+
+17. Show that this $A$ (**symmetric but complex**) has only one line of
+    eigenvectors:
+
+$$ A =
+\left[\begin{array}{rr}
+i & 1 \\
+1 & -i \\
+\end{array}\right]
+$$
+
+is not even diagonalizable: eigenvalues $\lambda = 0, 0$.
+
+$A^{\mathbf{T}} = A$ is not such a special property for complex matrices. The
+good property is $\overline{A^{\mathbf{T}}} = A$ (Section 9.2). Then all
+$\lambda$'s are real and the eigenvectors are orthogonal.
+
+18. Even if $A$ is rectangular, the block matrix
+    $S = \left[\begin{array}{cc}0 & A \\A^{\mathbf{T}} & 0\end{array}\right]$ is
+    symmetric:
+
+$$ Sx = \lambda x \text{ is }
+\left[\begin{array}{cc}
+0 & A \\
+A^{\mathbf{T}} & 0 \''
+\end{array}\right]
+\begin{bmatrix}{}y\\z\end{bmatrix} =
+\lambda
+\begin{bmatrix}{}y\\z\end{bmatrix}
+$$
+
+which is
+
+$$
+Ax = \lambda y \\
+A^{\mathbf{T}}y = \lambda z
+$$
+
+a. Show that $-\lambda$ is also an eigenvalue, with the eigenvector $(y, -z)$.
+
+b. Show that $A^{\mathbf{T}}Ax = \lambda^2z$, so that $\lambda^2$ is an
+eigenvalue of $A^{\mathbf{T}}A$.
+
+c. If $A = I$ ($2$ by $2$) find all four eigenvalues and eigenvectors of $S$.
+
+19. If $A = \begin{bmatrix}{}1\\1\end{bmatrix}$ in Problem 18, find all three
+    eigenvalues and eigenvectors of $S$.
+
+20. _Another proof that eigenvectors are perpendicular when
+    $S = S^{\mathbf{T}}$_. Two steps:
+
+(1.) Suppose $Sx = \lambda x$ and $Sy = 0y$ and $\lambda \neq 0$. Then $y$ is in
+the nullspace and $x$ is in the column space. They are perpendicular because
+____. Go carefully - why are these subspaces orthogonal?
+
+(2.) If $Sy = \beta y$, apply that argument to $S - \beta I$. One eigenvalue of
+$S - \beta I$ moves to zero. The eigenvectors $x, y$ stay the same - so they are
+perpendicular.
+
+21. Find the eigenvector matrices $Q$ for $S$ and $X$ for $B$. Show that $X$
+    doesn't collapse at $d = 1$, even though $\lambda = 1$ is repeated. Are
+    those eigenvectors perpendicular?
+
+$$ S =
+\left[\begin{array}{ccc}
+0 & d & 0 \\
+d & 0 & 0 \\
+0 & 0 & 1 \\
+\end{array}\right]
+$$
+
+$$ B =
+\left[\begin{array}{rrr}
+-d & 0 & 1 \\
+0 & 1 & 0 \\
+0 & 0 & d \\
+\end{array}\right]
+$$
+
+have $\lambda = 1, d, -d$.
+
+22. Write a $2$ by $2$ _complex_ matrix with $\overline{S^{\mathbf{T}}} = S$ (a
+    "Hermitian matrix"). Find $\lambda_1$ and $\lambda_2$ for your complex
+    matrix. Check that $\overline{x_1^{\mathbf{T}}}x_2 = 0$ (this is complex
+    orthogonality).
+
+23. _True_ (with reason) _or false_ (with example).
+
+a. A matrix with real eigenvalues and $n$ real eigenvectors is symmetric.
+
+b. A matrix with real eigenvalues and $n$ orthonormal eigenvectors is symmetric.
+
+c. The inverse of an invertible symmetric matrix is symmetric.
+
+d. The eigenvector matrix $Q$ of a symmetric matrix is symmetric.
+
+24. (A paradox for instructors) If $AA^{\mathbf{T}} = A^{\mathbf{T}}A$ then $A$
+    and $A^{\mathbf{T}}$ share the same eigenvectors (true). $A$ and
+    $A^{\mathbf{T}}$ always share the same eigenvalues. Find the flaw in this
+    conclusion: $A$ and $A^{\mathbf{T}}$ must have the same $X$ and same
+    $\Lambda$. Therefore $A$ equals $A^{\mathbf{T}}$.
+
+25. (Recommended) Which of these classes of matrices do $A$ and $B$ belong to:
+    Invertible, orthogonal, projection, permutation, diagonalizable, Markov?
+
+$$ A =
+\left[\begin{array}{ccc}
+0 & 0 & 1 \\
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+\end{array}\right]
+$$
+
+$$ B =
+\frac{1}{3}
+\left[\begin{array}{ccc}
+1 & 1 & 1 \\
+1 & 1 & 1 \\
+1 & 1 & 1 \\
+\end{array}\right]
+$$
+
+Which of these factorizations are possible for $A$ and $B$:
+$LU, QR, X\Lambda X^{-1}, Q\Lambda Q^{\mathbf{T}}$?
+
+26. What number $b$ in
+    $A = \left[\begin{array}{cc}2 & b \\1 & 0 \\\end{array}\right]$ makes
+    $A = Q\Lambda Q^{\mathbf{T}}$ possible? What number will make it impossible
+    to diagonalize $A$? What number makes $A$ singular?
+
+27. Find all $2$ by $2$ matrices thare are othogonal and also symmetric. Which
+    two numbers can be eigenvalues of those two matrices?
+
+28. This $A$ is nearly symmetric. But its eigenvectors are fare from orthogonal:
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 10^{-15} \\
+0 & 1 + 10^{-15} \\
+\end{array}\right]
+$$
+
+has eigenvectors
+
+$$
+\begin{bmatrix}{}1\\0\end{bmatrix} \text{ and } [\text{?}]
+$$
+
+What is the angle between the eigenvectors?
+
+29. Omitted (No MATLAB).

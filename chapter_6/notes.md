@@ -332,3 +332,143 @@ Page 338
    $u(t) = c_1e^{\lambda_1 t}x_1 + \cdots + c_ne^{\lambda_n t}x_n$.
 
 ---
+
+Page 349
+
+## 6.4 Symmetric Matrices
+
+---
+
+Page 349
+
+1. A symmetric matrix $S$ has $n$ **real eigenvalues** $\lambda_i$ and $n$
+   **orthonormal eigenvectors** $q_1, \dots, q_n$.
+
+2. Every real symmetric $S$ can be diagonalized:
+   $\boxed{S = Q\Lambda Q^{-1} = Q\Lambda Q^{\mathbf{T}}}$
+
+3. The number of positive eigenvalues of $S$ equals the number of positive
+   pivots.
+
+4. Antisymmetric matrices $A = -A^{\mathbf{T}}$ have _imaginary_ $\lambda$'s and
+   _orthonormal_ (_complex_) $q$'s.
+
+5. Section 9.2 explains why the test $S = S^{\mathbf{T}}$ becomes
+   $S = \overline{S^{\mathbf{T}}}$ for _complex matrices_.
+
+$$ S =
+\left[\begin{array}{rr}
+0 & i \\
+-i & 0 \\
+\end{array}\right] = \overline{S^{\mathbf{T}}}
+$$
+
+has real $\lambda = 1, -1$.
+
+$$ A =
+\left[\begin{array}{cc}
+0 & i \\
+i & 0 \\
+\end{array}\right] = \overline{-A^{\mathbf{T}}}
+$$
+
+has $\lambda = i, -i$.
+
+---
+
+Page 349
+
+1. A symmetric matrix has only _real eigenvalues_.
+
+2. The _eigenvectors_ can be chosen _orthonormal_.
+
+---
+
+Page 350
+
+**(Spectral Theorem)** Every symmetric matrix has the factorization
+$S = Q\Lambda Q^{\mathbf{T}}$ with real eigenvalues in $\Lambda$ and orthonormal
+eigenvectors in the columns of $Q$:
+
+**Symmetric diagonalization**
+
+$$ S = Q\Lambda Q^{-1} = Q\Lambda Q^{\mathbf{T}} \text{ with } Q^{-1} = Q^{\mathbf{T}} $$
+
+---
+
+Page 350
+
+**Real Eigenvalues**
+
+All the eigenvalues of a real symmetric matrix are real.
+
+---
+
+Page 351
+
+**Orthogonal Eigenvectors**
+
+Eigenvectors of a real symmetric matrix (when they correspond to different
+$\lambda$'s) are always perpendicular.
+
+---
+
+Page 351
+
+Symmetric matrices $S$ have orthogonal eigenvector matrices $Q$. Look at this
+again:
+
+**Symmetry**
+
+$$ S = X\Lambda X^{-1} \text{ becomes } S = Q\Lambda Q^{\mathbf{T}} \text{ with } Q^{\mathbf{T}}Q = I $$
+
+This says that every $2$ by $2$ symmetric matrix is
+(**rotation**)(**stretch**)(**rotate back**)
+
+$$ S = Q\Lambda Q^{\mathbf{T}} =
+\left[\begin{array}{ccc}
+\text{\ } & \text{\ } & \text{\ } \\
+q_1 & \text{\ } & q_2 \\
+\text{\ } & \text{\ } & \text{\ } \\
+\end{array}\right]
+\left[\begin{array}{ccc}
+\lambda_1 & \text{\ } & \text{\ } \\
+\text{\ } & \ddots & \text{\ } \\
+\text{\ } & \text{\ } & \lambda_2 \\
+\end{array}\right]
+\begin{bmatrix}{}q_1^{\mathbf{T}}\\q_2^{\mathbf{T}}\end{bmatrix}
+$$
+
+Columns $q_1$ and $q_2$ multiply rows $\lambda_1q_1^{\mathbf{T}}$ and
+$\lambda_2q_2^{\mathbf{T}}$ to produce
+$S = \lambda_1q_1q_1^{\mathbf{T}} + \lambda_2q_2q_2^{\mathbf{T}}$.
+
+---
+
+Page 352
+
+Every symmetric matrix
+
+$$ S = Q\Lambda Q^{\mathbf{T}} = \lambda_1q_1q_1^{\mathbf{T}} + \cdots + \lambda_nq_nq_n^{\mathbf{T}} $$
+
+---
+
+Page 352
+
+$S$ has correct eigenvectors
+
+$$ Sq_i = (\lambda_1q_1q_1^{\mathbf{T}} + \cdots + \lambda_nq_nq_n^{\mathbf{T}})q_i = \lambda_iq_i $$
+
+Those $q$'s are orthonormal
+
+---
+
+Page 352
+
+For real matrices, complex $lambda$'s and $x$'s come in "conjugate pairs."
+
+$$ \lambda = a + ib $$
+
+$$ \overline{\lambda} = a - ib $$
+
+If $Ax = \lambda x$ then $A\overline{x} = \overline{\lambda}\overline{x}$.
