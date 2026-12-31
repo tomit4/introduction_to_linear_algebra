@@ -8076,3 +8076,454 @@ $x_2 = \left(\dfrac{\sqrt{2}}{2}, \dfrac{\sqrt{2}}{2}\right)$, which is at
 $45\degree$.
 
 29. Omitted (No MATLAB).
+
+---
+
+Page 369
+
+## Problem Set 6.5
+
+**Problems 1-13 are about tests for positive definiteness.**
+
+1. Suppose the $2$ by $2$ tests $a > 0$ and $ac - b^2 > 0$ are passed. Then
+   $c > b^2/a > 0$.
+
+(i) $\lambda_1$ and $\lambda_2$ have the _same sign_ because their product
+$\lambda_1\lambda_2$ equals ____.
+
+(ii) That sign is positive because $\lambda_1 + \lambda_2$ equals ____.
+
+_Conclusion:_ The tests $a > 0$, $ac - b^2 > 0$ guarantee positive eigenvalues
+$\lambda_1, \lambda_2$.
+
+2. Which of $S_1, S_2, S_3, S_4$ has two positive eigenvalues? Use a test, don't
+   compute the $\lambda$'s. Also find an $x$ so that $x^{\mathbf{T}}S_1x < 0$,
+   so $S_1$ is not positive definite.
+
+$$ S_1 =
+\left[\begin{array}{cc}
+5 & 6 \\
+6 & 7 \\
+\end{array}\right] \quad
+S_2 =
+\left[\begin{array}{rr}
+-1 & -2 \\
+-2 & -5 \\
+\end{array}\right] \quad
+S_3 =
+\left[\begin{array}{cc}
+1 & 10 \\
+10 & 100 \\
+\end{array}\right] \quad
+S_4 =
+\left[\begin{array}{cc}
+1 & 10 \\
+10 & 101 \\
+\end{array}\right]
+$$
+
+3. For which numbers $b$ and $c$ are these matrices positive definite?
+
+$$ S =
+\left[\begin{array}{cc}
+1 & b \\
+b & 9 \\
+\end{array}\right] \quad
+S =
+\left[\begin{array}{cc}
+2 & 4 \\
+4 & c \\
+\end{array}\right] \quad
+S =
+\left[\begin{array}{cc}
+c & b \\
+b & c \\
+\end{array}\right]
+$$
+
+With the pivots in $D$ and multiplier in $L$, factor each $A$ into
+$LDL^{\mathbf{T}}$.
+
+4. What is the function $f = ax^2 + 2bxy + cy^2$ for each of these matrices?
+   Complete the square to write each $f$ as a sum of one or two squares
+   $f = d_1(\text{\ })^2 + d_2(\text{\ })^2$.
+
+$$ S_1 =
+\left[\begin{array}{cc}
+1 & 2 \\
+2 & 9 \\
+\end{array}\right] \quad
+S_2 =
+\left[\begin{array}{cc}
+1 & 3 \\
+3 & 9 \\
+\end{array}\right] \quad
+f =
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+[S]\begin{bmatrix}{}x\\y\end{bmatrix}
+$$
+
+5. Write $f(x, y) = x^2 + 4xy + 3y^2$ as a _difference_ of squares and find a
+   point $(x, y)$ where $f$ is negative. No minimum at $(0, 0)$ even though $f$
+   has positive coefficients.
+
+6. The function $f(x, y) = 2xy$ certainly has a saddle point and not a minimum
+   at $(0, 0)$. What symmetric matrix $S$ produces this $f$? What are its
+   eigenvalues?
+
+7. Test to see if $A^{\mathbf{T}}A$ is positive definite in each case: $A$ needs
+   independent columns.
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 2 \\
+2 & 1 \\
+\end{array}\right]
+$$
+
+and
+
+$$ A =
+\left[\begin{array}{ccc}
+1 & 1 & 2 \\
+1 & 2 & 1 \\
+\end{array}\right]
+$$
+
+8. The function $f(x, y) = 3(x + 2y)^2 + 4y^2$ is positive except at $(0, 0)$.
+   What is the matrix in
+   $f = \left[\begin{array}{cc}x & y \\\end{array}\right]S\left[\begin{array}{cc}x & y\\\end{array}\right]^{\mathbf{T}}$?
+   Check that the pivots of $A$ are $3$ and $4$.
+
+9. Find the $3$ by $3$ matrix $S$ and its pivots, rank, eigenvalues, and
+   determinant:
+
+$$
+\left[\begin{array}{ccc}
+x_1 & x_2 & x_3 \\
+\end{array}\right]
+[S]\begin{bmatrix}{}x_1\\x_2\\x_3\end{bmatrix} =
+4(x_1 - x_2 + 2x_3)^2
+$$
+
+10. Which $3$ by $3$ symmetric matrices $S$ and $T$ produce these quadratics?
+
+$$ x^{\mathbf{T}}Sx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_2x_3) $$
+
+Why is $S$ positive definite?
+
+$$ x^{\mathbf{T}}Tx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_1x_3 - x_2x_3) $$
+
+Why is $T$ semidefinite?
+
+11. Compute the three upper left determinants of $S$ to establish positive
+    definiteness. Verify that their ratios give the second and third pivots.
+
+$$ \textbf{Pivots} = \textbf{ratios of determinants} $$
+
+$$ S =
+\left[\begin{array}{ccc}
+2 & 2 & 0 \\
+2 & 5 & 3 \\
+0 & 3 & 8 \\
+\end{array}\right]
+$$
+
+12. For what numbers $c$ and $d$ are $S$ and $T$ positive definite? Test their
+    $3$ determinants:
+
+$$ S =
+\left[\begin{array}{ccc}
+c & 1 & 1 \\
+1 & c & 1 \\
+1 & 1 & c \\
+\end{array}\right]
+$$
+
+and
+
+$$ T =
+\left[\begin{array}{ccc}
+1 & 2 & 3 \\
+2 & d & 4 \\
+3 & 4 & 5 \\
+\end{array}\right]
+$$
+
+13. Find a matrix with $a > 0$ and $c > 0$ and $a + c > 2b$ that has a negative
+    eigenvalue.
+
+**Problems 14-20 are about applications of the tests.**
+
+14. _If $S$ is positive definite then $S^{-1}$ is positive definite_. Best
+    proof: The eigenvalues of $S^{-1}$ are positive because ____. _Second proof_
+    (only for $2$ by $2$):
+
+The entries of
+$S^{-1} = \dfrac{1}{ac - b^2}\left[\begin{array}{rr}c & - b\\-b & a \\\end{array}\right]$
+pass the determinant tests ____.
+
+15. _If $S$ and $T$ are positive definite, their sum $S + T$ is positive
+    definite._ Pivots and eigenvalues are not convenient for $S + T$. Better to
+    use $x^{\mathbf{T}}(S + T)x > 0$. Also $S = A^{\mathbf{T}}A$ and
+    $T = B^{\mathbf{T}}B$ give
+    $S + T = \left[\begin{array}{cc}A & B \\\end{array}\right]^{\mathbf{T}}\begin{bmatrix}{}A\\B\end{bmatrix}$
+    with independent columns.
+
+16. A positive definite matrix cannot have a zero (or even worse, a negative
+    number) on its main diagonal. Show that this matrix fails to have
+    $x^{\mathbf{T}}Sx > 0$:
+
+$$
+\left[\begin{array}{ccc}
+x_1 & x_2 & x_3 \\
+\end{array}\right]
+\left[\begin{array}{ccc}
+4 & 1 & 1 \\
+1 & 0 & 2 \\
+1 & 2 & 5 \\
+\end{array}\right]
+\begin{bmatrix}{}x_1\\x_2\\x_3\end{bmatrix}
+$$
+
+is not positive when $(x_1, x_2, x_3) = (\text{\ }, \text{\ }, \text{\ })$.
+
+17. A diagonal entry $s_{jj}$ of a symmetric matrix cannot be smaller than all
+    the $\lambda$'s. If it were, then $S - s_{jj}I$ would have ____ eigenvalues
+    and would be positive definite. But $S - s_{jj}I$ has a ____ on the main
+    diagonal.
+
+18. If $Sx = \lambda x$ then $x^{\mathbf{T}}Sx =$ ____. Why is this number
+    positive when $\lambda > 0$?
+
+19. Reverse Problem 18 to show that _if all_ $\lambda > 0$ _then_
+    $x^{\mathbf{T}}Sx > 0$. We must do this for **every nonzero** $x$, not just
+    the eigenvectors. So write $x$ as a combination of the eigenvectors and
+    _explain why all "cross terms" are_ $x_i^{\mathbf{T}}x_j = 0$. Then
+    $x^{\mathbf{T}}Sx$ is
+
+$$ (c_1x_2 + \cdots + c_nx_n)^{\mathbf{T}}(c_1\lambda_1x_1 + \cdots + c_n\lambda_nx_n) = c_1^2\lambda_1x_1^{\mathbf{T}}x_1 + \cdots c_n^2\lambda_nx_n^{\mathbf{T}}x_n > 0 $$
+
+20. Give a quick reason why each of these statements is true:
+
+a. Every positive definite matrix is invertible.
+
+b. The only positive definite projection matrix is $P = I$.
+
+c. A diagonal matrix with positive diagonal entries is positive definite.
+
+d. A symmetric matrix with a positive determinant might not be positive
+definite!
+
+**Problems 21-24 use the eigenvalues; Problems 25-27 are based on pivots.**
+
+21. For which $s$ and $t$ do $S$ and $T$ have all $\lambda > 0$ (therefore
+    positive definite)?
+
+$$ S =
+\left[\begin{array}{rrr}
+s & -4 & -4 \\
+-4 & s & -4 \\
+-4 & -4 & s \\
+\end{array}\right]
+$$
+
+and
+
+$$ T =
+\left[\begin{array}{ccc}
+t & 3 & 0 \\
+3 & t & 4 \\
+0 & 4 & t \\
+\end{array}\right]
+$$
+
+22. From $S = Q\Lambda Q^{\mathbf{T}}$ compute the positive definite symmetric
+    square root $Q\sqrt{\Lambda}Q^{\mathbf{T}}$ of each matrix. Check that this
+    square root gives $A^{\mathbf{T}}A = S$:
+
+$$ S =
+\left[\begin{array}{cc}
+5 & 4 \\
+4 & 5 \\
+\end{array}\right]
+$$
+
+and
+
+$$ S =
+\left[\begin{array}{cc}
+10 & 6 \\
+6 & 10 \\
+\end{array}\right]
+$$
+
+23. You may have seen the equation for an ellipse as $x^2/a^2 + y^2/b^2 = 1$.
+    What are $a$ and $b$ when the equation is written
+    $\lambda_1x^2 + \lambda_2y^2 = 1$? The ellipse $9x^2 + 4y^2 = 1$ has axes
+    with half-lengths $a =$ ____ and $b =$ ____.
+
+24. Draw the tilted ellipse $x^2 + xy + y^2 = 1$ and find the half-lengths of
+    its axes from the eigenvalues of the corresponding matrix $S$.
+
+25. With positive pivots in $D$, the factorization $S = LDL^{\mathbf{T}}$
+    becomes $L\sqrt{D}\sqrt{D}L^{\mathbf{T}}$. (Square roots of the pivots give
+    $D = \sqrt{D}\sqrt{D}$.) Then $C = \sqrt{D}L^{\mathbf{T}}$ yields the
+    _Cholesky factorization_ $A = C^{\mathbf{T}}C$ which is "symmetrized $LU$":
+
+From
+
+$$ C =
+\left[\begin{array}{cc}
+3 & 1 \\
+0 & 2 \\
+\end{array}\right]
+$$
+
+find $S$.
+
+From
+
+$$ S =
+\left[\begin{array}{cc}
+4 & 8 \\
+8 & 25 \\
+\end{array}\right]
+$$
+
+find $C = \textbf{chol}(S)$.
+
+26. In the Cholesky factoriztion $S = C^{\mathbf{T}}C$, with
+    $C = \sqrt{D}L^{\mathbf{T}}$, the square roots of the pivots are on the
+    diagonal of $C$. Find $C$ (upper triangular) for
+
+$$ S =
+\left[\begin{array}{ccc}
+9 & 0 & 0 \\
+0 & 1 & 2 \\
+0 & 2 & 8 \\
+\end{array}\right]
+$$
+
+and
+
+$$ S =
+\left[\begin{array}{ccc}
+1 & 1 & 1 \\
+1 & 2 & 2 \\
+1 & 2 & 7 \\
+\end{array}\right]
+$$
+
+27. The symmetric factorization $S = LDL^{\mathbf{T}}$ means that
+    $x^{\mathbf{T}}Sx = x^{\mathbf{T}}LDL^{\mathbf{T}}x$:
+
+$$
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} =
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+\frac{b}{a} & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a & 0 \\
+0 & \frac{(ac - b^2)}{a} \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & \frac{b}{a} \\
+0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix}
+$$
+
+The left side is $ax^2 + 2bxy + cy^2$. The right side is
+$a\left(x + \dfrac{b}{a}y\right)^2 +$ ____ $y^2$. The second pivot completes the
+square! Test with $a = 2, b = 4, c = 10$.
+
+28. Without multiplying
+    $S = \left[\begin{array}{rr}\cos\theta & -\sin\theta \\\sin\theta & \cos\theta \\\end{array}\right]\left[\begin{array}{cc}2 & 0 \\0 & 5 \\\end{array}\right]\left[\begin{array}{rr}\cos\theta & \sin\theta \\-\sin\theta & \cos\theta \\\end{array}\right]$,
+    find
+
+a. the determinant of $S$
+
+b. the eigenvalues of $S$
+
+c. the eigenvectors of $S$
+
+d. a reason why $S$ is symmetric positive definite.
+
+29. For $F_1(x, y) = \dfrac{1}{4}x^4 + x^2y + y^2$ and
+    $F_2(x, y) = x^3 + xy - x$ find the second derivative matrices $S_1$ and
+    $S_2$:
+
+**Test for minimum**
+
+$$ S =
+\left[\begin{array}{cc}
+\frac{\partial^2F}{\partial x^2} & \frac{\partial^2F}{\partial x\partial y} \\
+\frac{\partial^2F}{\partial y\partial x} & \frac{\partial^2F}{\partial y^2} \\
+\end{array}\right]
+$$
+
+is positive definite
+
+$S_1$ is positive definite so $F_1$ is concave up (= convex). Find the minimum
+point of $F_1$. _Find the saddle point of_ $F_2$ (look only where first
+derivatives are zero).
+
+30. The graph of $z = x^2 + y^2$ is a bowl opening upward. _The graph_ of
+    $z = x^2 - y^2$ is _a saddle_. The graph of $z = -x^2 - y^2$ is a bowl
+    opening downward. What is a test on $a, b, c$ for $z = ax^2 + 2bxy + cy^2$
+    to have a saddle point at $(x, y) = (0, 0)$?
+
+31. Which values of $c$ give a bowl and which $c$ give a saddle point for the
+    graph of $z = 4x^2 + 12xy + cy^2$? Describe this graph at the borderline
+    value of $c$.
+
+**The Minimum of a Function $F(x, y, z)$**
+
+What tests would you expect for a minimum point? First come zero slopes:
+
+**First derivatives are zero**
+
+$$ \frac{\partial F}{\partial x} = \frac{\partial F}{\partial y} = \frac{\partial F}{\partial z} = \mathbf{0} $$
+
+at the minimum point.
+
+Next comes the linear algebra version of the actual calculus test
+$\dfrac{d^2f}{dx^2} > 0$:
+
+**Second derivative matrix $S$ is positive definite**
+
+$$ S =
+\left[\begin{array}{ccc}
+F_{xx} & F_{xy} & F_{xz} \\
+F_{yx} & F_{yy} & F_{yz} \\
+F_{zx} & F_{zy} & F_{zz} \\
+\end{array}\right]
+$$
+
+Here
+$F_{xy} = \dfrac{\partial}{\partial x}\left(\dfrac{\partial F}{\partial y}\right) = \dfrac{\partial}{\partial y}\left(\dfrac{\partial F}{\partial x}\right) = F_{yx}$
+is a "mixed" second derivative.

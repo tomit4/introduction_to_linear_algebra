@@ -472,3 +472,110 @@ $$ \lambda = a + ib $$
 $$ \overline{\lambda} = a - ib $$
 
 If $Ax = \lambda x$ then $A\overline{x} = \overline{\lambda}\overline{x}$.
+
+---
+
+Page 361
+
+## 6.5 Positive Definite Matrices
+
+---
+
+Page 361
+
+1. **Symmetric $S$:** all eigenvalues $> 0 \Leftrightarrow$ all pivots
+   $> 0 \Leftrightarrow$ all upper left determinants $> 0$.
+
+2. The matrix $S$ is then **positive definite**. The energy test is
+   $x^{\mathbf{T}}Sx > 0$ for all vectors $x \neq \mathbf{0}$.
+
+3. One more test for positive definiteness: $S = A^{\mathbf{T}}A$ with
+   independent columns in $A$.
+
+4. **Positive semidefinite** $S$ allows $\lambda = 0$, pivot $= 0$, determinant
+   $= 0$, energy $x^{\mathbf{T}}Sx = 0$.
+
+5. The equation $x^{\mathbf{T}}Sx = q$ gives an ellipse in $\R^n$ when $S$ is
+   symmetric positive definite.
+
+---
+
+Page 361
+
+Test: the eigenvalues of $S$ are positive if and only if $a > 0$ and
+$ac - b^2 > 0$.
+
+---
+
+Page 362
+
+Test: the eigenvalues of $S$ are positive if and only if the pivots are
+positive:
+
+$$ a > 0 \quad \text{and} \quad \frac{ac - b^2}{a} > 0 $$
+
+---
+
+Page 363
+
+**Definition**
+
+$S$ is _positive definite if $x^{\mathbf{T}}Sx > 0$ for every nonzero vector
+$x$:_
+
+$2$ by $2$
+
+$$ x^{\mathbf{T}}Sx =
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} =
+ax^2 + 2bxy + cy^2 > 0
+$$
+
+---
+
+Page 363
+
+When a symmetric matrix $S$ has one of these five properties, it has them all:
+
+1. All $n$ _pivots_ of $S$ are positive.
+
+2. All $n$ _upper left determinants_ are positive.
+
+3. All $n$ _eigenvalues_ of $S$ are positive.
+
+4. $x^{\mathbf{T}}Sx$ is positive except at $x = \mathbf{0}$. This is the
+   _energy-based_ definition.
+
+5. $S$ equals $A^{\mathbf{T}}A$ for a matrix $A$ with _independent columns_.
+
+---
+
+Page 367
+
+$S = Q\Lambda Q^{\mathbf{}}$ is positive definite when all $\lambda_i > 0$. The
+graph of $x^{\mathbf{T}}Sx = 1$ is an ellipse:
+
+**Ellipse**
+
+$$
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+Q\Lambda Q^{\mathbf{T}}
+\begin{bmatrix}{}x\\y\end{bmatrix} =
+\left[\begin{array}{cc}
+X & Y \\
+\end{array}\right]
+\Lambda
+\begin{bmatrix}{}X\\Y\end{bmatrix} =
+\lambda_1X^2 + \lambda_2Y^2 = 1
+$$
+
+The axes point along eigenvectors of $S$. The half-lengths are
+$\dfrac{1}{\sqrt{\lambda_1}}$ and $\dfrac{1}{\sqrt{\lambda_2}}$.
