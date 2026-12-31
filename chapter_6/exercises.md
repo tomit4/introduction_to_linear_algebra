@@ -7908,13 +7908,23 @@ d. The eigenvector matrix $Q$ of a symmetric matrix is symmetric.
 
 False.
 
-(LEFT OFF HERE.)
-
 24. (A paradox for instructors) If $AA^{\mathbf{T}} = A^{\mathbf{T}}A$ then $A$
     and $A^{\mathbf{T}}$ share the same eigenvectors (true). $A$ and
     $A^{\mathbf{T}}$ always share the same eigenvalues. Find the flaw in this
     conclusion: $A$ and $A^{\mathbf{T}}$ must have the same $X$ and same
     $\Lambda$. Therefore $A$ equals $A^{\mathbf{T}}$.
+
+_Solution:_
+
+Recall that when one evaluates for eigenvalues that one can assign the
+eigenvalues _in any order_. This order determines the order of the columns in
+the eigenvalue matrix $\Lambda$ as well as the order of the columns in the
+eigenvector matrix $X$.
+
+It is due to this inconsistency of ordering that while $A$ and $A^{\mathbf{T}}$
+can have the same eigenvalues, $\lambda$'s, and the same eigenvectors, $x$'s,
+this does not necessarily mean that they have the same eigenvalue matrix
+$\Lambda$ and same eigenvector matrix $X$.
 
 25. (Recommended) Which of these classes of matrices do $A$ and $B$ belong to:
     Invertible, orthogonal, projection, permutation, diagonalizable, Markov?
@@ -7939,15 +7949,79 @@ $$
 Which of these factorizations are possible for $A$ and $B$:
 $LU, QR, X\Lambda X^{-1}, Q\Lambda Q^{\mathbf{T}}$?
 
+_Solution:_
+
+_Which of these classes of matrices do $A$ and $B$ belong to: Invertible,
+orthogonal, projection, permutation, diagonalizable, Markov?:_
+
+$A$ belongs to invertible, orthogonal, permutation, diagonalizable, Markov.
+
+$B$ is projection, diagonalizable, Markov.
+
+_Which of these factorizations are possible for $A$ and $B$:
+$LU, QR, X\Lambda X^{-1}, Q\Lambda Q^{\mathbf{T}}$?:_
+
+For $A$, the following factorizations are possible: $QR$, $X \Lambda X^{-1}$,
+$Q\Lambda Q^{\mathbf{T}}$.
+
+For $B$, the following factorizations are possible: $X \Lambda X^{-1}$ and
+$Q\Lambda Q^{\mathbf{T}}$.
+
 26. What number $b$ in
     $A = \left[\begin{array}{cc}2 & b \\1 & 0 \\\end{array}\right]$ makes
     $A = Q\Lambda Q^{\mathbf{T}}$ possible? What number will make it impossible
     to diagonalize $A$? What number makes $A$ singular?
 
-27. Find all $2$ by $2$ matrices thare are othogonal and also symmetric. Which
+_Solution:_
+
+_What number $b$ in
+$A = \left[\begin{array}{cc}2 & b \\1 & 0 \\\end{array}\right]$ makes
+$A = Q\Lambda Q^{\mathbf{T}}$ possible?:_
+
+It is only possible if $A$ is symmetric, so $A = A^{\mathbf{T}}$ must hold, and
+the only value for $b$ is $b = 1$.
+
+_What number will make it impossible to diagonalize $A$?:_
+
+It is not possible to diagonalize $A$ if their are repeated eigenvalues _and_
+repeated eigenvectors. If $b = -1$, then evaluating for $|A - \lambda I|$
+results in $\lambda^2 - 2\lambda + 1$ results in $\lambda_1, \lambda_2 = 1$, and
+this will result in their being repeated eigenvectors (_i.e._ no $X$).
+
+_What number makes $A$ singular?:_
+
+$b = 0$.
+
+27. Find all $2$ by $2$ matrices that are orthogonal and also symmetric. Which
     two numbers can be eigenvalues of those two matrices?
 
-28. This $A$ is nearly symmetric. But its eigenvectors are fare from orthogonal:
+_Solution:_
+
+Taken from Strang's solutions:
+
+Orthogonal and symmetric requires $|\lambda| = 1$ and $\lambda$ real, so
+$\lambda = \pm 1$. Then $S = \pm I$ or
+
+$$ S = Q\Lambda Q^{\mathbf{T}} =
+\left[\begin{array}{rr}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & 0 \\
+0 & -1 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+\cos\theta & \sin\theta \\
+-\sin\theta & \cos\theta
+\end{array}\right] =
+\left[\begin{array}{rr}
+\cos 2\theta & \sin 2\theta \\
+\sin 2\theta & -\cos 2\theta
+\end{array}\right]
+$$
+
+28. This $A$ is nearly symmetric. But its eigenvectors are far from orthogonal:
 
 $$ A =
 \left[\begin{array}{cc}
@@ -7963,5 +8037,42 @@ $$
 $$
 
 What is the angle between the eigenvectors?
+
+_Solution:_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & 10^{-15} \\
+0 & 1 + 10^{-15} - \lambda \\
+\end{vmatrix} \\
+= (1 - \lambda)(1 + 10^{-15} - \lambda) - (0)(10^{-15}) = \\
+= (1 - \lambda)(1 + 10^{-15} - \lambda) \\
+\to \lambda_1 = 1, \lambda_2 = 1 + 10^{-15}
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+0 & 10^{-15} \\
+0 & 10^{-15} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}1\\0\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-10^{-15} & 10^{-15} \\
+0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+If you look at the unit circle, $x_1 = (1, 0)$ is at the $0\degree$ angle, and
+then $x_2 = (1, 1)$ can correspond to
+$x_2 = \left(\dfrac{\sqrt{2}}{2}, \dfrac{\sqrt{2}}{2}\right)$, which is at
+$45\degree$.
 
 29. Omitted (No MATLAB).
