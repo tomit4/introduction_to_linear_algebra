@@ -7335,12 +7335,10 @@ _Verify that all its eigenvalues are imaginary:_
 The eigenvalues of this $4 \times 4$ matrix is the same as the original $A$,
 just repeated, and thus the eigenvalues of this matrix are also imaginary.
 
-(LEFT OFF HERE)
-
 16. (Recommended) This matrix $M$ is antisymmetric and also ____. Then all its
     eigenvalues are pure imaginary and they also have $|\lambda| = 1$.
-    ($\|M\| = \|x\|$ for every $x$ so $\|\lambda x\| = \|x\|$ for eigenvectors.)
-    Find all four eigenvalues from the trace of $M$:
+    ($\|Mx\| = \|x\|$ for every $x$ so $\|\lambda x\| = \|x\|$ for
+    eigenvectors.) Find all four eigenvalues from the trace of $M$:
 
 $$ M =
 \frac{1}{\sqrt{3}}
@@ -7353,6 +7351,10 @@ $$ M =
 $$
 
 can only have eigenvalues $i$ or $-i$.
+
+_Solution:_
+
+orthogonal
 
 17. Show that this $A$ (**symmetric but complex**) has only one line of
     eigenvectors:
@@ -7370,6 +7372,47 @@ $A^{\mathbf{T}} = A$ is not such a special property for complex matrices. The
 good property is $\overline{A^{\mathbf{T}}} = A$ (Section 9.2). Then all
 $\lambda$'s are real and the eigenvectors are orthogonal.
 
+_Solution:_
+
+Here, Strang is asking us to show that the eigenvectors are dependent.
+
+Let's evaluate the eigenvalues and then eigenvectors:
+
+$$ |A - \lambda I | =
+\begin{vmatrix}
+i - \lambda & 1 \\
+1 & -i - \lambda \\
+\end{vmatrix} \\
+= (i - \lambda)(-i - \lambda) - (1)(1) \\
+= \lambda^2 - i^2 - 1 \\
+= \lambda^2 - (-1) - 1 \\
+= \lambda^2 \\
+\to \lambda_1 = 0, \lambda_2 = 0 \\
+$$
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+i & 1 \\
+1 & -i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}i\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+i & 1 \\
+1 & -i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-i\\-1\end{bmatrix} = -x_1
+$$
+
+Since A has rank $1$, $Ax = 0$ has only one independent solution, so every
+eigenvector is a multiple of $(i, 1)$.
+
 18. Even if $A$ is rectangular, the block matrix
     $S = \left[\begin{array}{cc}0 & A \\A^{\mathbf{T}} & 0\end{array}\right]$ is
     symmetric:
@@ -7377,7 +7420,7 @@ $\lambda$'s are real and the eigenvectors are orthogonal.
 $$ Sx = \lambda x \text{ is }
 \left[\begin{array}{cc}
 0 & A \\
-A^{\mathbf{T}} & 0 \''
+A^{\mathbf{T}} & 0 \
 \end{array}\right]
 \begin{bmatrix}{}y\\z\end{bmatrix} =
 \lambda
@@ -7387,19 +7430,280 @@ $$
 which is
 
 $$
-Ax = \lambda y \\
+Az = \lambda y \\
 A^{\mathbf{T}}y = \lambda z
 $$
 
 a. Show that $-\lambda$ is also an eigenvalue, with the eigenvector $(y, -z)$.
 
-b. Show that $A^{\mathbf{T}}Ax = \lambda^2z$, so that $\lambda^2$ is an
+_Solution:_
+
+To find if $\lambda$ is an eigenvalue of $S$, it is satisfactory to demonstrate
+the following equality:
+
+$$ Sx = \lambda x $$
+
+Thus it is suitable to demonstrate:
+
+$$ Sx = -\lambda x $$
+
+We are given the eigenvector $(y, -z)$, thus we are to demonstrate that:
+
+$$ S\begin{bmatrix}{}y\\-z\end{bmatrix} = -\lambda\begin{bmatrix}{}y\\-z\end{bmatrix} $$
+
+Now, substitute in the block matrix of $S$:
+
+$$
+\left[\begin{array}{cc}
+0 & A \\
+A^{\mathbf{T}} & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}y\\-z\end{bmatrix} =
+-\lambda
+\begin{bmatrix}{}y\\-z\end{bmatrix}
+$$
+
+Now, evaluate the left-hand side:
+
+$$
+\left[\begin{array}{cc}
+0 & A \\
+A^{\mathbf{T}} & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}y\\-z\end{bmatrix} =
+\begin{bmatrix}{}-Az\\A^{\mathbf{T}}y\end{bmatrix}
+$$
+
+Now, by substitution from the given problem statement:
+
+$$ = \begin{bmatrix}{}-\lambda y\\\lambda z\end{bmatrix} $$
+
+Factoring out $-\lambda$ yields:
+
+$$ = -\lambda\begin{bmatrix}{}y\\-z\end{bmatrix} $$
+
+Which is what was to be demonstrated.
+
+b. Show that $A^{\mathbf{T}}Az = \lambda^2z$, so that $\lambda^2$ is an
 eigenvalue of $A^{\mathbf{T}}A$.
+
+_Solution:_
+
+By substitution:
+
+$$ A^{\mathbf{T}}Az $$
+
+$$ = A^{\mathbf{T}}\lambda y $$
+
+$$ = \lambda A^{\mathbf{T}}y $$
+
+And by substitution again:
+
+$$ = \lambda \lambda z $$
+
+$$ = \lambda^2z $$
 
 c. If $A = I$ ($2$ by $2$) find all four eigenvalues and eigenvectors of $S$.
 
+_Solution:_
+
+This would make $S$:
+
+$$ S =
+\left[\begin{array}{cccc}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+\end{array}\right]
+$$
+
+And we could find our $\lambda$'s as:
+
+$$ |S - \lambda I | =
+\begin{vmatrix}
+-\lambda & 0 & 1 & 0 \\
+0 & -\lambda & 0 & 1 \\
+1 & 0 & -\lambda & 0 \\
+0 & 1 & 0 & -\lambda \\
+\end{vmatrix} = \\
+(-\lambda) \cdot (-1)^{1 + 1} \cdot
+\begin{vmatrix}
+-\lambda & 0 & 1 \\
+0 & -\lambda & 0 \\
+1 & 0 & -\lambda \\
+\end{vmatrix} + \\
+(1) \cdot (-1)^{1 + 3} \cdot
+\begin{vmatrix}
+0 & -\lambda & 1 \\
+1 & 0 & 0 \\
+0 & 1 & -\lambda \\
+\end{vmatrix}
+$$
+
+This requires more in depth to find the inner determinants:
+
+$$
+\begin{vmatrix}
+-\lambda & 0 & 1 \\
+0 & -\lambda & 0 \\
+1 & 0 & -\lambda \\
+\end{vmatrix} = \\
+(-\lambda) \cdot (-1)^{1 + 1} \cdot [(-\lambda)(-\lambda) - (0)(0)] + \\
+(1) \cdot (-1)^{1 + 3} \cdot [(0)(0) - (-\lambda)(1)] = \\
+-\lambda \cdot \lambda^2 + \\
+\lambda = \\
+-\lambda^3 + \lambda
+$$
+
+$$
+\begin{vmatrix}
+0 & -\lambda & 1 \\
+1 & 0 & 0 \\
+0 & 1 & -\lambda \\
+\end{vmatrix} = \\
+(-\lambda) \cdot (-1)^{1 + 2} \cdot [(1)(-\lambda) - (0)(0)] + \\
+(1) \cdot (-1)^{1 + 3} \cdot [(1)(1) - (0)(0)] = \\
+\lambda \cdot (-\lambda) + \\
+1 = \\
+-\lambda^2 + 1
+$$
+
+Pulling this all back together is:
+
+$$ |S - \lambda I | =
+\begin{vmatrix}
+-\lambda & 0 & 1 & 0 \\
+0 & -\lambda & 0 & 1 \\
+1 & 0 & -\lambda & 0 \\
+0 & 1 & 0 & -\lambda \\
+\end{vmatrix} = \\
+(-\lambda) \cdot (-1)^{1 + 1} \cdot (-\lambda^3 + \lambda) + \\
+(1) \cdot (-1)^{1 + 3} \cdot (-\lambda^2 + 1) = \\
+(\lambda^4 - \lambda^2) + (-\lambda^2 + 1) = \\
+\lambda^4 - 2\lambda^2 + 1 \\
+= (\lambda^2 - 1)(\lambda^2 - 1) \\
+= (\lambda + 1)(\lambda - 1)(\lambda + 1)(\lambda - 1) \\
+\to \lambda_1 = -1, \lambda_2 = 1, \lambda_3 = -1, \lambda_4 = 1
+$$
+
+Now to find the eigenvectors:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cccc}
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\\x_{14}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\0\\1\\0\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rrrr}
+-1 & 0 & 1 & 0 \\
+0 & -1 & 0 & 1 \\
+1 & 0 & -1 & 0 \\
+0 & 1 & 0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\\x_{24}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\0\\1\\0\end{bmatrix}
+$$
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{cccc}
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\\x_{34}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}0\\-1\\0\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_4)x_4 = \mathbf{0} \to \\
+\left[\begin{array}{rrrr}
+-1 & 0 & 1 & 0 \\
+0 & -1 & 0 & 1 \\
+1 & 0 & -1 & 0 \\
+0 & 1 & 0 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{41}\\x_{42}\\x_{43}\\x_{44}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\\0\end{bmatrix} \to
+x_4 = \begin{bmatrix}{}0\\1\\0\\1\end{bmatrix}
+$$
+
 19. If $A = \begin{bmatrix}{}1\\1\end{bmatrix}$ in Problem 18, find all three
     eigenvalues and eigenvectors of $S$.
+
+_Solution:_
+
+$S$ becomes:
+
+$$ S =
+\left[\begin{array}{ccc}
+0 & 0 & 1 \\
+0 & 0 & 1 \\
+1 & 1 & 0 \\
+\end{array}\right]
+$$
+
+Find the eigenvalues:
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+-\lambda & 0 & 1 \\
+0 & -\lambda & 1 \\
+1 & 1 & -\lambda \\
+\end{vmatrix} = \\
+(-\lambda) \cdot (-1)^{1 + 1} \cdot [(-\lambda)(-\lambda) - (1)(1)] + \\
+(1) \cdot (-1)^{1 + 3} \cdot [(0)(1) - (-\lambda)(1)] = \\
+(-\lambda)[\lambda^2 - 1] + \\
+\lambda = \\
+-\lambda^3 + \lambda + \lambda = \\
+-\lambda^3 + 2\lambda = \\
+-\lambda(\lambda^2 - 2) \to \\
+\lambda_1 = 0, \lambda_2 = \sqrt{2}, \lambda_3 = -\sqrt{2}
+$$
+
+Now for the eigenvectors:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+0 & 0 & 1 \\
+0 & 0 & 1 \\
+1 & 1 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\\0\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+-\sqrt{2} & 0 & 1 \\
+0 & -\sqrt{2}  & 1 \\
+1 & 1 & -\sqrt{2} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\\\sqrt{2}\end{bmatrix}
+$$
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+\sqrt{2} & 0 & 1 \\
+0 & \sqrt{2}  & 1 \\
+1 & 1 & \sqrt{2} \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}1\\1\\-\sqrt{2}\end{bmatrix}
+$$
 
 20. _Another proof that eigenvectors are perpendicular when
     $S = S^{\mathbf{T}}$_. Two steps:
@@ -7408,9 +7712,54 @@ c. If $A = I$ ($2$ by $2$) find all four eigenvalues and eigenvectors of $S$.
 the nullspace and $x$ is in the column space. They are perpendicular because
 ____. Go carefully - why are these subspaces orthogonal?
 
+_Solution:_
+
+Recall that for the standard $A$, $C(A) \perp N(A^{\mathbf{T}})$, and
+$C(A^{\mathbf{T}}) \perp N(A)$.
+
+For this problem, $y \in N(S)$ and $x \in C(S)$.
+
+Now, since $S$ is symmetric, this means that $S = S^{\mathbf{T}}$, thus by
+substitution:
+
+$$ y \in N(S^{\mathbf{T}}) $$
+
+By the orthogonal properties of the four fundamental subspaces, it follows that
+since $N(S^{\mathbf{T}}) \perp C(S)$, that $y \perp x$.
+
 (2.) If $Sy = \beta y$, apply that argument to $S - \beta I$. One eigenvalue of
 $S - \beta I$ moves to zero. The eigenvectors $x, y$ stay the same - so they are
 perpendicular.
+
+_Solution:_
+
+Consider $(S - \beta I)y$:
+
+$$ (S - \beta I)y = (Sy) - \beta y $$
+
+Then, by substitution from the problem statement:
+
+$$ = (\beta y) - \beta y = \mathbf{0} $$
+
+This indicates that $y \in N(S - \beta I)$
+
+Now consider $(S - \beta I)x$:
+
+$$ (S - \beta I)x = (Sx) - \beta x $$
+
+From part (1), we know that $Sx = \lambda x$, so by substitution:
+
+$$ = \lambda x - \beta x $$
+
+Now factor out $x$:
+
+$$ = x(\lambda - \beta) $$
+
+As long as $\lambda \neq \beta$, this indicates that $x \in C(S - \beta I)$.
+
+Now, consider that
+$(S - \beta I)^{\mathbf{T}} = S^{\mathbf{T}} - \beta I^{\mathbf{T}} = S - \beta I$,
+and thus $y \perp x$ .
 
 21. Find the eigenvector matrices $Q$ for $S$ and $X$ for $B$. Show that $X$
     doesn't collapse at $d = 1$, even though $\lambda = 1$ is repeated. Are
@@ -7434,20 +7783,132 @@ $$
 
 have $\lambda = 1, d, -d$.
 
+_Solution:_
+
+_$Q$ for $S$:_
+
+We are given $\lambda = 1, d, -d$, so:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-1 & d & 0 \\
+d & -1  & 0 \\
+0 & 0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\0\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-d & d & 0 \\
+d & -d  & 0 \\
+0 & 0 & 1 - d \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\\0\end{bmatrix}
+$$
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+d & d & 0 \\
+d & d  & 0 \\
+0 & 0 & 1 + d \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}1\\-1\\0\end{bmatrix}
+$$
+
+Strang just finds $X$ here, so this is $X$:
+
+$$ X =
+\left[\begin{array}{rrr}
+0 & 1 & 1 \\
+0 & 1 & -1 \\
+1 & 0 & 0 \\
+\end{array}\right]
+$$
+
+_$X$ for $B$:_
+
+$$ (B - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-d - 1 & 0 & 1 \\
+0 & 0  & 0 \\
+0 & 0 & d - 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\1\\0\end{bmatrix}
+$$
+
+$$ (B - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-2d & 0 & 1 \\
+0 & 1 - d & 0 \\
+0 & 0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\0\\2d\end{bmatrix}
+$$
+
+$$ (B - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+0 & 0 & 1 \\
+0 & 1 + d  & 0 \\
+0 & 0 & 2d \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}1\\0\\0\end{bmatrix}
+$$
+
+_Show that $X$ doesn't collapse at $d = 1$, even though $\lambda = 1$ is
+repeated:_
+
+Omitted.
+
+_Are those eigenvectors perpendicular?:_
+
+Omitted.
+
 22. Write a $2$ by $2$ _complex_ matrix with $\overline{S^{\mathbf{T}}} = S$ (a
     "Hermitian matrix"). Find $\lambda_1$ and $\lambda_2$ for your complex
     matrix. Check that $\overline{x_1^{\mathbf{T}}}x_2 = 0$ (this is complex
     orthogonality).
 
+Omitted.
+
 23. _True_ (with reason) _or false_ (with example).
 
 a. A matrix with real eigenvalues and $n$ real eigenvectors is symmetric.
 
+False.
+
+$$ A =
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 1 \\
+\end{array}\right]
+$$
+
 b. A matrix with real eigenvalues and $n$ orthonormal eigenvectors is symmetric.
+
+True, $A^{\mathbf{T}} = Q\Lambda Q^{\mathbf{T}} = A$
 
 c. The inverse of an invertible symmetric matrix is symmetric.
 
+True, $S^{-1} = Q\Lambda^{-1}Q^{\mathbf{T}}$
+
 d. The eigenvector matrix $Q$ of a symmetric matrix is symmetric.
+
+False.
+
+(LEFT OFF HERE.)
 
 24. (A paradox for instructors) If $AA^{\mathbf{T}} = A^{\mathbf{T}}A$ then $A$
     and $A^{\mathbf{T}}$ share the same eigenvectors (true). $A$ and
