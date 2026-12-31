@@ -6123,7 +6123,7 @@ $$
 \begin{array}{l}
 \frac{dx}{dt} = 0x - 4y \\
 \frac{dy}{dt} = -2x + 2y
-\begin{end}
+\end{array}
 $$
 
 becomes
@@ -6132,7 +6132,7 @@ $$
 \begin{array}{l}
 \frac{dy}{dt} = -2x + 2y
 \frac{dx}{dt} = 0x - 4y \\
-\begin{end}
+\end{array}
 $$
 
 Now the matrix $\left[\begin{array}{rr}-2 & 2 \\0 & -4 \\\end{array}\right]$ is
@@ -6194,18 +6194,59 @@ $$
 \end{array}\right]
 $$
 
-$B$ = A^{\mathbf{T}}$ doesn't do it. $B = A^{-1}$ doesn't do it. $B =$ ____ $=$
+$B = A^{\mathbf{T}}$ doesn't do it. $B = A^{-1}$ doesn't do it. $B =$ ____ $=$
 ____ will succeed. So $B$ must be an ____ matrix.
+
+_Solution:_
+
+_Which of these matrices $ASB$ will be symmetric with eigenvalues $1$ and
+$-1$?:_
+
+The third $ASB$ will be symmetric with eigenvalues $1$ and $-1$.
+
+The first $ASB$ is symmetric ($= ASA^{\mathbf{T}}$), but the eigenvalues are
+different from $1$ and $-1$ for $S$.
+
+The second $ASB$ is not symmetric, ($= ASA^{-1}$).
+
+The third is $ASA^{\mathbf{T}} = ASA^{-1}$, which means that this is symmetric
+with the same eigenvalues as $S$.
+
+_$B = A^{\mathbf{T}}$ doesn't do it. $B = A^{-1}$ doesn't do it. $B =$ (?) $=$
+(?) will succeed. So $B$ must be an (?) matrix:_
+
+$B = A^{\mathbf{T}} = A^{-1}$; orthogonal
 
 2. Suppose $S = S^{\mathbf{T}}$. When is $ASB$ also symmetric with the same
    eigenvalues as $S$?
 
 a. Transpose $ASB$ to see that it stays symmetric when $B =$ ____.
 
+_Solution:_
+
+$$ (ASB)^{\mathbf{T}} = B^{\mathbf{T}}S^{\mathbf{T}}A^{\mathbf{T}} = B^{\mathbf{T}}SA^{\mathbf{T}} $$
+
+For any matrix, $M$ to be symmetric it must be that $M = M^{\mathbf{T}}$, thus
+it must be that:
+
+$$ ASB = (ASB)^{\mathbf{T}} $$
+
+$$ ASB = B^{\mathbf{T}}SA^{\mathbf{T}} $$
+
+It can thus be seen that $A = B^{\mathbf{T}}$ for $ASB$ to be symmetric.
+
 b. $ASB$ is similar to $S$ (same eigenvalues) when $B =$ ____.
+
+_Solution:_
+
+$B = A^{-1}$
 
 Put (a) and (b) together. The symmetric matrices similar to $S$ look like
 $(\text{\_\_\_})S(\text{\_\_\_}))$.
+
+_Solution:_
+
+It must be that $B = A^{\mathbf{T}} = A^{-1}$.
 
 3. Write $A$ as $S + N$, symmetric matrix $S$ plus skew-symmetric matrix $N$:
 
@@ -6222,9 +6263,84 @@ $$ (S^{\mathbf{T}} = S \text{ and } N^{\mathbf{T}} = N) $$
 For any square matrix, $S = \dfrac{1}{2}(A + A^{\mathbf{T}})$ and $N =$ ____ add
 up to $A$.
 
+_Solution:_
+
+Strang gives us the key formula, so find:
+
+$$ S = \frac{1}{2}(A + A^{\mathbf{T}}) =
+\frac{1}{2}
+\left(
+\left[\begin{array}{ccc}
+1 & 2 & 4 \\
+4 & 3 & 0 \\
+8 & 6 & 5 \\
+\end{array}\right] +
+\left[\begin{array}{ccc}
+1 & 4 & 8 \\
+2 & 3 & 6 \\
+4 & 0 & 5 \\
+\end{array}\right]\right) =
+\left[\begin{array}{ccc}
+1 & 3 & 6 \\
+3 & 3 & 3 \\
+6 & 3 & 5 \\
+\end{array}\right]
+$$
+
+Then to find $N$:
+
+$$ N = A - S =
+\left[\begin{array}{ccc}
+1 & 2 & 4 \\
+4 & 3 & 0 \\
+8 & 6 & 5 \\
+\end{array}\right] -
+\left[\begin{array}{ccc}
+1 & 3 & 6 \\
+3 & 3 & 3 \\
+6 & 3 & 5 \\
+\end{array}\right] =
+\left[\begin{array}{rrr}
+0 & -1 & -2 \\
+1 & 0 & -3 \\
+2 & 3 & 0 \\
+\end{array}\right]
+$$
+
 4. If $C$ is symmetric prove that $A^{\mathbf{T}}CA$ is also symmetric.
    (Transpose it.) When $A$ is $6$ by $3$, what are the shapes of $C$ and
    $A^{\mathbf{T}}CA$?
+
+_Solution:_
+
+_If $C$ is symmetric prove that $A^{\mathbf{T}}CA$ is also symmetric:_
+
+**Proof:**
+
+Suppose $A$ is any matrix and $C$ is any symmetric matrix (where by the
+definition of a symmetric matrix $C = C^{\mathbf{T}}$).
+
+It is to be demonstrated that $A^{\mathbf{T}}CA$ is also symmetric.
+
+It suffices to show that $A^{\mathbf{T}}CA = (A^{\mathbf{T}}CA)^{\mathbf{T}}$
+
+Taking the right-hand side of this equality, we have:
+
+$$ (A^{\mathbf{T}}CA)^{\mathbf{T}} = A^{\mathbf{T}}C^{\mathbf{T}}A $$
+
+And, by the supposition, $C = C^{\mathbf{T}}$, and thus by substitution:
+
+$$ = A^{\mathbf{T}}CA $$
+
+This is what was to be demonstrated.
+
+Q.E.D.
+
+_When $A$ is $6$ by $3$, what are the shapes of $C$ and $A^{\mathbf{T}}CA$?:_
+
+When $A$ is $6 \times 3$, $A^{\mathbf{T}}$ is $3 \times 6$, this means that for
+this multiplication to be possible, $C$ must be $6 \times 6$, and thus
+$A^{\mathbf{T}}CA$ is $(3 \times 6)(6 \times 6)(6 \times 3) \to 3 \times 3$.
 
 5. Find the eigenvalues and the unit eigenvectors of
 
@@ -6236,9 +6352,254 @@ $$ S =
 \end{array}\right]
 $$
 
+_Solution:_
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+2 - \lambda & 2 & 2 \\
+2 & -\lambda & 0 \\
+2 & 0 & -\lambda \\
+\end{vmatrix}
+$$
+
+$$ |S - \lambda I| = \\
+(2 - \lambda) \cdot (-1)^{1 + 1} \cdot [(-\lambda)(-\lambda) - (0)(0)] + \\
+(2) \cdot (-1)^{1 + 2} \cdot [(2)(-\lambda) - (0)(2)] + \\
+(2) \cdot (-1)^{1 + 3} \cdot [(2)(0) - (-\lambda)(2)]
+$$
+
+$$ |S - \lambda I| = \\
+(2 - \lambda) \cdot [(-\lambda)(-\lambda) - (0)(0)] + \\
+(2) \cdot (-1)[(2)(-\lambda) - (0)(2)] + \\
+(2) \cdot [(2)(0) - (-\lambda)(2)]
+$$
+
+$$ |S - \lambda I| = \\
+(2 - \lambda) \cdot [\lambda^2] + \\
+(2) \cdot (-1)[-2\lambda] + \\
+(2) \cdot [2\lambda]
+$$
+
+$$ |S - \lambda I| = \\
+2\lambda^2 - \lambda^3 +
+4\lambda + \\
+4\lambda
+$$
+
+$$ |S - \lambda I| = \\
+2\lambda^2 - \lambda^3 + 8\lambda
+$$
+
+Now set equal to $0$ and solve:
+
+$$ 2\lambda^2 - \lambda^3 + 8\lambda = 0 $$
+
+$$ \lambda^3 - 2\lambda^2 - 8\lambda = 0 $$
+
+$$ \lambda(\lambda^2 - 2\lambda - 8) = 0 $$
+
+$$ \lambda(\lambda - 4)(\lambda + 2) = 0 $$
+
+Thus we have:
+
+$$ \lambda_1 = 0, \lambda_2 = -2, \lambda_3 = 4 $$
+
+Now we'll have to find the eigenvectors $x_1, x_2, x_3$ before finding the unit
+eigenvectors:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+2 & 2 & 2 \\
+2 & 0 & 0 \\
+2 & 0 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}0\\-1\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+4 & 2 & 2 \\
+2 & 2 & 0 \\
+2 & 0 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}?\\?\\?\end{bmatrix}
+$$
+
+Elimination will help see which to choose for $x_{23}$ and so on:
+
+$$
+\left[\begin{array}{ccc}
+4 & 2 & 2 \\
+2 & 2 & 0 \\
+2 & 0 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & 2 & 2 \\
+0 & 1 & -1 \\
+2 & 0 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & 2 & 2 \\
+0 & 1 & -1 \\
+0 & -1 & 1 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & 2 & 2 \\
+0 & 1 & -1 \\
+0 & 0 & 0 \\
+\end{array}\right]
+$$
+
+Thus (choose $x_{23} = 1$):
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{ccc}
+4 & 2 & 2 \\
+2 & 2 & 0 \\
+2 & 0 & 2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\1\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+2 & -4 & 0 \\
+2 & 0 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}?\\?\\?\end{bmatrix}
+$$
+
+Again, elimination helps to choose $x_{33}$:
+
+$$
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+2 & -4 & 0 \\
+2 & 0 & -4 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+0 & -2 & 2 \\
+2 & 0 & -4 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+0 & -2 & 2 \\
+0 & 2 & -2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+0 & -2 & 2 \\
+0 & 0 & 0 \\
+\end{array}\right]
+$$
+
+Thus (choose $x_{33} = 1$):
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-2 & 2 & 2 \\
+2 & -4 & 0 \\
+2 & 0 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}2\\1\\1\end{bmatrix}
+$$
+
+Thus our three eigenvectors are:
+
+$$ x_1 = \begin{bmatrix}{}0\\-1\\1\end{bmatrix}, x_2 = \begin{bmatrix}{}-1\\1\\1\end{bmatrix}, x_3 = \begin{bmatrix}{}2\\1\\1\end{bmatrix} $$
+
+Normalizing is relatively straight forward, simply find their euclidean norm
+length and then divide each entry by said distance:
+
+$$ \|x_1\| = \sqrt{(0)^2 + (-1)^2 + (1)^2} = \sqrt{2} $$
+
+$$ \|x_2\| = \sqrt{(-1)^2 + (1)^2 + (1)^2} = \sqrt{3} $$
+
+$$ \|x_3\| = \sqrt{(2)^2 + (1)^2 + (1)^2} = \sqrt{6} $$
+
+Thus the three unit eigenvectors, $denoted as $u$'s are:
+
+$$ u_1 = \frac{1}{\sqrt{2}}\begin{bmatrix}{}0\\-1\\1\end{bmatrix}, u_2 = \frac{1}{\sqrt{3}}\begin{bmatrix}{}-1\\1\\1\end{bmatrix}, u_3 = \frac{1}{\sqrt{6}}\begin{bmatrix}{}2\\1\\1\end{bmatrix} $$
+
 6. Find an orthogonal matrix $Q$ that diagonalizes
    $S = \left[\begin{array}{rr}-2 & 6 \\6 & 7 \\\end{array}\right]$. What is
    $\Lambda$?
+
+_Solution:_
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+-2 - \lambda & 6 \\
+6 & 7 - \lambda \\
+\end{vmatrix}  \\
+= (-2 - \lambda)(7 - \lambda) - (6)(6) \\
+= \lambda^2 - 5\lambda - 14 - 36 \\
+= \lambda^2 - 5\lambda - 50 \\
+= (\lambda - 10)(\lambda + 5) \\
+\to \lambda_1 = -5, \lambda_2 = 10
+$$
+
+Thus:
+
+$$ \Lambda =
+\left[\begin{array}{rr}
+-5 & 0 \\
+0 & 10 \\
+\end{array}\right]
+$$
+
+Now we find the eigenvectors:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+3 & 6 \\
+6 & 12 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-2\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-12 & 6 \\
+6 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\2\end{bmatrix}
+$$
+
+Now, to find $Q$, first find the euclidean norm length of each eigenvector,
+divide each eigenvector by that norm to get a unit vector, and those will be the
+vectors of $Q$:
+
+$$ \|x_1\| = \sqrt{(-2)^2 + (1)^2} = \sqrt{5} $$
+
+$$ \|x_2\| = \sqrt{(1)^2 + (2)^2} = \sqrt{5} $$
+
+Thankfully the norm distance is all the same $\sqrt{5}$, and thus our $Q$ can be
+expressed as:
+
+$$ Q =
+\frac{1}{\sqrt{5}}
+\left[\begin{array}{rr}
+-2 & 1 \\
+1 & 2 \\
+\end{array}\right]
+$$
 
 7. Find an orthogonal matrix $Q$ that diagonalizes this symmetric matrix:
 
@@ -6250,8 +6611,245 @@ $$ S =
 \end{array}\right]
 $$
 
+_Solution:_
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & 0 & 2 \\
+0 & -1 - \lambda & -2 \\
+2 & -2 & -\lambda \\
+\end{vmatrix} = \\
+(1 - \lambda) \cdot (-1)^{1 + 1} \cdot [(-1 - \lambda)(-\lambda) - (-2)(-2)] + \\
+0 \cdot (-1)^{1 + 2} \cdot [(0)(-\lambda) - (-2)(2)] + \\
+2 \cdot (-1)^{1 + 3} \cdot [(0)(-2) - (-1 - \lambda)(2)] = \\
+(1 - \lambda) \cdot (1) \cdot [\lambda^2 + \lambda - 4] + \\
+2 \cdot (1) \cdot [2\lambda + 2] = \\
+(1 - \lambda)(\lambda^2 + \lambda - 4) + \\
+4\lambda + 4 = \\
+\lambda^2(1 - \lambda) + \lambda(1 - \lambda) - 4(1 - \lambda) + \\
+4\lambda + 4 = \\
+\lambda^2 - \lambda^3 + \lambda - \lambda^2 - 4 + 4\lambda + \\
+4\lambda + 4 = \\
+-\lambda^3 + 9\lambda = \\
+(-1)\lambda(\lambda^2 - 9) = \\
+-\lambda(\lambda + 3)(\lambda - 3) \to \\
+\lambda_1 = 0, \lambda_2 = -3, \lambda_3 = 3 \\
+$$
+
+Now to find eigenvectors:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+2 & -2 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}?\\?\\?\end{bmatrix}
+$$
+
+Elimination helps:
+
+$$
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+2 & -2 & 0 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+0 & -2 & -4 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+0 & 0 & 0 \\
+\end{array}\right]
+$$
+
+Thus choose $x_{13} = 1$:
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+1 & 0 & 2 \\
+0 & -1 & -2 \\
+2 & -2 & 0 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\\x_{13}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-2\\-2\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+4 & 0 & 2 \\
+0 & 2 & -2 \\
+2 & -2 & 3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}?\\?\\?\end{bmatrix}
+$$
+
+Again, elimination helps:
+
+$$
+\left[\begin{array}{rrr}
+4 & 0 & 2 \\
+0 & 2 & -2 \\
+2 & -2 & 3 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & 0 & 2 \\
+0 & 2 & -2 \\
+0 & -2 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & 0 & 2 \\
+0 & 2 & -2 \\
+0 & 0 & 0 \\
+\end{array}\right]
+$$
+
+Thus choose $x_{23} = 2$:
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+4 & 0 & 2 \\
+0 & 2 & -2 \\
+2 & -2 & 3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\\x_{23}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-1\\2\\2\end{bmatrix}
+$$
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-2 & 0 & 2 \\
+0 & -4 & -2 \\
+2 & -2 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}?\\?\\?\end{bmatrix}
+$$
+
+Again, elimination:
+
+$$
+\left[\begin{array}{rrr}
+-2 & 0 & 2 \\
+0 & -4 & -2 \\
+2 & -2 & -3 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-2 & 0 & 2 \\
+0 & -4 & -2 \\
+0 & -2 & -1 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+-2 & 0 & 2 \\
+0 & -4 & -2 \\
+0 & 0 & 0 \\
+\end{array}\right]
+$$
+
+Thus choose $x_{33} = 2$:
+
+$$ (S - \lambda_3)x_3 = \mathbf{0} \to \\
+\left[\begin{array}{rrr}
+-2 & 0 & 2 \\
+0 & -4 & -2 \\
+2 & -2 & -3 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{31}\\x_{32}\\x_{33}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\\0\end{bmatrix} \to
+x_3 = \begin{bmatrix}{}2\\-1\\2\end{bmatrix}
+$$
+
+$$ x_1 = \begin{bmatrix}{}-2\\-2\\1\end{bmatrix}, x_2 = \begin{bmatrix}{}-1\\2\\2\end{bmatrix}, x_3 = \begin{bmatrix}{}2\\-1\\2\end{bmatrix} $$
+
+To find $Q$, find the $\|x\|$ for each $x$ and then divide to find the $q$
+vectors:
+
+$$ \|x_1\| = \sqrt{(-2)^2 + (-2)^2 + (1)^2} = 3 $$
+
+$$ \|x_2\| = \sqrt{(-1)^2 + (2)^2 + (2)^2} = 3 $$
+
+$$ \|x_3\| = \sqrt{(2)^2 + (-1)^2 + (2)^2} = 3 $$
+
+Thus $Q$ is:
+
+$$ Q =
+\frac{1}{3}
+\left[\begin{array}{rrr}
+-2 & -1 & 2 \\
+-2 & 2 & -1 \\
+1 & 2 & 2 \\
+\end{array}\right]
+$$
+
 8. Find _all_ orthogonal matrices that diagonalize
    $S = \left[\begin{array}{cc}9 & 12 \\12 & 16 \\\end{array}\right]$.
+
+_Solution:_
+
+$$ |S - \lambda I | =
+\begin{vmatrix}
+9 - \lambda & 12 \\
+12 & 16 - \lambda \\
+\end{vmatrix} = \\
+(9 - \lambda)(16 - \lambda) - (12)(12) = \\
+\lambda^2 - 25\lambda + 144 - 144 = \\
+\lambda^2 - 25\lambda = \\
+\lambda(\lambda - 25) \to \\
+\lambda_1 = 0, \lambda_2 = 25
+$$
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+9 & 12 \\
+12 & 16 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}?\\?\end{bmatrix}
+$$
+
+Choose $x_{12} = 3$:
+
+$$ x_1 = \begin{bmatrix}{}-4\\3\end{bmatrix} $$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-16 & 12 \\
+12 & -9 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}?\\?\end{bmatrix}
+$$
+
+Choose $x_{22} = 4$:
+
+$$ x_2 = \begin{bmatrix}{}3\\4\end{bmatrix} $$
+
+$$ \|x_1\| = \sqrt{(-4)^2 + (3)^2} = 5 $$
+
+$$ \|x_2\| = \sqrt{(3)^2 + (4)^2} = 5 $$
+
+$$ Q =
+\frac{1}{5}
+\left[\begin{array}{rr}
+-4 & 3 \\
+3 & 4 \\
+\end{array}\right]
+$$
+
+For all $Q$, we can reverse the columns or reverse the signs of any column.
 
 9.
 
@@ -6259,20 +6857,150 @@ a. Find a symmetric matrix
 $\left[\begin{array}{cc}1 & b \\b & 1 \\\end{array}\right]$ that has a negative
 eigenvalue.
 
+_Solution:_
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & b \\
+b & 1 - \lambda
+\end{vmatrix} \\
+= (1 - \lambda)(1 - \lambda) - (b)(b) \\
+= \lambda^2 - 2\lambda + 1 - b^2 \\
+$$
+
+Now, consider if $b = 0$, then $\lambda_1, \lambda_2 = 1$. If we choose $b = 1$,
+then $\lambda_1 = 0, \lambda_2 = 2$. If we choose $b = 2$, then
+$\lambda_1 = 3, \lambda_2 = -1$. Thus a symmetric matrix that has a negative
+eigenvalue would be:
+
+$$ S =
+\left[\begin{array}{cc}
+1 & 2 \\
+2 & 1 \\
+\end{array}\right]
+$$
+
 b. How do you know it must have a negative pivot?
 
+_Solution:_
+
+Consider elimination on the given generic matrix:
+
+$$ S =
+\left[\begin{array}{cc}
+1 & b \\
+b & 1\\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+1 & b \\
+0 & 1 - b^2 \\
+\end{array}\right]
+$$
+
+The pivots $1, 1 - b^2$ must have the same signs as the $\lambda$'s.
+
 c. How do you know it can't have two negative eigenvalues?
+
+_Solution:_
+
+Because the trace is the sum of the diagonals of the square matrix $S$, and
+since that is always $1 + 1 = 2$, then $\lambda_1 + \lambda_2 = 2$. This is only
+possible if at least one of the two eigenvalues is positive.
 
 10. If $A^3 = 0$ then the eigenvalues of $A$ must be ____. Give an example that
     has $A \neq 0$. But if $A$ is symmetric, diagonalize it to prove that $A$
     must be a zero matrix.
 
+_Solution:_
+
+_If $A^3 = 0$ then the eigenvalues of $A$ must be (?):_
+
+$$ \lambda^3 = 0, \lambda_n = 0 $$
+
+_Give an example that has $A \neq 0$:_
+
+$$ A =
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+Then:
+
+$$ A^2 =
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+0 & 1 \\
+0 & 0 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+0 & 0 \\
+0 & 0 \\
+\end{array}\right]
+$$
+
+And then, it follows that $A^3 = \mathbf{0}$.
+
+_But if $A$ is symmetric, diagonalize it to prove that $A$ must be a zero
+matrix:_
+
+Diagonalizing a symmetric matrix $A$ is generalized by the following formula:
+
+$$ A = Q\Lambda Q^{\mathbf{T}} $$
+
+As covered in the previous section, whenever we take the power of a symmetric
+matrix $A$ to some number $k$, this formula then becomes:
+
+$$ A^k = Q\Lambda^k Q^{\mathbf{T}} $$
+
+Since $A^3 = \mathbf{0}$, it follows then that:
+
+$$ A^3 = Q\Lambda^3 Q^{\mathbf{T}} = \mathbf{0} $$
+
+This is only possible if $\Lambda = \mathbf{0}$.
+
 11. If $\lambda = a + ib$ is an eigenvalue of a real matrix $A$, then its
     conjugate $\overline{\lambda} = a - ib$ is also an eigenvalue. (If
-    $Ax = \lambda x$ then also
-    $A\overline{x} = \overline{\lambda}\overlinen{x}$: a conjugate pair
-    $\lambda$ and $\overline{lambda}$.) Explain why every real $3$ by $3$ matrix
-    has at least one real eigenvalue.
+    $Ax = \lambda x$ then also $A\overline{x} = \overline{\lambda}\overline{x}$:
+    a conjugate pair $\lambda$ and $\overline{\lambda}$.) Explain why every real
+    $3$ by $3$ matrix has at least one real eigenvalue.
+
+_Solution:_
+
+**Proof (by contradiction):**
+
+Suppose $A$ is a $3 \times 3$ matrix with no real eigenvalues.
+
+A contradiction is to be derived to demonstrate that at least one eigenvalue of
+$A$ is real.
+
+When finding the eigenvalues via the standard determinant formula, we evaluate:
+
+$$ |A - \lambda I| = 0 $$
+
+Including repeats, this guarantees that we will have $3$ eigenvalues since $A$
+is $3 \times 3$.
+
+By the theorem provided in the problem statement, if one eigenvalue of $A$ is
+not real, then another eigenvalue of $A$ must be the conjugate of the first
+(_i.e._ nonreal eigenvalues come in pairs, one eigenvalue, one conjugate of said
+eigenvalue).
+
+Let $\lambda_1 = a + ib, \lambda_2 = a - ib$ (where $a, b \in \R, b \neq 0$).
+Since $A$ has no real eigenvalues, it follows that $\lambda_3$ is not real, and
+thus $\lambda_3 = c - id$ (with $c, d \in \R, d \neq 0$). By the provided
+theorem, however, there must exist a conjugate pair to $\lambda_3$, but since
+$A$ is $3 \times 3$, there can be no such conjugate pair to $\lambda_3$. It
+follows that $\lambda_3$ is real, which is a contradiction.
+
+Since a contradiction to the supposition has been derived, it can be concluded
+that at least one eigenvalue of $A$ is real.
+
+Q.E.D.
 
 12. Here is a quick "proof" that the eigenvalues of every real matrix $A$ are
     real:
@@ -6291,8 +7019,75 @@ $$ \lambda = \frac{x^{\mathbf{T}}Ax}{x^{\mathbf{T}}x} = \frac{\text{real}}{\text
 
 Find the flaw in this reasoning - a hidden assumption that is not justified. You
 could test those steps on the $90\degree$ rotation matrix
-$\left[\begin{array}{cc}0 & -1 \\1 & 0 \\\end{array}\right]$ with $\labmda = i$
+$\left[\begin{array}{cc}0 & -1 \\1 & 0 \\\end{array}\right]$ with $\lambda = i$
 and $x = (i, 1)$.
+
+_Solution:_
+
+**Disproof (by counterexample):**
+
+Consider the following matrix $A$:
+
+$$ A =
+\left[\begin{array}{rr}
+0 & -1 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+Finding the eigenvalues of $A$ yields:
+
+$$ |A - \lambda I | =
+\begin{vmatrix}
+-\lambda & -1 \\
+1 & -\lambda \\
+\end{vmatrix} \\
+= (-\lambda)(-\lambda) - (-1)(1) \\
+= \lambda^2 + 1 \\
+\to \lambda^2 = -1 \\
+\to \lambda = \pm i
+$$
+
+Finding the eigenvectors follows:
+
+$$ (A - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+-i & -1 \\
+1 & -i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}i\\1\end{bmatrix}
+$$
+
+$$ (A - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{rr}
+i & -1 \\
+1 & i \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}-i\\1\end{bmatrix}
+$$
+
+If we then consider the problem statement's claim that:
+
+$$ \lambda = \frac{x^{\mathbf{T}}Ax}{x^{\mathbf{T}}x} = \frac{\text{real}}{\text{real}} $$
+
+And investigate that:
+
+$$ x_1^{\mathbf{T}} =
+\left[\begin{array}{cc}
+i & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}i\\1\end{bmatrix} = i^2 + 1 = -1 + 1 = 0
+$$
+
+We cannot divide by $0$, and thus $\lambda = \text{undefined}$.
+
+This counterexample disproves the provided false proof.
+
+Q.E.D.
 
 13. Write $S$ and $B$ in the form
     $\lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}}$ of the special
@@ -6314,15 +7109,233 @@ $$
 
 (keep $\|x_1\| = \|x_2\| = 1$).
 
+_Solution:_
+
+_For $S$:_
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+3 - \lambda & 1 \\
+1 & 3 - \lambda \\
+\end{vmatrix} \\
+= (3 - \lambda)(3 - \lambda) - (1)(1) \\
+= \lambda^2 - 6\lambda + 9 - 1 \\
+= \lambda^2 - 6\lambda + 8 \\
+= (\lambda - 4)(\lambda - 2) \\
+\to \lambda_1 = 2, \lambda_2 = 4
+$$
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-1 & 1 \\
+1 & -1 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+Since $\|x_1\| = \|x_2\| = 1$, multiply both by $\dfrac{1}{\sqrt{2}}$:
+
+$$
+x_1 = \frac{1}{\sqrt{2}}\begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$
+x_2 = \frac{1}{\sqrt{2}}\begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+Now we can write these in the provided form:
+
+$$ S = \lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}} $$
+
+$$ S =
+2\frac{1}{\sqrt{2}}\frac{1}{\sqrt{2}}\begin{bmatrix}{}-1\\1\end{bmatrix}
+\left[\begin{array}{cc}
+-1 & 1 \\
+\end{array}\right] +
+4\frac{1}{\sqrt{2}}\frac{1}{\sqrt{2}}\begin{bmatrix}{}1\\1\end{bmatrix}
+\left[\begin{array}{cc}
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ S =
+\begin{bmatrix}{}-1\\1\end{bmatrix}
+\left[\begin{array}{cc}
+-1 & 1 \\
+\end{array}\right] +
+2\begin{bmatrix}{}1\\1\end{bmatrix}
+\left[\begin{array}{cc}
+1 & 1 \\
+\end{array}\right]
+$$
+
+_For $B$:_
+
+$$ |B - \lambda I| =
+\begin{vmatrix}
+9 - \lambda & 12 \\
+12 & 16 - \lambda \\
+\end{vmatrix} \\
+= (9 - \lambda)(16 - \lambda) - (12)(12) \\
+= \lambda^2 - 25\lambda + 144 - 144 \\
+= \lambda^2 - 25\lambda \\
+= \lambda(\lambda - 25) \\
+\to \lambda_1 = 0, \lambda_2 = 25
+$$
+
+$$ (B - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+9 & 12 \\
+12 & 16 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-\frac{4}{5}\\\frac{3}{5}\end{bmatrix}
+$$
+
+$$ (B - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-16 & 12 \\
+12 & -9 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}\frac{3}{5}\\\frac{4}{5}\end{bmatrix}
+$$
+
+$$ B = \lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}} $$
+
+$$ B = 25 \cdot \frac{1}{5} \cdot \frac{1}{5} \begin{bmatrix}{}3\\4\end{bmatrix}
+\left[\begin{array}{cc}
+3 & 4 \\
+\end{array}\right]
+$$
+
+$$ B = \begin{bmatrix}{}3\\4\end{bmatrix}
+\left[\begin{array}{cc}
+3 & 4 \\
+\end{array}\right]
+$$
+
 14. Every $2$ by $2$ symmetric matrix is
     $\lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}} = \lambda_1P_1 + \lambda_2P_2$
     . Explain $P_1 + P_2 = x_1x_1^{\mathbf{T}} + x_2x_2^{\mathbf{T}} = I$ from
     columns times rows of $Q$. Why is $P_1P_2 = 0$?
 
+_Solution:_
+
+Suppose $A$ is a $2 \times 2$ symmetric matrix, then $A$ can be expressed as the
+summation of outer products of its eigenvalues multiplied by its unit
+eigenvectors multiplied by its unit eigenvectors transposed:
+
+$$ \lambda_1x_1x_1^{\mathbf{T}} + \lambda_2x_2x_2^{\mathbf{T}} $$
+
+Each $x_n$ is a column in an orthogonal matrix $Q$ (since each $x_n$ is a _unit_
+eigenvector and each $x_n$ is orthogonal to every other $x$):
+
+$$ Q =
+\left[\begin{array}{cc}
+x_1 & x_2 \\
+\end{array}\right]
+$$
+
+If we find $QQ^{\mathbf{T}}$:
+
+$$ QQ^{\mathbf{T}} =
+\left[\begin{array}{cc}
+x_1 & x_2 \\
+\end{array}\right]
+\begin{bmatrix}{}x_1^{\mathbf{T}}\\x_2^{\mathbf{T}}\end{bmatrix} =
+x_1x_1^{\mathbf{T}} + x_2x_2^{\mathbf{T}}
+$$
+
+It follows that this equals $I$ because $Q^{-1} = Q^{\mathbf{T}}$ (by definition
+of an orthogonal matrix), and thus $QQ^{\mathbf{T}} = QQ^{-1} = I$ (by the
+definition of multiplication of a matrix by its inverse).
+
+Now, as to why $P_1P_2 = 0$, consider by substitution:
+
+$$ P_1P_2 = x_1x_1^{\mathbf{T}}x_2x_2^{\mathbf{T}} $$
+
+This middle term (in parentheses):
+
+$$ = x_1(x_1^{\mathbf{T}}x_2)x_2^{\mathbf{T}} $$
+
+Is $0$ since $x_1 \perp x_2$.
+
 15. What are the eigenvalues of
-    $A = \left[\begin{array}{cc}0 & b \\-b & 0 \\\end{array}\right]$? Create a
+    $A = \left[\begin{array}{rr}0 & b \\-b & 0 \\\end{array}\right]$? Create a
     $4$ by $4$ antisymmetric matrix ($A^{\mathbf{T}} = -A$) and verify that all
     its eigenvalues are imaginary.
+
+_Solution:_
+
+_What are the eigenvalues of
+$A = \left[\begin{array}{cc}0 & b \\-b & 0 \\\end{array}\right]$?:_
+
+$$ |A - \lambda I| =
+\begin{vmatrix}
+-\lambda & b \\
+-b & -\lambda \\
+\end{vmatrix} \\
+= (-\lambda)(-\lambda) - (b)(-b) \\
+= \lambda^2 + b^2 \\
+\to \lambda^2 = -b^2 \\
+\to \lambda = \pm ib
+$$
+
+_Create a $4$ by $4$ antisymmetric matrix ($A^{\mathbf{T}} = -A$):_
+
+Consider $A^{\mathbf{T}}$ as given:
+
+$$ A^{\mathbf{T}} =
+\left[\begin{array}{rr}
+0 & -b \\
+b & 0 \\
+\end{array}\right]
+$$
+
+Now consider $-A$ :
+
+$$ -A =
+\left[\begin{array}{rr}
+0 & -b \\
+b & 0 \\
+\end{array}\right]
+$$
+
+Now if we express this as a $4 \times 4$ matrix:
+
+$$
+\left[\begin{array}{cccc}
+0 & -b & 0 & 0 \\
+b & 0 & 0 & 0 \\
+0 & 0 & 0 & -b \\
+0 & 0 & b & 0 \\
+\end{array}\right]
+$$
+
+Notice that this is still a skew-symmetric matrix, essentially just placing $A$
+above and below the $0$ diagonal.
+
+_Verify that all its eigenvalues are imaginary:_
+
+The eigenvalues of this $4 \times 4$ matrix is the same as the original $A$,
+just repeated, and thus the eigenvalues of this matrix are also imaginary.
+
+(LEFT OFF HERE)
 
 16. (Recommended) This matrix $M$ is antisymmetric and also ____. Then all its
     eigenvalues are pure imaginary and they also have $|\lambda| = 1$.
