@@ -8091,7 +8091,16 @@ Page 369
 (i) $\lambda_1$ and $\lambda_2$ have the _same sign_ because their product
 $\lambda_1\lambda_2$ equals ____.
 
+_Solution:_
+
+the determinant, so $\lambda_1\lambda_2 = |A| = ac - b^2 > 0$
+
 (ii) That sign is positive because $\lambda_1 + \lambda_2$ equals ____.
+
+_Solution:_
+
+the trace, so $\lambda_1 + \lambda_2 = a + c$, with
+$a > 0, c > \dfrac{b^2}{a} > 0$.
 
 _Conclusion:_ The tests $a > 0$, $ac - b^2 > 0$ guarantee positive eigenvalues
 $\lambda_1, \lambda_2$.
@@ -8122,6 +8131,48 @@ S_4 =
 \end{array}\right]
 $$
 
+_Solution:_
+
+_For $S_1$:_
+
+The pivots for $S$ are $5$ and $-\dfrac{1}{5}$, so $S_1$ can't have two positive
+eigenvalues.
+
+Since $S$ has all positive entries, in order for this inequality to hold, it
+must be true that the two components of $x$ must have opposite signs.
+
+Choose $x = (6, -5)$, then:
+
+$$
+\left[\begin{array}{rr}
+6 & -5 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+5 & 6 \\
+6 & 7 \\
+\end{array}\right]
+\begin{bmatrix}{}6\\-5\end{bmatrix} =
+\left[\begin{array}{cc}
+0 & 1 \\
+\end{array}\right]
+\begin{bmatrix}{}6\\-5\end{bmatrix} =
+-5 < 0
+$$
+
+_For $S_2$:_
+
+The pivots of $S_2$ are $-1$ and $-1$, so $S_2$ can't have two positive
+eigenvalues.
+
+_For $S_3$:_
+
+$S_3$ is singular, and so at least one $\lambda$ is $0$, and thus does not have
+two positive eigenvalues.
+
+_For $S_4$:_
+
+$S_4$ has pivots $1$ and $1$, and thus has two positive eigenvalues.
+
 3. For which numbers $b$ and $c$ are these matrices positive definite?
 
 $$ S =
@@ -8144,6 +8195,251 @@ $$
 With the pivots in $D$ and multiplier in $L$, factor each $A$ into
 $LDL^{\mathbf{T}}$.
 
+_Solution:_
+
+_First $S$:_
+
+$$ S =
+\left[\begin{array}{cc}
+1 & b \\
+b & 9 \\
+\end{array}\right]
+$$
+
+For this $S$ to be positive definite, both $\lambda$'s must be positive, and the
+inner and overall determinants must be $> 0$.
+
+For the $\lambda$'s to be positive, the pivots must both be positive.
+
+$$
+\left[\begin{array}{cc}
+1 & b \\
+b & 9 \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+1 & b \\
+0 & 9 - b^2 \\
+\end{array}\right]
+$$
+
+The pivots are $1$ an $9 - b^2$, so $1 > 0$ is satisfied, and $9 - b^2 > 0$ must
+hold, or in other words $-b^2 > -9 \to b^2 < 9 \to -3 < b < 3$.
+
+Additionally, the inner and overall determinants must be $> 0$. $|1| > 0$, so
+that is trivially satisfied. Then,
+$|S| = (1)(9) - (b)(b) > 0 \to 9 - b^2 > 0 \to -b^2 > -9 \to b^2 < 9 \to -3 < b < 3$.
+This is the same inequality that must be held from our evaluation of the pivots.
+
+Now to express $S$ as $LDL^{\mathbf{T}}$:
+
+$$ S =
+\left[\begin{array}{cc}
+1 & b \\
+b & 9 \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+1 & b \\
+0 & 9 - b^2 \\
+\end{array}\right] = U
+$$
+
+$$ E_{21} =
+\left[\begin{array}{rr}
+1 & 0 \\
+-b & 1 \\
+\end{array}\right]
+$$
+
+$$ L = E_{21}^{-1} =
+\left[\begin{array}{rr}
+1 & 0 \\
+b & 1 \\
+\end{array}\right]
+$$
+
+$$ D =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 9 - b^2 \\
+\end{array}\right]
+$$
+
+$$ LDL^{\mathbf{T}} =
+\left[\begin{array}{rr}
+1 & 0 \\
+b & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 9 - b^2 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & b \\
+0 & 1 \\
+\end{array}\right] = S
+$$
+
+_Second $S$:_
+
+$$
+S =
+\left[\begin{array}{cc}
+2 & 4 \\
+4 & c \\
+\end{array}\right]
+$$
+
+Similar tests as for the first $S$ are applied:
+
+$$
+\left[\begin{array}{cc}
+2 & 4 \\
+4 & c \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+2 & 4 \\
+0 & c - 8 \\
+\end{array}\right]
+$$
+
+Thus $2 > 0$ is satisfied and $c - 8 > 0 \to c > 8$ must hold.
+
+Evaluating for the determinant yields $|2| > 0$ trivially, and:
+
+$$ (2)(c) - (4)(4) > 0 \to 2c - 16 > 0 \to c - 8 > 0 \to c > 8 $$
+
+Once again, this is the same inequality that must hold for $c$ for this $S$ to
+be positive definite.
+
+Now to express $S$ as $LDL^{\mathbf{T}}$:
+
+$$ S =
+\left[\begin{array}{cc}
+2 & 4 \\
+4 & c \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+2 & 4 \\
+0 & c - 8 \\
+\end{array}\right]  = U
+$$
+
+$$ E_{21} =
+\left[\begin{array}{rr}
+1 & 0 \\
+-2 & 1 \\
+\end{array}\right]
+$$
+
+$$ L = E_{21}^{-1} =
+\left[\begin{array}{rr}
+1 & 0 \\
+2 & 1 \\
+\end{array}\right]
+$$
+
+$$ D =
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & c - 8 \\
+\end{array}\right]
+$$
+
+$$ LDL^{\mathbf{T}} =
+\left[\begin{array}{rr}
+1 & 0 \\
+2 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & c - 8 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 2 \\
+0 & 1 \\
+\end{array}\right] = S
+$$
+
+_Third $S$:_
+
+$$
+S =
+\left[\begin{array}{cc}
+c & b \\
+b & c \\
+\end{array}\right]
+$$
+
+Similar tests as the first two:
+
+$$
+\left[\begin{array}{cc}
+c & b \\
+b & c \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+c & b \\
+0 & \frac{c^2 - b^2}{c} \\
+\end{array}\right]
+$$
+
+Thus $c > 0$ and $\dfrac{c^2 - b^2}{c} > 0$ must hold.
+
+Similarly for the determinant, $|c| > 0$ must hold, and:
+
+$$ (c)(c) - (b)(b) > 0 \to c^2 - b^2 > 0 \to c^2 > b^2 $$
+
+Must also hold.
+
+Now to express $S = LDL^{\mathbf{T}}$:
+
+$$ S =
+\left[\begin{array}{cc}
+c & b \\
+b & c \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+c & b \\
+0 & \frac{c^2 - b^2}{c} \\
+\end{array}\right] = U
+$$
+
+$$ E_{21} =
+\left[\begin{array}{rr}
+1 & 0 \\
+-\frac{b}{c} & 1 \\
+\end{array}\right]
+$$
+
+$$ L = E_{21}^{-1} =
+\left[\begin{array}{rr}
+1 & 0 \\
+\frac{b}{c} & 1 \\
+\end{array}\right]
+$$
+
+$$ D =
+\left[\begin{array}{cc}
+c & 0 \\
+0 & \frac{c^2 - b^2}{c} \\
+\end{array}\right]
+$$
+
+$$ LDL^{\mathbf{T}} =
+\left[\begin{array}{rr}
+1 & 0 \\
+\frac{b}{c} & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+c & 0 \\
+0 & \frac{c^2 - b^2}{c} \\
+\end{array}\right]
+\left[\begin{array}{rr}
+1 & \frac{b}{c} \\
+0 & 1 \\
+\end{array}\right] = S
+$$
+
 4. What is the function $f = ax^2 + 2bxy + cy^2$ for each of these matrices?
    Complete the square to write each $f$ as a sum of one or two squares
    $f = d_1(\text{\ })^2 + d_2(\text{\ })^2$.
@@ -8165,13 +8461,116 @@ x & y \\
 [S]\begin{bmatrix}{}x\\y\end{bmatrix}
 $$
 
+_Solution:_
+
+_What is the function $f = ax^2 + 2bxy + cy^2$ for each of these matrices?:_
+
+_For $S_1$:_
+
+Just take the general formula for $S$, plug in $S_1$:
+
+$$ f =
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 2 \\
+2 & 9 \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} = \\
+\left[\begin{array}{cc}
+x + 2y & 2x + 9y\\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} = \\
+(x + 2y)(x) + (2x + 9y)y = \\
+x^2 + 2xy + 2xy + 9y^2 = \\
+x^2 + 4xy + 9y^2
+$$
+
+_Complete the square to write each $f$ as a sum of one or two squares
+$f = d_1(\text{\ })^2 + d_2(\text{\ })^2$:_
+
+Note that each $d$ is a pivot, and each _elimination_ multiplier goes inside the
+parenthesis. The pivots for $S$ are $1, 5$, the multiplier is $2$ inside the
+first parentheses.
+
+$$ f = (x + 2y)^2 + 5y^2 $$
+
+_For $S_2$:_
+
+$$ f =
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 3 \\
+3 & 9 \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} = \\
+\left[\begin{array}{cc}
+x + 3y & 3x + 9y \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} = \\
+(x + 3y)(x) + (3x + 9y)y = \\
+x^2 + 3xy + 3xy + 9y^2 = \\
+x^2 + 6xy + 9y^2 \\
+$$
+
+_Complete the square to write each $f$ as a sum of one or two squares
+$f = d_1(\text{\ })^2 + d_2(\text{\ })^2$:_
+
+$S_2$ is singular, so there is only one pivot, $1$, and this means there is only
+$1$ square, the elimination multiple is $3$:
+
+$$ f = (x + 3y)^2 $$
+
 5. Write $f(x, y) = x^2 + 4xy + 3y^2$ as a _difference_ of squares and find a
    point $(x, y)$ where $f$ is negative. No minimum at $(0, 0)$ even though $f$
    has positive coefficients.
 
+_Solution:_
+
+$$ f(x, y) = x^2 + 4xy + 3y^2 = (x + 2y)(x + 2y) - y^2 $$
+
+$$ f(2, -1) = (2 + 2(-1))(2 + 2(-1)) - (-1)^2 = -1 $$
+
 6. The function $f(x, y) = 2xy$ certainly has a saddle point and not a minimum
    at $(0, 0)$. What symmetric matrix $S$ produces this $f$? What are its
    eigenvalues?
+
+_Solution:_
+
+_What symmetric matrix $S$ produces this $f$?:_
+
+Consider the generic formula:
+
+$$ x^{\mathbf{T}}Sx = ax^2 + 2bxy + cy^2 $$
+
+for a $2$ by $2$ matrix:
+
+$$
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+$$
+
+Now, considering we want $f(x, y) = 2xy$, this means that
+$ax^2 = 0 \to a = 0, cy^2 = 0 \to c = 0, b = 1$. Thus our matrix $S$ that
+produces this $f$ is:
+
+$$ S =
+\left[\begin{array}{cc}
+0 & 1 \\
+1 & 0 \\
+\end{array}\right]
+$$
+
+_What are its eigenvalues?:_
+
+Without going through the usual determinant method, we know that the trace must
+be $\lambda_1 + \lambda_2 = 0$ and the product of eigenvalues
+$\lambda_1\lambda_2 = |S| = -1$, so $S$'s eigenvalues must be $\lambda = 1, -1$.
 
 7. Test to see if $A^{\mathbf{T}}A$ is positive definite in each case: $A$ needs
    independent columns.
@@ -8202,10 +8601,82 @@ $$ A =
 \end{array}\right]
 $$
 
+_Solution:_
+
+For $A^{\mathbf{T}}A$ to be positive definite, all that is required is that A
+have independent columns (since $A^{\mathbf{T}}A$ is automatically square).
+
+_First $A$:_
+
+This $A$ has independent columns, therefore its $A^{\mathbf{T}}A$ is positive
+definite.
+
+_Second $A$:_
+
+This $A$ has independent columns, therefore its $A^{\mathbf{T}}A$ is positive
+definite.
+
+_Third $A$:_
+
+This $A$ has a single free variable, and therefore is singular, does not have
+independent columns, and is therefore not positive definite.
+
 8. The function $f(x, y) = 3(x + 2y)^2 + 4y^2$ is positive except at $(0, 0)$.
    What is the matrix in
    $f = \left[\begin{array}{cc}x & y \\\end{array}\right]S\left[\begin{array}{cc}x & y\\\end{array}\right]^{\mathbf{T}}$?
    Check that the pivots of $A$ are $3$ and $4$.
+
+_Solution:_
+
+_What is the matrix in
+$f = \left[\begin{array}{cc}x & y \\\end{array}\right]S\left[\begin{array}{cc}x & y\\\end{array}\right]^{\mathbf{T}}$?:_
+
+Evaluate the generic formula of:
+
+$$
+\left[\begin{array}{cc}
+x & y \\
+\end{array}\right]
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+\begin{bmatrix}{}x\\y\end{bmatrix} =
+ax^2 + 2bxy + cy^2 \\
+$$
+
+So, expand the given $f(x, y)$:
+
+$$
+f(x, y) = 3(x + 2y)^2 + 4y^2 = \\
+3(x^2 + 4xy + 4y^2) + 4y^2 = \\
+3x^2 + 12xy + 12y^2 + 4y^2 = \\
+3x^2 + 12xy + 16y^2
+$$
+
+Matching this to our generic formula we get, $a = 3, b = 6, c = 16$.
+
+So the matrix in $f$ is:
+
+$$ A =
+\left[\begin{array}{cc}
+3 & 6 \\
+6 & 16 \\
+\end{array}\right]
+$$
+
+_Check that the pivots of $A$ are $3$ and $4$:_
+
+$$ A =
+\left[\begin{array}{cc}
+3 & 6 \\
+6 & 16 \\
+\end{array}\right] \to
+\left[\begin{array}{cc}
+\boxed{3} & 6 \\
+0 & \boxed{4} \\
+\end{array}\right] = U
+$$
 
 9. Find the $3$ by $3$ matrix $S$ and its pivots, rank, eigenvalues, and
    determinant:
@@ -8218,6 +8689,99 @@ x_1 & x_2 & x_3 \\
 4(x_1 - x_2 + 2x_3)^2
 $$
 
+_Solution:_
+
+The generic formula for the $3 \times 3$ $S$ is:
+
+$$
+\left[\begin{array}{ccc}
+x_1 & x_2 & x_3 \\
+\end{array}\right]
+\left[\begin{array}{ccc}
+a & b & c \\
+b & d & e \\
+c & e & f \\
+\end{array}\right]
+\begin{bmatrix}{}x_1\\x_2\\x_3\end{bmatrix} =
+ax_1^2 + dx_2^2 + fx_3^2 + 2bx_1x_2 + 2cx_1x_3 + 2ex_2x_3
+$$
+
+This is rather a lot, but let's see what we can do.
+
+Expand out the given formula now:
+
+$$
+4(x_1 - x_2 + 2x_3)^2 = \\
+4(x_1 - x_2 + 2x_3)(x_1 - x_2 + 2x_3)
+$$
+
+This is difficult to find on its own, but if we express this as a column times a
+row:
+
+$$
+4\left[\begin{array}{ccc}
+x_1 & x_2 & x_3 \\
+\end{array}\right]
+\underbrace{
+\begin{bmatrix}{}1\\-1\\2\end{bmatrix}
+\left[\begin{array}{rrr}
+1 & -1 & 2 \\
+\end{array}\right]
+}_{\text{calclulate this first}}
+\begin{bmatrix}{}x_1\\x_2\\x_3\end{bmatrix}
+$$
+
+$$ S =
+4\left[\begin{array}{rrr}
+1 & -1 & 2 \\
+-1 & 1 & -2 \\
+2 & -2 & 4 \\
+\end{array}\right] =
+\left[\begin{array}{rrr}
+4 & -4 & 8 \\
+-4 & 4 & -8 \\
+8 & -8 & 16 \\
+\end{array}\right]
+$$
+
+_Find $S$'s pivots:_
+
+$$ S =
+\left[\begin{array}{rrr}
+4 & -4 & 8 \\
+-4 & 4 & -8 \\
+8 & -8 & 16 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & -4 & 8 \\
+0 & 0 & 0 \\
+8 & -8 & 16 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+4 & -4 & 8 \\
+0 & 0 & 0 \\
+0 & 0 & 0 \\
+\end{array}\right] \to U
+$$
+
+So pivots are $4$.
+
+_Find $S$'s rank:_
+
+From the pivots, we can see that the rank is $r = 1$.
+
+_Find $S$'s eigenvalues:_
+
+The eigenvalues trace is $\lambda_1 + \lambda_2 + \lambda_3 = 24$, and since $S$
+is singular, we know that at least one $\lambda = 0$, we also know that
+$|S| = 0$ since $S$ is singular, thus $\lambda_1\lambda_2\lambda_3 = 0$. Since
+there are two dependent rows, we can ascertain that at least two $\lambda$'s are
+$0$, and so, $\lambda = 24, 0, 0$.
+
+_Find $S$'s determinant:_
+
+As discussed in the eigenvalue section, $|S| = 0$.
+
 10. Which $3$ by $3$ symmetric matrices $S$ and $T$ produce these quadratics?
 
 $$ x^{\mathbf{T}}Sx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_2x_3) $$
@@ -8227,6 +8791,128 @@ Why is $S$ positive definite?
 $$ x^{\mathbf{T}}Tx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_1x_3 - x_2x_3) $$
 
 Why is $T$ semidefinite?
+
+_Solution:_
+
+_First, for $S$:_
+
+$$ x^{\mathbf{T}}Sx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_2x_3) $$
+
+$$ = 2x_1^2 + 2x_2^2 + 2x_3^2 - 2x_1x_2 - 2x_2x_3 $$
+
+Consider $S$ as a series of multiples:
+
+$$ S =
+\left[\begin{array}{ccc}
+x_1x_1 & x_1x_2 & x_1x_3 \\
+x_2x_1 & x_2x_2 & x_2x_3 \\
+x_3x_1 & x_3x_2 & x_3x_3 \\
+\end{array}\right] =
+\left[\begin{array}{ccc}
+x_1^2 & x_1x_2 & x_1x_3 \\
+x_2x_1 & x_2^2 & x_2x_3 \\
+x_3x_1 & x_3x_2 & x_3^2 \\
+\end{array}\right]
+$$
+
+Now just plug in the coefficients from the given formula:
+
+$$ S =
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2 \\
+\end{array}\right]
+$$
+
+Notice that for $x_2x_3, x_3x_2$ and $x_1x_2, x_2x_1$, we _add_ up the _total_
+coefficients (they each add to $-2$ in this case).
+
+_Why is $S$ positive definite?:_
+
+For $S$ to be positive definite, the $\lambda$'s must all be $> 0$ and the inner
+and overall determinants of $S$ must be $> 0$. Finding the pivots will indicate
+both:
+
+$$ S =
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+0 & \frac{3}{2} & -1 \\
+0 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & 0 \\
+0 & \frac{3}{2} & -1 \\
+0 & 0 & \frac{4}{3} \\
+\end{array}\right]
+$$
+
+The pivots are $2, \dfrac{3}{2}, \dfrac{4}{3}$, all positive, indicating all
+positive $\lambda$'s. The determinant is then
+$|S| = (2)\left(\dfrac{3}{2}\right)\left(\frac{4}{3}\right) = 4 > 0$, and thus
+$S$ is indeed positive definite.
+
+_Second, for $T$:_
+
+$$ x^{\mathbf{T}}Tx = 2(x_1^2 + x_2^2 + x_3^2 - x_1x_2 - x_1x_3 - x_2x_3) $$
+
+We can use the same startegy as for $S$ above:
+
+$$ = 2x_1^2 + 2x_2^2 + 2x_3^2 - 2x_1x_2 - 2x_1x_3 - 2x_2x_3 $$
+
+$$ T =
+\left[\begin{array}{ccc}
+x_1^2 & x_1x_2 & x_1x_3 \\
+x_2x_1 & x_2^2 & x_2x_3 \\
+x_3x_1 & x_3x_2 & x_3^2 \\
+\end{array}\right] =
+\left[\begin{array}{rrr}
+2 & -1 & -1 \\
+-1 & 2 & -1 \\
+-1 & -1 & 2 \\
+\end{array}\right]
+$$
+
+_Why is $T$ semidefinite?:_
+
+For $T$ to be semidefinite, the $\lambda \geq 0$ and the $|T| \geq 0$.
+
+Finding the pivots will reveal as such:
+
+$$ T =
+\left[\begin{array}{rrr}
+2 & -1 & -1 \\
+-1 & 2 & -1 \\
+-1 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & -1 \\
+0 & \frac{3}{2} & -\frac{3}{2} \\
+-1 & -1 & 2 \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & -1 \\
+0 & \frac{3}{2} & -\frac{3}{2} \\
+0 & -\frac{3}{2} & \frac{3}{2} \\
+\end{array}\right] \to
+\left[\begin{array}{rrr}
+2 & -1 & -1 \\
+0 & \frac{3}{2} & -\frac{3}{2} \\
+0 & 0 & 0 \\
+\end{array}\right] = U
+$$
+
+Thus $T$ is singular, it's pivots are $2, \dfrac{3}{2}$, it's determinant is
+$0$, one of it's $\lambda$'s is $0$, and it's trace is
+$\lambda_1 + \lambda_2 + \lambda_3 = 2 + 2 + 2 = 6$. Thus we have ascertained
+that $|T| \geq 0$ since $|T| = 0$ and $\lambda$'s are all $\geq 0$ since we know
+one $\lambda = 0$ and we know that the other two $\lambda$'s must be positive
+since the two pivots are positive. Therefore $T$ is semidefinite.
 
 11. Compute the three upper left determinants of $S$ to establish positive
     definiteness. Verify that their ratios give the second and third pivots.
@@ -8240,6 +8926,62 @@ $$ S =
 0 & 3 & 8 \\
 \end{array}\right]
 $$
+
+_Solution:_
+
+_Compute the three upper left determinants of $S$ to establish positive
+definiteness:_
+
+$$ |2| = 2 > 0 $$
+
+$$
+\begin{vmatrix}
+2 & 2 \\
+2 & 5 \\
+\end{vmatrix} = \\
+(2)(5) - (2)(2) = \\
+10 - 4 = 6 > 0 \\
+$$
+
+$$
+\begin{vmatrix}
+2 & 2 & 0 \\
+2 & 5 & 3 \\
+0 & 3 & 8 \\
+\end{vmatrix} = \\
+2 \cdot (-1)^{1 + 1}[(5)(8) - (3)(3)] + \\
+2 \cdot (-1)^{1 + 2}[(2)(8) - (3)(0)] = \\
+2[40 - 9] + (-2)[16] = \\
+2(31) - 32 = 62 - 32 = 30 > 0
+$$
+
+_Verify that their ratios give the second and third pivots:_
+
+First, find the pivots of $S$:
+
+$$ S =
+\left[\begin{array}{ccc}
+2 & 2 & 0 \\
+2 & 5 & 3 \\
+0 & 3 & 8 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+2 & 2 & 0 \\
+0 & 3 & 3 \\
+0 & 3 & 8 \\
+\end{array}\right] \to
+\left[\begin{array}{ccc}
+\boxed{2} & 2 & 0 \\
+0 & \boxed{3} & 3 \\
+0 & 0 & \boxed{5} \\
+\end{array}\right] = U
+$$
+
+So, the ratio of one determinant divided by the previous determinant yields:
+
+$$ \frac{30}{6} = 5 = \text{third pivot} $$
+
+$$ \frac{6}{2} = 3 = \text{second pivot} $$
 
 12. For what numbers $c$ and $d$ are $S$ and $T$ positive definite? Test their
     $3$ determinants:
@@ -8262,8 +9004,158 @@ $$ T =
 \end{array}\right]
 $$
 
+_Solution:_
+
+_For $S$:_
+
+For $S$ to be positive definite, the $\lambda$'s must all be $> 0$ and the
+determinant $\det(S) > 0$.
+
+The trace tells us that $\lambda_1 + \lambda_2 + \lambda_3 = c + c + c = 3c$,
+and thus $c > 0$ must hold.
+
+Now, to run the determinant test, go down from the left down:
+
+$$ |c| = c > 0 $$
+
+$$
+\begin{vmatrix}
+c & 1 \\
+1 & c \\
+\end{vmatrix} =
+(c)(c) - (1)(1) = c^2 - 1 > 0 \\
+\to c^2 > 1 \\
+\to |c| > 1 \\
+\to c > 1 \\
+$$
+
+$$
+\begin{vmatrix}
+c & 1 & 1 \\
+1 & c & 1 \\
+1 & 1 & c \\
+\end{vmatrix} = \\
+(c) \cdot (-1)^{1 + 1} \cdot [(c)(c) - (1)(1)] + \\
+(1) \cdot (-1)^{1 + 2} \cdot [(1)(c) - (1)(1)] + \\
+(1) \cdot (-1)^{1 + 3} \cdot [(1)(1) - (c)(1)] = \\
+c[c^2 - 1] + (-1)[c - 1] + (1)[1 - c] = \\
+c(c + 1)(c - 1) - (c - 1) - (c - 1) = \\
+(c - 1)[c(c + 1) - 1 - 1] = \\
+(c - 1)[c^2 + c - 2] = \\
+(c - 1)(c + 2)(c - 1) =  \\
+(c - 1)^2(c + 2) \\
+\to c - 1 > 0 \wedge c + 2 > 0 \\
+\to c > 1 \wedge c > -2 \\
+\to c > 1
+$$
+
+Thus for $S$ to be positive definite, $c > 1$ must hold.
+
+_For $T$:_
+
+For $T$ to be positive definite, all its $\lambda$'s must be $> 0$, and its
+sub-determinant's and determinant $\det(T) > 0$ must also hold.
+
+The trace tells us that
+$\lambda_1 + \lambda_2 + \lambda_3 = 1 + d + 5 = 6 + d > 0 \to d > -6$.
+
+Now to find the three determinants:
+
+$$ |1| = 1 > 0 $$
+
+$$
+\begin{vmatrix}
+1 & 2 \\
+2 & d \\
+\end{vmatrix} = \\
+(1)(d) - (2)(2) = \\
+d - 4 > 0 \to d > 4
+$$
+
+$$
+\begin{vmatrix}
+1 & 2 & 3 \\
+2 & d & 4 \\
+3 & 4 & 5 \\
+\end{vmatrix} = \\
+(1) \cdot (-1)^{1 + 1} \cdot [(d)(5) - (4)(4)] + \\
+(2) \cdot (-1)^{1 + 2} \cdot [(2)(5) - (4)(3)] + \\
+(3) \cdot (-1)^{1 + 3} \cdot [(2)(4) - (d)(3)] = \\
+(1)[5d - 16] + (-2)[10 - 12] + (3)[8 - 3d] = \\
+5d - 16 - 20 + 24 + 24 - 9d = \\
+12 - 4d > 0 \to \\
+-4d > -12 \to \\
+d < 3
+$$
+
+Notice that $d > 4$ and $d < 3$, which is a contradiction, thus there is no
+value for $d$ that will make $T$ positive definite.
+
 13. Find a matrix with $a > 0$ and $c > 0$ and $a + c > 2b$ that has a negative
     eigenvalue.
+
+_Solution:_
+
+This refers to a generic $2 \times 2$ matrix:
+
+$$ S =
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+$$
+
+Since there are only two eigenvalues possible, this means that
+$\lambda_1\lambda_2 < 0$ if there is also one positive eigenvalue.
+
+Since $\lambda_1 + \lambda_2 = a + c$, this means that
+$\lambda_1 + \lambda_2 > 2b$ by the supposition. Since $a > 0, c > 0$, it
+follows that at least one $\lambda$ is $> 0$.
+
+Additionally consider that $\det(S) = \lambda_1\lambda_2$, Thus in order for
+there to be a negative eigenvalue, $\det(S) = \lambda_1\lambda_2 < 0$ since at
+least one $\lambda$ is $> 0$.
+
+Choosing a positive number for $a$ should cascade the rest of the choices.
+
+Let $a = 1$, then $\det(S) = ac - b^2 = c - b^2 < 0 \to c < b^2$ must hold.
+
+So now we have two inequalities that must hold:
+
+$$ a + c = 1 + c > 2b \wedge c < b^2 $$
+
+Choose for $b$, let $b = 6$, then:
+
+$$ 1 + c > 12 \wedge c < 36  $$
+
+This means that:
+
+$$ c > 11 \wedge c < 36 $$
+
+So, let $c = 12$, evaluate the $\lambda$'s to be sure.
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & 6 \\
+6 & 12 - \lambda \\
+\end{vmatrix} = \\
+(1 - \lambda)(12 - \lambda) - (6)(6) = \\
+\lambda^2 - 13\lambda + 12 - 36 = \\
+\lambda^2 - 13\lambda - 24
+$$
+
+$$ \lambda = \frac{-(-13) \pm \sqrt{(-13)^2 - 4(1)(-24)}}{2(1)} $$
+
+$$ \lambda = \frac{13 \pm \sqrt{265}}{2} \approx 14.63941030, -1.639410298 $$
+
+Thus we have a single negative eigenvalue, and our final matrix is:
+
+$$ S =
+\left[\begin{array}{cc}
+1 & 6 \\
+6 & 12 \\
+\end{array}\right]
+$$
 
 **Problems 14-20 are about applications of the tests.**
 
@@ -8275,12 +9167,117 @@ The entries of
 $S^{-1} = \dfrac{1}{ac - b^2}\left[\begin{array}{rr}c & - b\\-b & a \\\end{array}\right]$
 pass the determinant tests ____.
 
+_Solution:_
+
+_Best proof: The eigenvalues of $S^{-1}$ are positive because (?):_
+
+**Proof:**
+
+Suppose $S$ is a matrix that is positive definite.
+
+It is to be demonstrated that $S^{-1}$ is positive definite.
+
+To demonstrate that $S^{-1}$ is positive definite, it must be demonstrated that
+the eigenvalues of $S^{-1}$ are positive.
+
+Consider the standard eigenvalue formula for $S$:
+
+$$ Sx = \lambda x $$
+
+If we multiply both sides by $S^{-1}$:
+
+$$ x = \lambda S^{-1}x $$
+
+$$ S^{-1}x = \frac{1}{\lambda}x $$
+
+Which is the standard eigenvalue formula for $S^{-1}$, and thus
+$\dfrac{1}{\lambda}$ is an eigenvalue for $S^{-1}$. By the supposition, since
+$S$ is a positive definite matrix, all $\lambda$ of $S$ are positive. It follows
+by algebra that $\dfrac{1}{\lambda}$ is positive.
+
+This is what was to be demonstrated.
+
+Q.E.D.
+
+_The entries of
+$S^{-1} = \dfrac{1}{ac - b^2}\left[\begin{array}{rr}c & - b\\-b & a \\\end{array}\right]$
+pass the determinant tests (?):_
+
+_Proof:_*
+
+Suppose $S$ is a $2 \times 2$ positive definite matrix.
+
+It is to be demonstrated that $S^{-1}$ is positive definite (by demonstrating
+that $S^{-1}$ passes the determinant test).
+
+Consider the standard $S$:
+
+$$ S =
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+$$
+
+Since $S$ is positive definite, then $\det(S) = ac - b^2 > 0$ must hold. It
+follows that for the given $S^{-1}$, the $\dfrac{1}{\det(S)} > 0$ holds and does
+not change the signs of the matrix
+$\left[\begin{array}{cc}c & -b \\-b & a \\\end{array}\right]$.
+
+The upper left determinant $\dfrac{1}{ac - b^2}|c| > 0$ thus holds.
+
+If we then calculate the determinant of this inner matrix we get $ca - b^2$. The
+inequality $ca - b^2 > 0$ must also hold.
+
+Now, consider our original $\det(S) = ac - b^2 > 0$, this is also $ac > b^2$.
+Now consider the determinant of $S^{-1}$ without the fraction, this is
+$ca - b^2 > 0$, which is also $ac > b^2$.
+
+Thus since $\det(S) > 0$ holds, it follows that $\det(S^{-1}) > 0$ must also
+hold since $ac > b^2$ holds and $\dfrac{1}{ac - b^2} > 0$ also holds.
+
+This is what was to be demonstrated.
+
+Q.E.D.
+
 15. _If $S$ and $T$ are positive definite, their sum $S + T$ is positive
     definite._ Pivots and eigenvalues are not convenient for $S + T$. Better to
     use $x^{\mathbf{T}}(S + T)x > 0$. Also $S = A^{\mathbf{T}}A$ and
     $T = B^{\mathbf{T}}B$ give
     $S + T = \left[\begin{array}{cc}A & B \\\end{array}\right]^{\mathbf{T}}\begin{bmatrix}{}A\\B\end{bmatrix}$
     with independent columns.
+
+_Solution:_
+
+**Proof:**
+
+Suppose $S$ and $T$ are positive definite matrices.
+
+It is to be demonstrated that $S + T$ is positive definite.
+
+Consider the following inequality that demonstrates that for any nonzero vector
+$x$, the following inequality must hold for all positive definite matrices:
+
+$$ x^{\mathbf{T}}Sx > 0 $$
+
+By the supposition, this inequality holds for both $S$ and $T$, and thus, by
+vector algebra/arithmetic, it follows that the following inequality also holds:
+
+$$ x^{\mathbf{T}}Sx + x^{\mathbf{T}}Tx > 0 $$
+
+By the distributive law of vectors, we can factor out $x^{\mathbf{T}}$:
+
+$$ x^{\mathbf{T}}(Sx + Tx) > 0 $$
+
+Similarly, we can also factor out $x$:
+
+$$ x^{\mathbf{T}}(S + T)x > 0 $$
+
+Since this inequality holds by the supposition and the distributive law of
+vectors, it can be concluded that $S + T$ is positive definite, which is what
+was to be demonstrated.
+
+Q.E.D.
 
 16. A positive definite matrix cannot have a zero (or even worse, a negative
     number) on its main diagonal. Show that this matrix fails to have
@@ -8300,13 +9297,41 @@ $$
 
 is not positive when $(x_1, x_2, x_3) = (\text{\ }, \text{\ }, \text{\ })$.
 
+_Solution:_
+
+When $x = \begin{bmatrix}{}0\\1\\0\end{bmatrix}$, this
+$x^{\mathbf{T}}Sx = \mathbf{0} \cancel{>} 0$.
+
 17. A diagonal entry $s_{jj}$ of a symmetric matrix cannot be smaller than all
     the $\lambda$'s. If it were, then $S - s_{jj}I$ would have ____ eigenvalues
     and would be positive definite. But $S - s_{jj}I$ has a ____ on the main
     diagonal.
 
+_Solution:_
+
+_If it were, then $S - s_{jj}I$ would have ____ eigenvalues and would be
+positive definite:_
+
+positive
+
+_But $S - s_{jj}I$ has a ____ on the main diagonal:_
+
+0
+
 18. If $Sx = \lambda x$ then $x^{\mathbf{T}}Sx =$ ____. Why is this number
     positive when $\lambda > 0$?
+
+_Solution:_
+
+_If $Sx = \lambda x$ then $x^{\mathbf{T}}Sx =$ (?):_
+
+$$ \lambda x^{\mathbf{T}}x $$
+
+_Why is this number positive when $\lambda > 0$?:_
+
+Because every entry of $x^{\mathbf{T}}x$ is a square and added, and since
+$x \neq \mathbf{0}$, $x^{\mathbf{T}}x > 0$, and thus
+$\lambda x^{\mathbf{T}}x > 0$ when $\lambda > 0$ by algebra.
 
 19. Reverse Problem 18 to show that _if all_ $\lambda > 0$ _then_
     $x^{\mathbf{T}}Sx > 0$. We must do this for **every nonzero** $x$, not just
@@ -8316,16 +9341,52 @@ is not positive when $(x_1, x_2, x_3) = (\text{\ }, \text{\ }, \text{\ })$.
 
 $$ (c_1x_2 + \cdots + c_nx_n)^{\mathbf{T}}(c_1\lambda_1x_1 + \cdots + c_n\lambda_nx_n) = c_1^2\lambda_1x_1^{\mathbf{T}}x_1 + \cdots c_n^2\lambda_nx_n^{\mathbf{T}}x_n > 0 $$
 
+_Solution:_
+
+From 18 we know that $x^{\mathbf{T}}Sx = \lambda x^{\mathbf{T}}x$ since
+$Sx = \lambda x$. Since $x \neq \mathbf{0}$, and since $S$ is symmetric, we know
+that $S$ can have orthogonal eigenvectors when chosen as such (we can always
+take the eigenvector matrix $X$ to an orthogonal matrix $Q$ as demonstrated in
+section 6.4).
+
+Recall that the value for any orthonormal vector of $Q$, $q_{ij}$, that the
+following equality holds: $q_{ij}^{\mathbf{T}}q_{ij} = 0$ if $i \neq j$, and
+otherwise $= 1$ if $i = j$.
+
+Thus when we take the dot product of $x_i^{\mathbf{T}}x_j$ we get $0$'s except
+when $i = j$. This ultimately concludes with their overall summation being
+$> 0$.
+
 20. Give a quick reason why each of these statements is true:
 
 a. Every positive definite matrix is invertible.
 
+_Solution:_
+
+If $S$ is positive definite matrix, then its determinant is $> 0$, and all
+invertible matrices have $\det(A) \neq 0$.
+
 b. The only positive definite projection matrix is $P = I$.
+
+_Solution:_
+
+All projection matrices except for $I$ are singular.
 
 c. A diagonal matrix with positive diagonal entries is positive definite.
 
+_Solution:_
+
+A diagonal matrix with positive diagonal matrices contains the eigenvalues along
+its diagonal, and thus the eigenvalues are all positive, satisfying that test
+for positive definite.
+
 d. A symmetric matrix with a positive determinant might not be positive
 definite!
+
+_Solution:_
+
+If one of the smaller upper left determinants is not positive, then that
+symmetric matrix is not positive definite.
 
 **Problems 21-24 use the eigenvalues; Problems 25-27 are based on pivots.**
 
@@ -8350,6 +9411,99 @@ t & 3 & 0 \\
 \end{array}\right]
 $$
 
+_Solution:_
+
+_For $S$:_
+
+For all $\lambda > 0$, it means the trace
+$\lambda_1 + \lambda_2 + \lambda_3 = s + s + s = 3s > 0 \to s > 0$ must hold.
+
+$$ |s| = s > 0 $$
+
+must hold
+
+$$
+\begin{vmatrix}
+s & -4 \\
+-4 & s \\
+\end{vmatrix} = \\
+(s)(s) - (-4)(-4) = \\
+s^2 - 16 = \\
+(s + 4)(s - 4) > 0 \to \\
+s > -4, s > 4 \to \\
+s > 4
+$$
+
+Must hold.
+
+$$
+\begin{vmatrix}
+s & -4 & -4 \\
+-4 & s & -4 \\
+-4 & -4 & s \\
+\end{vmatrix} = \\
+(s) \cdot (-1)^{1 + 1} \cdot [(s)(s) - (-4)(-4)] + \\
+(-4) \cdot (-1)^{1 + 2} \cdot [(-4)(s) - (-4)(-4)] + \\
+(-4) \cdot (-1)^{1 + 3} \cdot [(-4)(-4) - (s)(-4)] = \\
+s[s^2 - 16] + (4)[-4s - 16] + (-4)[16 + 4s] = \\
+s(s + 4)(s - 4) + (4)(-4)(s + 4) + (-4)(4)(s + 4) = \\
+s(s + 4)(s - 4) - 16(s + 4) - 16(s + 4) = \\
+s(s + 4)(s - 4) - 32(s + 4) = \\
+(s + 4)[s(s - 4) - 32] = \\
+(s + 4)(s^2 - 4s - 32) = \\
+(s + 4)(s - 8)(s + 4) = \\
+(s + 4)^2(s - 8) \to \\
+s > -4, s > 8 \to \\
+s > 8
+$$
+
+must hold.
+
+Thus for $s$ to be positive definite, $s > 8$ must hold.
+
+_For $T$:_
+
+The trace shows that
+$\lambda_1 + \lambda_2 + \lambda_3 = t + t + t = 3t > 0 \to t > 0$ must hold.
+
+$$ |t| = t > 0 $$
+
+must hold
+
+$$
+\begin{vmatrix}
+t & 3 \\
+3 & t \\
+\end{vmatrix} = \\
+(t)(t) - (3)(3) = \\
+t^2 - 9 = \\
+(t + 3)(t - 3) \to \\
+t > -3, t > 3 \to \\
+t > 3
+$$
+
+must hold
+
+$$
+\begin{vmatrix}
+t & 3 & 0 \\
+3 & t & 4 \\
+0 & 4 & t \\
+\end{vmatrix} = \\
+(t) \cdot (-1)^{1 + 1} \cdot [(t)(t) - (4)(4)] + \\
+(3) \cdot (-1)^{1 + 2} \cdot [(3)(t) - (4)(0)] = \\
+t[t^2 - 16] + (-3)[3t] = \\
+t(t + 4)(t - 4) - 9t = \\
+t[(t + 4)(t - 4) - 9] = \\
+t[t^2 - 16 - 9] = \\
+t[t^2 - 25] = \\
+t(t + 5)(t - 5) \to \\
+t > 0, t > -5, t > 5 \to \\
+t > 5
+$$
+
+must hold
+
 22. From $S = Q\Lambda Q^{\mathbf{T}}$ compute the positive definite symmetric
     square root $Q\sqrt{\Lambda}Q^{\mathbf{T}}$ of each matrix. Check that this
     square root gives $A^{\mathbf{T}}A = S$:
@@ -8370,13 +9524,291 @@ $$ S =
 \end{array}\right]
 $$
 
+_Solution:_
+
+_First $S$:_
+
+$$ |S - \lambda I | =
+\begin{vmatrix}
+5 - \lambda & 4 \\
+4 & 5 - \lambda \\
+\end{vmatrix} = \\
+(5 - \lambda)(5 - \lambda) - (4)(4) = \\
+\lambda^2 - 10\lambda + 25 - 16 = \\
+\lambda^2 - 10\lambda + 9 = \\
+(\lambda - 9)(\lambda - 1) \to \\
+\lambda_1 = 1, \lambda_2 = 9
+$$
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+4 & 4 \\
+4 & 4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-4 & 4 \\
+4 & -4 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ q_1 = \frac{x_1}{\|x_1\|}, q_2 = \frac{x_2}{\|x_2\|} $$
+
+$$ \|x_1\| = \sqrt{(-1)^2 + (1)^2} = \sqrt{2} $$
+
+$$ \|x_2\| = \sqrt{(1)^2 + (1)^2} = \sqrt{2} $$
+
+$$ Q =
+\frac{1}{\sqrt{2}}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 9 \\
+\end{array}\right]
+$$
+
+$$ \sqrt{\Lambda} =
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+$$
+
+$$ Q\sqrt{\Lambda}Q^{\mathbf{T}} =
+\frac{1}{\sqrt{2}}
+\frac{1}{\sqrt{2}}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+1 & 0 \\
+0 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right] = \\
+\frac{1}{2}
+\left[\begin{array}{rr}
+-1 & 3 \\
+1 & 3 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right] = \\
+\frac{1}{2}
+\left[\begin{array}{rr}
+4 & 2 \\
+2 & 4 \\
+\end{array}\right] =
+\left[\begin{array}{rr}
+2 & 1 \\
+1 & 2 \\
+\end{array}\right] = A
+$$
+
+_Second $S$:_
+
+$$ S =
+\left[\begin{array}{cc}
+10 & 6 \\
+6 & 10 \\
+\end{array}\right]
+$$
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+10 - \lambda & 6 \\
+6 & 10 - \lambda \\
+\end{vmatrix} = \\
+(10 - \lambda)(10 - \lambda) - (6)(6) = \\
+\lambda^2 - 20\lambda + 100 - 36 = \\
+\lambda^2 - 20\lambda + 64 = \\
+(\lambda - 16)(\lambda - 4) \to \\
+\lambda_1 = 4, \lambda_2 = 16
+$$
+
+$$ (S - \lambda_1)x_1 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+6 & 6 \\
+6 & 6 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{11}\\x_{12}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_1 = \begin{bmatrix}{}-1\\1\end{bmatrix}
+$$
+
+$$ (S - \lambda_2)x_2 = \mathbf{0} \to \\
+\left[\begin{array}{cc}
+-6 & 6 \\
+6 & -6 \\
+\end{array}\right]
+\begin{bmatrix}{}x_{21}\\x_{22}\end{bmatrix} =
+\begin{bmatrix}{}0\\0\end{bmatrix} \to
+x_2 = \begin{bmatrix}{}1\\1\end{bmatrix}
+$$
+
+$$ q_1 = \frac{x_1}{\|x_1\|}, q_2 = \frac{x_2}{\|x_2\|} $$
+
+$$ \|x_1\| = \sqrt{(-1)^2 + (1)^2} = \sqrt{2} $$
+
+$$ \|x_2\| = \sqrt{(1)^2 + (1)^2} = \sqrt{2} $$
+
+$$ Q =
+\frac{1}{\sqrt{2}}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+$$
+
+$$ \Lambda =
+\left[\begin{array}{cc}
+4 & 0 \\
+0 & 16 \\
+\end{array}\right]
+$$
+
+$$ \sqrt{\Lambda} =
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & 4 \\
+\end{array}\right]
+$$
+
+$$ Q\sqrt{\Lambda}Q^{\mathbf{T}} =
+\frac{1}{\sqrt{2}}
+\frac{1}{\sqrt{2}}
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right]
+\left[\begin{array}{cc}
+2 & 0 \\
+0 & 4 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right] = \\
+\frac{1}{2}
+\left[\begin{array}{rr}
+-2 & 4 \\
+2 & 4 \\
+\end{array}\right]
+\left[\begin{array}{rr}
+-1 & 1 \\
+1 & 1 \\
+\end{array}\right] = \\
+\frac{1}{2}
+\left[\begin{array}{rr}
+6 & 2 \\
+2 & 6 \\
+\end{array}\right] =
+\left[\begin{array}{cc}
+3 & 1 \\
+1 & 3 \\
+\end{array}\right] = A
+$$
+
 23. You may have seen the equation for an ellipse as $x^2/a^2 + y^2/b^2 = 1$.
     What are $a$ and $b$ when the equation is written
     $\lambda_1x^2 + \lambda_2y^2 = 1$? The ellipse $9x^2 + 4y^2 = 1$ has axes
     with half-lengths $a =$ ____ and $b =$ ____.
 
+_Solution:_
+
+_What are $a$ and $b$ when the equation is written
+$\lambda_1x^2 + \lambda_2y^2 = 1$?:_
+
+Consider the standard ellipse formula:
+
+$$ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 $$
+
+And then the $\lambda$ equation:
+
+$$ \lambda_1x^2 + \lambda^2y^2 = 1 $$
+
+Then $a^2 = \dfrac{1}{\lambda_1}, b^2 = \dfrac{1}{\lambda_2}$, and thus
+$a = \dfrac{1}{\sqrt{\lambda_1}}, b = \dfrac{1}{\sqrt{\lambda_2}}$.
+
+_The ellipse $9x^2 + 4y^2 = 1$ has axes with half-lengths $a =$ (?) and $b =$
+(?):_
+
+$$ a = \frac{1}{\sqrt{9}}, b = \frac{1}{\sqrt{4}} \to a = \frac{1}{3}, b = \frac{1}{2} $$
+
 24. Draw the tilted ellipse $x^2 + xy + y^2 = 1$ and find the half-lengths of
     its axes from the eigenvalues of the corresponding matrix $S$.
+
+_Solution:_
+
+Drawing Omitted.
+
+Recall the standard formula for a standard $2 \times 2$ symmetric matrix $S$:
+
+$$ S =
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+$$
+
+$$ x^{\mathbf{T}}Sx = ax^2 + 2bxy + cy^2 $$
+
+Matching this to the given equation, we have:
+
+$$ a = 1, b = \dfrac{1}{2}, c = 1 $$
+
+Thus our evaluated $S$ is:
+
+$$ S =
+\left[\begin{array}{cc}
+1 & \frac{1}{2} \\
+\frac{1}{2} & 1 \\
+\end{array}\right]
+$$
+
+$$ |S - \lambda I| =
+\begin{vmatrix}
+1 - \lambda & \frac{1}{2} \\
+\frac{1}{2} & 1 - \lambda \\
+\end{vmatrix} = \\
+(1 - \lambda)(1 - \lambda) - \left(\frac{1}{2}\right)\left(\frac{1}{2}\right) = \\
+\lambda^2 - 2\lambda + 1 - \frac{1}{4} = \\
+\lambda^2 - 2\lambda + \frac{3}{4} = \\
+4\lambda^2 - 8\lambda + 3 = \\
+(2\lambda - 1)(2\lambda - 3) \to \\
+\lambda_1 = \frac{1}{2}, \lambda_2 = \frac{3}{2} \\
+$$
+
+Now, recall the formula from problem 23 for ellipse that we derived as it
+relates to the half-lengths, $a$, and $b$:
+
+$$ a = \dfrac{1}{\sqrt{\lambda_1}}, b = \dfrac{1}{\sqrt{\lambda_2}} $$
+
+So, plug in our findings for $\lambda$'s:
+
+$$ a = \dfrac{1}{\sqrt{\dfrac{1}{2}}}, b = \dfrac{1}{\sqrt{\dfrac{3}{2}}} $$
+
+$$ a = \sqrt{2}, b = \sqrt{\frac{2}{3}}$$
+
+These are our half-lengths.
 
 25. With positive pivots in $D$, the factorization $S = LDL^{\mathbf{T}}$
     becomes $L\sqrt{D}\sqrt{D}L^{\mathbf{T}}$. (Square roots of the pivots give
@@ -8405,6 +9837,8 @@ $$
 
 find $C = \textbf{chol}(S)$.
 
+Omitted.
+
 26. In the Cholesky factoriztion $S = C^{\mathbf{T}}C$, with
     $C = \sqrt{D}L^{\mathbf{T}}$, the square roots of the pivots are on the
     diagonal of $C$. Find $C$ (upper triangular) for
@@ -8426,6 +9860,8 @@ $$ S =
 1 & 2 & 7 \\
 \end{array}\right]
 $$
+
+Omitted.
 
 27. The symmetric factorization $S = LDL^{\mathbf{T}}$ means that
     $x^{\mathbf{T}}Sx = x^{\mathbf{T}}LDL^{\mathbf{T}}x$:
@@ -8461,17 +9897,40 @@ The left side is $ax^2 + 2bxy + cy^2$. The right side is
 $a\left(x + \dfrac{b}{a}y\right)^2 +$ ____ $y^2$. The second pivot completes the
 square! Test with $a = 2, b = 4, c = 10$.
 
+_Solution:_
+
+$$ \frac{ac - b^2}{a}y^2 $$
+
 28. Without multiplying
     $S = \left[\begin{array}{rr}\cos\theta & -\sin\theta \\\sin\theta & \cos\theta \\\end{array}\right]\left[\begin{array}{cc}2 & 0 \\0 & 5 \\\end{array}\right]\left[\begin{array}{rr}\cos\theta & \sin\theta \\-\sin\theta & \cos\theta \\\end{array}\right]$,
     find
 
 a. the determinant of $S$
 
+_Solution:_
+
+The product of the $\lambda$'s of $\Lambda$: $(2)(5) = 10$
+
 b. the eigenvalues of $S$
+
+_Solution:_
+
+$$ 2, 5 $$
 
 c. the eigenvectors of $S$
 
+_Solution:_
+
+$$
+\begin{bmatrix}{}\cos\theta\\\sin\theta\end{bmatrix},
+\begin{bmatrix}{}-\sin\theta\\\cos\theta\end{bmatrix}
+$$
+
 d. a reason why $S$ is symmetric positive definite.
+
+_Solution:_
+
+$\lambda_1 = 2 > 0, \lambda_2 = 5 > 0$
 
 29. For $F_1(x, y) = \dfrac{1}{4}x^4 + x^2y + y^2$ and
     $F_2(x, y) = x^3 + xy - x$ find the second derivative matrices $S_1$ and
@@ -8492,10 +9951,36 @@ $S_1$ is positive definite so $F_1$ is concave up (= convex). Find the minimum
 point of $F_1$. _Find the saddle point of_ $F_2$ (look only where first
 derivatives are zero).
 
+Omitted.
+
 30. The graph of $z = x^2 + y^2$ is a bowl opening upward. _The graph_ of
     $z = x^2 - y^2$ is _a saddle_. The graph of $z = -x^2 - y^2$ is a bowl
     opening downward. What is a test on $a, b, c$ for $z = ax^2 + 2bxy + cy^2$
     to have a saddle point at $(x, y) = (0, 0)$?
+
+_Solution:_
+
+The given problem statement indicates the standard $2 \times 2$ matrix $S$ we
+have used throughout this section:
+
+$$ S =
+\left[\begin{array}{cc}
+a & b \\
+b & c \\
+\end{array}\right]
+$$
+
+If we have a saddle point, this means that $S$ is not positive definite, and
+thus it's determinant is $< 0$:
+
+$$
+(a)(c) - (b)(b) < 0  \to \\
+ac - b^2 < 0 \to \\
+ac < b^2
+$$
+
+This inequality holds when $S$ is not positive definite, and can be utilized to
+determine if there is a saddle point.
 
 31. Which values of $c$ give a bowl and which $c$ give a saddle point for the
     graph of $z = 4x^2 + 12xy + cy^2$? Describe this graph at the borderline
@@ -8527,3 +10012,5 @@ $$
 Here
 $F_{xy} = \dfrac{\partial}{\partial x}\left(\dfrac{\partial F}{\partial y}\right) = \dfrac{\partial}{\partial y}\left(\dfrac{\partial F}{\partial x}\right) = F_{yx}$
 is a "mixed" second derivative.
+
+Omitted.
